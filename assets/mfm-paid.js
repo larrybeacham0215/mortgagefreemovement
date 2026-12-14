@@ -30,7 +30,12 @@
   var payNote = document.getElementById("pay-note");
   if (payNote && !cfg.paymentsEnabled) {
     payNote.hidden = false;
-    payNote.textContent = "Payments are switched off. Nothing will be charged.";
+    payNote.textContent = "The ebook is not open for purchase yet. Nothing will be charged. Please check back soon.";
+    var soon = document.querySelector("#pay-form button[type=submit]");
+    if (soon) {
+      soon.disabled = true;
+      soon.textContent = "Opening soon";
+    }
   }
 
   var payForm = document.getElementById("pay-form");
@@ -40,7 +45,7 @@
       if (!cfg.paymentsEnabled) {
         if (payNote) {
           payNote.hidden = false;
-          payNote.textContent = "Payments are switched off. Nothing will be charged.";
+          payNote.textContent = "The ebook is not open for purchase yet. Nothing will be charged. Please check back soon.";
         }
         return;
       }
@@ -108,7 +113,7 @@
         return res.json();
       }).then(function (data) {
         if (data && data.url) location.href = data.url;
-        else location.href = (data && data.redirect) || "/mortgagefreemovement/order-thank-you/?course=1";
+        else location.href = (data && data.redirect ? "/mortgagefreemovement" + data.redirect : "/mortgagefreemovement/order-thank-you/?course=1");
       }).catch(function () {
         location.href = "/mortgagefreemovement/order-thank-you/";
       });

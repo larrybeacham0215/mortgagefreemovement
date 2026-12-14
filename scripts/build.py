@@ -10,15 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "source"
 OUT_EMAILS = ROOT / "supabase" / "functions" / "_shared" / "templates.ts"
 
-DESC_CLASS = (
-    "Get The FLIP Method by Larry Beacham free, plus the free class that walks "
-    "through it on screen. Find your interest line, learn how the money moves, "
-    "and see if a line of credit could fit. Education only."
-)
-DESC_BOOK = (
-    "The free class that goes with The FLIP Method by Larry Beacham. Find your "
-    "interest line, learn how the money moves, and see if a line of credit could "
-    "fit. Education only."
+BOOK_TITLE = "The FLIP Method Ebook, $4.99 | Mortgage Free Movement"
+BOOK_DESC = (
+    "The FLIP Method by Larry Beacham, an ebook for $4.99. Find your interest "
+    "line, learn how the money moves, and see if a line of credit could fit. "
+    "Education only."
 )
 
 VIDEO_KEYS = {
@@ -34,31 +30,11 @@ FORM_WIDGET = re.compile(
     re.S,
 )
 
-CONSENT_CLASS = (
-    "I agree to receive emails from Mortgage Free Movement about this free class "
-    "and related education. You can unsubscribe at any time. Consent is not a "
-    "condition of any purchase."
-)
 CONSENT_CALC = (
     "By checking this box, I agree to receive emails from Mortgage Free Movement, "
     "including the calculator and related educational content. No text messages "
     "will be sent. You can unsubscribe at any time."
 )
-
-EMAIL_META = {
-    "1A": ("Your free book and class are ready", "The book, the class, and one line worth finding tonight."),
-    "1B": ("The class that goes with The FLIP Method", "The same four steps, on screen, with the Millers' numbers."),
-    "2": ("Where your mortgage payment actually goes", "Early on, most of each payment is interest. Here's why."),
-    "3": ("The page on your loan estimate most people skip", "Page 3 shows a number that surprises a lot of homeowners."),
-    "4": ("Money in savings and a mortgage at the same time", "One idea from the video that a lot of people find surprising."),
-    "5": ("What if your mortgage worked like a checking account?", "The idea that shows up again and again in the video."),
-    "6": ("Why the timing of your paycheck matters", "Average daily balance, explained without the jargon."),
-    "7": ("It's not how much you make", "The one number that decides whether this idea can work for you."),
-    "8": ("Why the 30-year loan feels like the default", "It's the standard for a reason. It's still worth knowing who it serves."),
-    "9": ("Isn't this risky? (and other fair questions)", "The questions people ask most, and where the class answers them."),
-    "10": ("This isn't for everyone (here's who it fits)", "An honest look at who this idea makes sense for, and who should wait."),
-}
-
 
 def form_markup(kind):
     honeypot = (
@@ -82,25 +58,7 @@ def form_markup(kind):
             ' | <a href="https://mortgagefreemovement.com/terms" target="_blank" rel="noopener">Terms of Service</a></p>'
             "</form>"
         )
-    consent_flag = "required"
-    data_form = "class-optin" if kind == "class" else "book-reader"
-    return (
-        '<form class="mfm-form" data-form="' + data_form + '" data-consent="' + consent_flag + '" novalidate>'
-        + honeypot
-        + '<label class="mfm-field">First Name <span class="req">*</span>'
-        '<input type="text" name="first_name" autocomplete="given-name" placeholder="Enter your first name" required></label>'
-        '<label class="mfm-field">Last Name <span class="req">*</span>'
-        '<input type="text" name="last_name" autocomplete="family-name" placeholder="Enter your last name" required></label>'
-        '<label class="mfm-field">Email <span class="req">*</span><span class="email-wrap">'
-        '<input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></span></label>'
-        '<label class="mfm-field">Phone'
-        '<input type="tel" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000"></label>'
-        '<label class="mfm-consent"><input type="checkbox" name="consent" required>'
-        "<span>" + CONSENT_CLASS + "</span></label>"
-        '<p class="mfm-form-error" role="alert" hidden></p>'
-        '<button type="submit">Get Instant Access</button>'
-        "</form>"
-    )
+    raise SystemExit("only the calculator form exists")
 
 
 FORM_CSS = """<style>
@@ -174,13 +132,7 @@ def apply_tokens(page):
 
 def prepare(name, kind):
     page = (SRC / "pages" / name).read_text(encoding="utf-8")
-    if kind == "class":
-        page = FORM_WIDGET.sub(form_markup("class"), page)
-        page = page.replace('class="ghl-form-slot"', 'class="ghl-form-slot has-native-form"', 1)
-    elif kind == "book":
-        page = FORM_WIDGET.sub(form_markup("book"), page)
-        page = page.replace('class="ghl-form-slot"', 'class="ghl-form-slot has-native-form"', 1)
-    elif kind == "calculator":
+    if kind == "calculator":
         if "<!--GHL_FORM_EMBED-->" not in page:
             raise SystemExit("calculator gate marker missing")
         page = page.replace("<!--GHL_FORM_EMBED-->", form_markup("calculator"))
@@ -251,32 +203,23 @@ def write(rel, text):
         raise SystemExit("dash in " + rel)
 
 
+REDIRECT_TO_BOOK = (
+    '<meta http-equiv="refresh" content="0;url=/book/">'
+    '<script>location.replace("/book/");</script>'
+    '<main style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1.25rem">'
+    '<p>This page has moved. <a href="/book/">Go to The FLIP Method ebook</a>.</p></main>'
+)
+
+
 def build_pages():
-    home = prepare("home.html", "class")
-    home_head = (
-        '<script src="/assets/site-config.js"></script>\n'
-    )
+    book = prepare("book.html", "paid")
     pages = {
-        "index.html": wrap(home, "Free Book + Class: The FLIP Method | Mortgage Free Movement", DESC_CLASS, tail=FORM_CSS),
-        "class/index.html": wrap(home, "Free Book + Class: The FLIP Method | Mortgage Free Movement", DESC_CLASS, tail=FORM_CSS),
-        "class-ready/index.html": wrap(
-            prepare("class-ready.html", "plain"),
-            "Your Free Class and Book Are Ready | Mortgage Free Movement",
-        ),
-        "book/index.html": wrap(
-            prepare("book.html", "book"),
-            "The FLIP Method | Free Class for Readers",
-            DESC_BOOK,
-            extra_head='<script src="/assets/site-config.js"></script>\n<script>if(window.MFM&&window.MFM.paidBook)location.replace("/book/paid/");</script>\n',
-            tail=FORM_CSS,
-        ),
-        "book/paid/index.html": wrap(
-            prepare("book-paid.html", "paid"),
-            "The FLIP Method | Mortgage Free Movement",
-            DESC_BOOK,
-            extra_head='<script src="/assets/site-config.js"></script>\n<script>if(!window.MFM||!window.MFM.paidBook)location.replace("/book/");</script>\n',
-            robots="noindex",
-        ),
+        "index.html": wrap(book, BOOK_TITLE, BOOK_DESC),
+        "book/index.html": wrap(book, BOOK_TITLE, BOOK_DESC),
+        # The free class is retired. These old links keep working and land on the book page.
+        "class/index.html": wrap(REDIRECT_TO_BOOK, "The FLIP Method | Mortgage Free Movement", robots="noindex"),
+        "class-ready/index.html": wrap(REDIRECT_TO_BOOK, "The FLIP Method | Mortgage Free Movement", robots="noindex"),
+        "book/paid/index.html": wrap(REDIRECT_TO_BOOK, "The FLIP Method | Mortgage Free Movement", robots="noindex"),
         "calculator/index.html": wrap(
             prepare("calculator.html", "calculator"),
             "Free Mortgage Loan Calculator | Mortgage Free Movement",
@@ -314,24 +257,23 @@ def build_pages():
             tail=PAID_JS,
         ),
     }
-    # home_head is unused; config loads at the end of every page.
-    del home_head
     for rel, text in pages.items():
         write(rel, text)
     not_found = (SRC / "pages" / "404.html").read_text(encoding="utf-8")
     write("404.html", not_found)
-    for rel in ("index.html", "class/index.html", "book/index.html"):
-        text = (ROOT / rel).read_text(encoding="utf-8")
-        if "mfm-form" not in text or "api.leadconnectorhq.com" in text:
-            raise SystemExit("form missing on " + rel)
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    if "mfm-form" in home or "api.leadconnectorhq.com" in home or "<video" in home:
+        raise SystemExit("home page must have no form and no video")
+    if "Get the ebook for $4.99" not in home:
+        raise SystemExit("home page is missing the $4.99 button")
+    for rel in ("index.html", "book/index.html", "calculator/index.html", "privacy/index.html", "terms/index.html"):
+        low = (ROOT / rel).read_text(encoding="utf-8").lower()
+        for phrase in ("free class", "free book", "watch the class", "free on-demand"):
+            if phrase in low:
+                raise SystemExit("retired offer wording %r on %s" % (phrase, rel))
     calc = (ROOT / "calculator/index.html").read_text(encoding="utf-8")
     if "Unlock the calculator" not in calc or "GHL_FORM_EMBED" in calc:
         raise SystemExit("calculator gate was not filled")
-    ready = (ROOT / "class-ready/index.html").read_text(encoding="utf-8")
-    if "/assets/The-FLIP-Method-Larry-Beacham.pdf" not in ready:
-        raise SystemExit("pdf link missing on class-ready")
-    if 'data-mfm-video="classFull"' not in ready:
-        raise SystemExit("class video token missing")
 
 
 def prepare_paid(name):
@@ -342,69 +284,16 @@ def prepare_paid(name):
 
 
 def build_emails():
-    files = {
-        "1A": "email-1A.html",
-        "1B": "email-1B.html",
-        "2": "email-02.html",
-        "3": "email-03.html",
-        "4": "email-04.html",
-        "5": "email-05.html",
-        "6": "email-06.html",
-        "7": "email-07.html",
-        "8": "email-08.html",
-        "9": "email-09.html",
-        "10": "email-10.html",
-    }
-    address = "Replace Your University, 730 Cool Springs Blvd, Suite 620, Franklin, TN 37067"
-    pdf = "https://files.leadconnectorhq.com/file/6b204004f900b61a0422f71a/the-flip-method-free-book.pdf"
-    name_token = '{{default contact.first_name "there"}}'
-    out = {}
-    for key, fname in files.items():
-        raw = (SRC / "emails" / fname).read_text(encoding="utf-8")
-        if address not in raw:
-            raise SystemExit("postal address missing in " + fname)
-        if name_token not in raw:
-            raise SystemExit("first name token missing in " + fname)
-        subject, preview = EMAIL_META[key]
-        body = raw.replace(name_token, "{{FIRST_NAME}}")
-        body = body.replace(pdf, "{{PDF_URL}}")
-        body = body.replace("https://mortgagefreemovement.com", "{{SITE_URL}}")
-        body = body.replace(
-            address,
-            '{{POSTAL_ADDRESS}}<br><a href="{{UNSUBSCRIBE_URL}}" style="color:#777;">Unsubscribe</a>',
-        )
-        preview_html = html.escape(preview)
-        body = body.replace(
-            "<body",
-            '<body',
-            1,
-        )
-        # Insert the preview line GHL stored outside the HTML.
-        body = re.sub(
-            r"(<body[^>]*>)",
-            r'\1<div style="display:none;max-height:0;overflow:hidden;">' + preview_html + "</div>",
-            body,
-            count=1,
-        )
-        if "{{POSTAL_ADDRESS}}" not in body or "{{FIRST_NAME}}" not in body:
-            raise SystemExit("token insert failed for " + fname)
-        out[key] = {"subject": subject, "preview": preview, "html": body}
-    # 1A and 1B must point at the new PDF token.
-    for key in ("1A", "1B"):
-        if "{{PDF_URL}}" not in out[key]["html"]:
-            raise SystemExit("pdf token missing in " + key)
-    payload = json.dumps(out, ensure_ascii=True, indent=2)
+    """The free class email sequence (1A, 1B, 2 to 10) is retired. Its sources
+    are kept in source/emails-retired and are not built or sent. The empty
+    SEQUENCE keeps the drip function a safe no-op."""
     text = (
-        "// Generated by scripts/build.py from source/emails. Do not edit by hand.\n"
-        "// POSTAL_ADDRESS, PDF_URL, SITE_URL, FIRST_NAME and UNSUBSCRIBE_URL are filled at send time.\n"
-        "export const SEQUENCE: Record<string, { subject: string; preview: string; html: string }> = "
-        + payload
-        + ";\n"
+        "// Generated by scripts/build.py. The free class email sequence is retired,\n"
+        "// so there are no sequence templates. Old sources: source/emails-retired.\n"
+        "export const SEQUENCE: Record<string, { subject: string; preview: string; html: string }> = {};\n"
     )
     OUT_EMAILS.parent.mkdir(parents=True, exist_ok=True)
     OUT_EMAILS.write_text(text, encoding="utf-8")
-    if any(ord(ch) > 127 for ch in text):
-        raise SystemExit("non-ascii in templates.ts")
 
 
 def main():
