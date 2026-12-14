@@ -17,7 +17,7 @@ window.MFM = {
   audiobookPriceCents: 1200,
   ebookPriceCents: 499,
   coursePriceCents: 3700,
-  pdfPath: "/assets/The-FLIP-Method-Larry-Beacham.pdf",
+  pdfPath: "/mortgagefreemovement/assets/The-FLIP-Method-Larry-Beacham.pdf",
   bookingUrl: "https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&sourceId=larry-beacham&tenantId=ryupartners",
   videos: {
     classPreview: "https://files.leadconnectorhq.com/file/6b18953a23d7e7372b58697f/heloc-compilation-v3-preview720.mp4",
@@ -27,7 +27,7 @@ window.MFM = {
   /* Paid delivery files. The ebook defaults to the self-hosted PDF.
      Audiobook and course have no file in this repo yet. */
   downloads: {
-    ebook: "/assets/The-FLIP-Method-Larry-Beacham.pdf",
+    ebook: "/mortgagefreemovement/assets/The-FLIP-Method-Larry-Beacham.pdf",
     audiobook: "",
     course: ""
   }

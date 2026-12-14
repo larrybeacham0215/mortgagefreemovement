@@ -88,8 +88,8 @@
             if (btn) btn.disabled = false;
             return fail((r.data && r.data.error) || "Something went wrong. Please try again.");
           }
-          var next = r.data.redirect || (kind === "calculator" ? "/calculator?ready=1" : "/class-ready");
-          location.href = next;
+          var next = r.data.redirect || (kind === "calculator" ? "/mortgagefreemovement/calculator?ready=1" : "/mortgagefreemovement/class-ready");
+          location.href = (next.charAt(0) === "/" ? "/mortgagefreemovement" + next : next);
         })
         .catch(function () {
           if (btn) btn.disabled = false;

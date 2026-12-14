@@ -96,7 +96,7 @@
       var session = new URLSearchParams(location.search).get("session_id");
       var url = fnUrl("upsell");
       if (!session || !url) {
-        location.href = "/order-thank-you/";
+        location.href = "/mortgagefreemovement/order-thank-you/";
         return;
       }
       a.setAttribute("aria-busy", "true");
@@ -108,9 +108,9 @@
         return res.json();
       }).then(function (data) {
         if (data && data.url) location.href = data.url;
-        else location.href = (data && data.redirect) || "/order-thank-you/?course=1";
+        else location.href = (data && data.redirect) || "/mortgagefreemovement/order-thank-you/?course=1";
       }).catch(function () {
-        location.href = "/order-thank-you/";
+        location.href = "/mortgagefreemovement/order-thank-you/";
       });
     });
   });
