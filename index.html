@@ -17,7 +17,7 @@
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
 <style>
 .mfm{
   --navy-deep:#061221; --navy:#0e2034; --navy-2:#13304f; --steel:#667d94; --stone:#f4f1ed; --graphite:#272f37;
@@ -384,6 +384,15 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .mfm .ps{margin-top:1.3rem;color:rgba(255,255,255,.88);line-height:1.65}
 .mfm .ps strong{color:#ffb878}
 .mfm .flip-heading{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ember);font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 .2rem}
+/* hero h1 sizing: keep the headline to 3 lines or fewer */
+.mfm .hero h1{font-size:clamp(1.375rem,5.9vw,1.6rem);line-height:1.14;font-stretch:62%;letter-spacing:-.005em}
+@media(max-width:599px){.mfm .hero .container{padding-inline:.5rem}}
+@media(max-width:359px){.mfm .hero h1{font-size:1.3125rem}}
+@media(max-width:339px){.mfm .hero h1{font-size:1.25rem}}
+@media(min-width:600px){.mfm .hero h1{font-size:1.9rem;font-stretch:62%}}
+@media(min-width:700px){.mfm .hero h1{font-size:1.9rem;font-stretch:100%}}
+@media(min-width:860px){.mfm .hero .container{grid-template-columns:1.2fr .8fr;gap:3rem}.mfm .hero h1{font-size:1.75rem;line-height:1.12;font-stretch:62%}}
+@media(min-width:1100px){.mfm .hero h1{font-size:2.125rem;font-stretch:75%}}
 </style>
 <div class="mfm">
 
