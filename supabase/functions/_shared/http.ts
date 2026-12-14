@@ -69,6 +69,17 @@ export function db() {
   if (!url || !key) throw new Error("missing supabase env");
   return createClient(url, key, {
     auth: { persistSession: false },
-    global: { headers: { "User-Agent": UA } },
+    global: {
+      // No browser User-Agent here: Supabase refuses sb_secret_ keys sent with a browser UA.
+      headers: {},
+      // New projects hand the functions an sb_secret_ key, which is not a JWT.
+      // PostgREST rejects it as a Bearer token, so send it only as apikey.
+      fetch: (input: RequestInfo | URL, init?: RequestInit) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_")) headers.delete("Authorization");
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      },
+    },
   });
 }
