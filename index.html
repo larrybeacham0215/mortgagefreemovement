@@ -384,15 +384,13 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .mfm .ps{margin-top:1.3rem;color:rgba(255,255,255,.88);line-height:1.65}
 .mfm .ps strong{color:#ffb878}
 .mfm .flip-heading{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ember);font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 .2rem}
-/* hero h1 sizing: keep the headline to 3 lines or fewer */
-.mfm .hero h1{font-size:clamp(1.375rem,5.9vw,1.6rem);line-height:1.14;font-stretch:62%;letter-spacing:-.005em}
+/* hero h1 sizing: wordmark font (Archivo 800, normal width), 4 lines or fewer on phones */
+.mfm .hero h1{font-family:var(--font-display);font-weight:800;font-stretch:100%;letter-spacing:-.014em;font-size:clamp(1.375rem,calc(.0966rem + 5.4545vw),1.5625rem);line-height:1.1;text-wrap:wrap}
 @media(max-width:599px){.mfm .hero .container{padding-inline:.5rem}}
-@media(max-width:359px){.mfm .hero h1{font-size:1.3125rem}}
-@media(max-width:339px){.mfm .hero h1{font-size:1.25rem}}
-@media(min-width:600px){.mfm .hero h1{font-size:1.9rem;font-stretch:62%}}
-@media(min-width:700px){.mfm .hero h1{font-size:1.9rem;font-stretch:100%}}
-@media(min-width:860px){.mfm .hero .container{grid-template-columns:1.2fr .8fr;gap:3rem}.mfm .hero h1{font-size:1.75rem;line-height:1.12;font-stretch:62%}}
-@media(min-width:1100px){.mfm .hero h1{font-size:2.125rem;font-stretch:75%}}
+@media(max-width:339px){.mfm .hero h1{font-size:1.125rem}}
+@media(min-width:600px){.mfm .hero h1{font-size:2rem}}
+@media(min-width:860px){.mfm .hero .container{grid-template-columns:1.2fr .8fr;gap:3rem}.mfm .hero h1{font-size:2.125rem;line-height:1.1}}
+@media(min-width:1100px){.mfm .hero h1{font-size:2.375rem}}
 </style>
 <div class="mfm">
 
