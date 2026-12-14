@@ -33,15 +33,18 @@ python3 scripts/build.py
 
 | Path | What it is |
 |---|---|
-| `/` and `/class/` | The same capture page |
-| `/class-ready/` | After the free class or book form |
-| `/book/` | Free reader page. QR codes land here |
-| `/calculator/` | Loan calculator. The email gate works |
+| `/` and `/book/` | The ebook page. The FLIP Method, $4.99. Every buy button goes to `/checkout/`. QR codes land on `/book/` |
+| `/class/`, `/class-ready/`, `/book/paid/` | Old links. They redirect to `/book/`. There is no free class |
+| `/checkout/` | Order form: ebook, optional audiobook add-on. Shows "Opening soon" while payments are off |
+| `/upsell/` | The $37 companion course, offered after purchase |
+| `/order-thank-you/` | After purchase: download links |
+| `/flip/` | The longer sales letter for the same ebook. Not linked from the site |
+| `/calculator/` | Free loan calculator. The email gate works |
 | `/call/` | Sends people to the same Replace Your University booking link as today |
-| `/privacy/` and `/terms/` | The live wording |
+| `/privacy/` and `/terms/` | The site's privacy and terms wording |
 | any other path | The same 404 page the live site shows |
 
-`/book/paid/`, `/flip/`, `/checkout/`, `/upsell/`, and `/order-thank-you/` are the paid-book draft. They are not linked from the free site. `/book/` stays on the free page until `paidBook` in `assets/site-config.js` is `true`.
+Nothing public offers a free class, a free book, or a sign-up for either. The class videos are now the companion course material and sit in `/media/`. No public page embeds them.
 
 ## What you set before go-live
 
@@ -122,23 +125,16 @@ supabase functions deploy stripe-webhook --no-verify-jwt
 
 **Cloudflare quirk.** The Supabase and Brevo APIs answer 403 to a client that does not send a browser User-Agent. Every outbound call from these functions sets one. A normal browser already sends one, so the website does not need to.
 
-### 6. Schedule the email sequence
+### 6. Email
 
-Email is sent by the `drip` function, through Brevo's transactional API. Not a Brevo automation.
+The free class email sequence (emails 1A, 1B and 2 to 10) is retired. Its sources are in `source/emails-retired/` for reference and are not built or sent. `templates.ts` is empty, so the `drip` function has nothing to send and is a safe no-op. You do not need to schedule it.
 
-Why this way: the stop rule (someone booked a call) lives in your database, the copy and the postal address stay in git, and a unique row per template means a second run does not send the same email twice. That is the same pattern as the drip function on neverfightorargue. A Brevo automation would need a second step to pull people out when they book, and the booking page is not on this site.
+What still sends:
 
-What it does:
+- The calculator form saves the lead with the tag `mfm-calculator` and sends no email.
+- Purchase emails (ebook, audiobook, course) are sent by the Stripe webhook and the upsell function, from `_shared/deliver.ts`, once checkout is on.
 
-- Free class form: tags `mfm free book optin` and `mfm free class optin`, email 1A immediately.
-- Book reader form: tags `mfm book reader` and `mfm free class optin`, email 1B immediately.
-- Then emails 2 through 10, one per day, at the same time of day as the first email (email 2 one day later, email 10 nine days later).
-- Calculator form: tag `mfm-calculator` only. No sequence email.
-- Stops when `booked_at` is set, or the person unsubscribes.
-
-The hourly job can be up to an hour after the exact minute they signed up. In the Supabase dashboard, open Edge Functions, `drip`, Schedules. Cron: `7 * * * *`. Add a header `x-cron-secret` whose value is `DRIP_CRON_SECRET`.
-
-To mark a booked call (this is the exit). Nothing on the Replace Your University booking page can call this for you, so you run it when you know they booked, or wire it from whatever tool you watch:
+To mark a booked call, if you still use it:
 
 ```bash
 curl -X POST "$SUPABASE_URL/functions/v1/mark-booked" \
@@ -147,19 +143,13 @@ curl -X POST "$SUPABASE_URL/functions/v1/mark-booked" \
   -d '{"email":"person@example.com"}'
 ```
 
-That sets `booked_at` and adds the tag `discovery-booked`. Later drip runs skip them.
+That sets `booked_at` and adds the tag `discovery-booked`.
 
-Unsubscribe links in the mail go to `/unsubscribe/?t=...`.
+Unsubscribe links in any mail go to `/unsubscribe/?t=...`.
 
 ### 7. Videos
 
-The three class videos are not in this repository (about 85 MB, 85 MB, and 104 MB). Their current GoHighLevel URLs are in `assets/site-config.js` under `videos`:
-
-- `classPreview` on `/` and `/class/`
-- `bookPreview` on `/book/`
-- `classFull` on `/class-ready/`
-
-**Those files need a new host** before GoHighLevel is turned off. Put the new URLs in `site-config.js`. Posters and every other image are in `assets/images/`. The free PDF is `assets/The-FLIP-Method-Larry-Beacham.pdf` and is what the class page and emails 1A and 1B link to.
+The three class videos are in `media/` and are the companion course material. No public page embeds them. Their old GoHighLevel URLs are kept in a comment in `assets/site-config.js` under `videos`. The course needs its own members area before launch: files in `media/` can be fetched by anyone who knows the URL.
 
 ### 8. Stripe, left off
 
@@ -179,9 +169,7 @@ Then:
 
 ## Forms
 
-Native forms replace the three GoHighLevel widgets. Same fields, same required rules, same consent sentences, same button labels. Free class and book reader forms open in the same dialog and then go to `/class-ready`. The calculator form goes to `/calculator?ready=1` and unlocks the math. A hidden honeypot field and a per-address rate limit (8 posts an hour) stand in for the old Turnstile check. Phone is optional. Nothing sends a text.
-
-The calculator gate on the live site is an empty slot. The form existed in GoHighLevel and was never embedded. It is on the page here.
+One native form is left: the calculator gate, same fields and consent sentence as before. It goes to `/calculator?ready=1`. The free class and book reader forms are removed from the pages, and the `lead` function rejects those form names.
 
 ## Editing copy
 

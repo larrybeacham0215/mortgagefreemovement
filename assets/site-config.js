@@ -1,11 +1,11 @@
 /* Public site settings. No secret keys belong here.
    The Supabase anon key is public. Row Level Security blocks it from
    reading or writing the database. Video files are not in this repo.
-   Change the three video URLs when they move off the current host. */
+   The three videos below are the companion course material only. No public page
+   embeds them. They sit in /media until the course has its own members area. */
 window.MFM = {
   siteUrl: "https://mortgagefreemovement.com",
-  /* Fill these in before go-live. Empty supabaseUrl means forms post
-     to /api/lead, which the local preview server understands. */
+  /* The Supabase project for the calculator form and checkout. */
   supabaseUrl: "https://myanlehtftniumeemlhr.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15YW5sZWh0ZnRuaXVtZWVtbGhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODUxNTUsImV4cCI6MjExMjg2MTE1NX0.ePPmYGKvgGHZx-qEENl5jvanlLvMOq0VfKonxZ76GI8",
   /* Free /book stays up until this is true. Then /book sends people

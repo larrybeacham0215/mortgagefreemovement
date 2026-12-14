@@ -1,18 +1,14 @@
-// Form intake for the free class, the book reader popup, and the calculator gate.
+// Form intake for the calculator gate. The free class and book reader forms are retired,
+// so those form names are now rejected as "Unknown form."
 // Deploy: supabase functions deploy lead --no-verify-jwt
 import { addBrevoContact } from "../_shared/brevo.ts";
 import { clean, cors, db, EMAIL_RE, hashIp, json } from "../_shared/http.ts";
-import { sendSequenceEmail } from "../_shared/sequence.ts";
 
 const TAGS: Record<string, string[]> = {
-  "class-optin": ["mfm free book optin", "mfm free class optin"],
-  "book-reader": ["mfm book reader", "mfm free class optin"],
   "calculator": ["mfm-calculator"],
 };
 
 const REDIRECT: Record<string, string> = {
-  "class-optin": "/class-ready",
-  "book-reader": "/class-ready",
   "calculator": "/calculator?ready=1",
 };
 
@@ -30,7 +26,7 @@ Deno.serve(async (req) => {
 
   // Honeypot. Pretend it worked so a bot does not retry.
   if (clean(body.website)) {
-    return json({ ok: true, redirect: REDIRECT["class-optin"] }, 200, origin);
+    return json({ ok: true, redirect: REDIRECT["calculator"] }, 200, origin);
   }
 
   const form = clean(body.form, 40);
@@ -45,13 +41,7 @@ Deno.serve(async (req) => {
   const utm = body.utm && typeof body.utm === "object" ? body.utm : {};
 
   if (!first) return json({ ok: false, error: "Please enter your first name." }, 400, origin);
-  if ((form === "class-optin" || form === "book-reader") && !last) {
-    return json({ ok: false, error: "Please enter your last name." }, 400, origin);
-  }
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please enter a valid email." }, 400, origin);
-  if ((form === "class-optin" || form === "book-reader") && !consent) {
-    return json({ ok: false, error: "Please check the box to agree to emails." }, 400, origin);
-  }
 
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   const ipHash = await hashIp(ip);
@@ -68,12 +58,6 @@ Deno.serve(async (req) => {
   let sequenceKey = existing?.sequence_key ?? null;
   let sequenceStage = existing?.sequence_stage ?? 0;
   let sequenceStarted = existing?.sequence_started_at ?? null;
-  const startsSequence = form === "class-optin" || form === "book-reader";
-  if (startsSequence && !sequenceKey) {
-    sequenceKey = form === "class-optin" ? "1A" : "1B";
-    sequenceStage = 0;
-    sequenceStarted = now;
-  }
 
   const record = {
     email,
@@ -110,10 +94,6 @@ Deno.serve(async (req) => {
   }
 
   await addBrevoContact(email, first, last, tags);
-
-  if (lead?.sequence_key && lead.sequence_stage === 0 && startsSequence) {
-    await sendSequenceEmail(client, lead, lead.sequence_key);
-  }
 
   return json({ ok: true, redirect: REDIRECT[form] }, 200, origin);
 });

@@ -53,7 +53,7 @@ export async function sendCourse(to: string, firstName: string) {
     <p>Hi ${name},</p>
     <p>Your FLIP Method Companion Course is open. You'll get a separate email with your login. Once you're in, here's the link:</p>
     ${button("Go to the course", href)}
-    <p>There are 10 short lessons, about 40 minutes in all, and each one follows a part of the book. Two ways to use it:</p>
+    <p>There are 10 short lessons, and each one follows a part of the book. Two ways to use it:</p>
     <p>1. Read a chapter, then watch its lesson to see the numbers move.</p>
     <p>2. Or watch first, then read the chapter to go deeper.</p>
     <p>If you only watch one lesson this week, make it Lesson 6, How the Money Moves. It matches Chapter 8, where the whole idea clicks for most people.</p>
