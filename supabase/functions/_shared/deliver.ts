@@ -4,7 +4,7 @@ import { esc, POSTAL_ADDRESS, SITE_URL } from "./http.ts";
 const CALL = SITE_URL + "/call";
 
 function shell(inner: string) {
-  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff"><div style="max-width:560px;margin:0 auto;padding:24px 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a2533">${inner}<hr style="border:none;border-top:1px solid #e5e5e5;margin:28px 0 12px"><p style="font-size:12px;color:#777">Mortgage Free Movement provides education only and is not a lender. Nothing in this email is financial, legal or tax advice.<br>Mortgage Free Movement | ${esc(POSTAL_ADDRESS)}</p></div></body></html>`;
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff"><div style="max-width:560px;margin:0 auto;padding:24px 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a2533">${inner}<hr style="border:none;border-top:1px solid #e5e5e5;margin:28px 0 12px"><p style="font-size:12px;color:#777">Mortgage Free Movement provides education only and is not a lender. Nothing in this email is financial, legal or tax advice.<br>${esc(POSTAL_ADDRESS)}</p></div></body></html>`;
 }
 
 function button(label: string, href: string) {
