@@ -8,10 +8,10 @@ export const UA =
 
 export const SITE_URL = (Deno.env.get("SITE_URL") || "https://mortgagefreemovement.com").replace(/\/$/, "");
 
-// The GHL templates hard-coded this line. It is a setting now.
+// Mailing address for every email footer. Set the POSTAL_ADDRESS secret to override.
 // Change it with: supabase secrets set POSTAL_ADDRESS="..."
 export const POSTAL_ADDRESS = Deno.env.get("POSTAL_ADDRESS") ||
-  "Replace Your University, 730 Cool Springs Blvd, Suite 620, Franklin, TN 37067";
+  "Mortgage Free Movement, 15985 Preserve Marketplace #1111, Odessa, FL 33556";
 
 export const FROM_EMAIL = Deno.env.get("FROM_EMAIL") || "hello@mortgagefreemovement.com";
 export const FROM_NAME = Deno.env.get("FROM_NAME") || "Mortgage Free Movement";

@@ -105,7 +105,7 @@ Set these with `supabase secrets set NAME=value`. Names only are listed in `.env
 
 `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are injected into Edge Functions. Do not copy them into the website.
 
-**Postal address.** The eleven sequence emails used to end with a hard-coded line: `Replace Your University, 730 Cool Springs Blvd, Suite 620, Franklin, TN 37067`. That line is now the `POSTAL_ADDRESS` secret. If you do not set it, the functions keep that same line so the mail matches what was written. Set the secret if Mortgage Free Movement should show a different address. The rest of each email is the original copy.
+**Postal address.** Every email footer shows the mailing address in the `POSTAL_ADDRESS` setting. If the secret is not set, the functions use the default in `_shared/http.ts`: `Mortgage Free Movement, 15985 Preserve Marketplace #1111, Odessa, FL 33556`. Set the secret only if it changes.
 
 ### 5. Deploy the functions
 
