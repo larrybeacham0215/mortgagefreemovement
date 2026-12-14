@@ -10,11 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "source"
 OUT_EMAILS = ROOT / "supabase" / "functions" / "_shared" / "templates.ts"
 
-BOOK_TITLE = "The FLIP Method Ebook, $4.99 | Mortgage Free Movement"
+BOOK_TITLE = "The FLIP Method Ebook by Larry Beacham, $4.99 | Mortgage Free Movement"
 BOOK_DESC = (
-    "The FLIP Method by Larry Beacham, an ebook for $4.99. Find your interest "
-    "line, learn how the money moves, and see if a line of credit could fit. "
-    "Education only."
+    "Paid your mortgage for years and the balance barely moves? The FLIP Method is a $4.99 ebook "
+    "that shows where the interest sits on your own paperwork and how the money moves. Education only."
 )
 
 VIDEO_KEYS = {
@@ -237,13 +236,8 @@ def build_pages():
             prepare("terms.html", "plain"),
             "Terms of Use | Mortgage Free Movement",
         ),
-        "flip/index.html": wrap(
-            prepare_paid("sales-page-code.html"),
-            "The FLIP Method | Mortgage Free Movement",
-            "Ebook (PDF) of The FLIP Method by Larry Beacham. Education only.",
-            robots="noindex",
-            tail=PAID_JS,
-        ),
+        # The old long sales letter is retired. / is the sales page now.
+        "flip/index.html": wrap(REDIRECT_TO_BOOK, "The FLIP Method | Mortgage Free Movement", robots="noindex"),
         "upsell/index.html": wrap(
             prepare_paid("upsell-page-code.html"),
             "Companion Course | Mortgage Free Movement",

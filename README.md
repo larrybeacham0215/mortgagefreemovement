@@ -38,7 +38,7 @@ python3 scripts/build.py
 | `/checkout/` | Order form: ebook, optional audiobook add-on. Shows "Opening soon" while payments are off |
 | `/upsell/` | The $37 companion course, offered after purchase |
 | `/order-thank-you/` | After purchase: download links |
-| `/flip/` | The longer sales letter for the same ebook. Not linked from the site |
+| /flip/ | Old link. Redirects to /book/. The old long sales letter is in source/pages-retired/ |
 | `/calculator/` | Free loan calculator. The email gate works |
 | `/call/` | Sends people to the same Replace Your University booking link as today |
 | `/privacy/` and `/terms/` | The site's privacy and terms wording |
