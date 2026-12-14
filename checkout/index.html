@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Mortgage Free Movement</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Checkout | Mortgage Free Movement">
+<meta property="og:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
+<link rel="icon" href="/assets/images/mfm-flip-favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#f4f1ed}
+body{font-family:"DM Sans",ui-sans-serif,system-ui,sans-serif;color:#272f37;line-height:1.6}
+.bar{background:#061221;color:#fff;padding:1rem 1.25rem}
+.bar a{color:#fff;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.bar a b{color:#ec6f00}
+.wrap{max-width:640px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-family:Archivo,sans-serif;font-weight:800;color:#061221;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.1;margin:0}
+.lead{color:#4d5660;margin:.8rem 0 1.4rem}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:16px;padding:1.25rem 1.2rem 1.4rem}
+.line{display:flex;justify-content:space-between;gap:1rem;font-weight:700;color:#061221}
+.line span{font-weight:500;color:#4d5660}
+label{display:block;margin-top:1rem;font-weight:600;color:#061221}
+input[type=text],input[type=email]{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;padding:.8rem .9rem;border:1px solid #D0D5DD;border-radius:8px;font:inherit;font-size:1rem}
+.bump{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.1rem;background:#fff7f0;border:1px solid #f0d3b8;border-radius:12px;padding:.9rem 1rem;font-weight:700;color:#061221}
+.bump input{margin-top:.25rem;width:18px;height:18px;flex:none;accent-color:#ec6f00}
+.bump small{display:block;font-weight:500;color:#4d5660;margin-top:.25rem}
+button{display:block;width:100%;margin-top:1.2rem;background:#ec6f00;color:#fff;border:0;border-radius:12px;padding:.95rem 1rem;font-family:Archivo,sans-serif;font-weight:700;font-size:1.05rem;cursor:pointer}
+button:disabled{opacity:.7;cursor:wait}
+.fine{font-size:.88rem;color:#4d5660;margin:.7rem 0 0}
+#pay-note{color:#9a4700;font-weight:600}
+</style>
+</head>
+<body>
+<div class="bar"><a href="/">Mortgage Free <b>Movement</b></a></div>
+<main class="wrap">
+<h1>You're one step away.</h1>
+<p class="lead">Your download link appears right after checkout and lands in your inbox.</p>
+<form class="card" id="pay-form" novalidate>
+<div class="line">The FLIP Method (ebook, PDF) <span>$4.99</span></div>
+<label class="bump"><input type="checkbox" name="audiobook"><span id="bump-label">Yes! Add the audiobook for just $12</span></label>
+<p class="fine">The audiobook of The FLIP Method, delivered by email with your book. One-time payment. Delivered by email with your book.</p>
+<label>First name<input type="text" name="first_name" autocomplete="given-name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<button type="submit">Complete my order</button>
+<p class="fine">Secure checkout. Education only, not a lender. Refund within 30 days if the book is not useful to you: hello@mortgagefreemovement.com</p>
+<p class="fine" id="pay-note" hidden></p>
+</form>
+</main>
+<script src="/assets/site-config.js"></script>
+<script src="/assets/mfm-paid.js"></script>
+</body>
+</html>

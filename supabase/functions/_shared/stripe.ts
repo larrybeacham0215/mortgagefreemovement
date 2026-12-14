@@ -1,0 +1,81 @@
+import { UA } from "./http.ts";
+
+export function paymentsOn() {
+  return Deno.env.get("STRIPE_ENABLED") === "true";
+}
+
+export function priceCents(name: string, fallback: number) {
+  const n = Number(Deno.env.get(name) || String(fallback));
+  if (!Number.isInteger(n) || n < 50 || n > 100000) return fallback;
+  return n;
+}
+
+async function stripe(path: string, params: Record<string, string>, method = "POST") {
+  const key = Deno.env.get("STRIPE_SECRET_KEY");
+  if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
+  const url = method === "GET"
+    ? "https://api.stripe.com/v1/" + path + "?" + new URLSearchParams(params).toString()
+    : "https://api.stripe.com/v1/" + path;
+  const res = await fetch(url, {
+    method,
+    headers: {
+      Authorization: "Bearer " + key,
+      "Content-Type": "application/x-www-form-urlencoded",
+      "User-Agent": UA,
+    },
+    body: method === "GET" ? undefined : new URLSearchParams(params),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    console.error("stripe error", res.status);
+    throw new Error(data?.error?.message || "Stripe request failed");
+  }
+  return data;
+}
+
+export function createCheckout(params: Record<string, string>) {
+  return stripe("checkout/sessions", params, "POST");
+}
+
+export function getSession(id: string) {
+  return stripe("checkout/sessions/" + encodeURIComponent(id), {
+    "expand[]": "payment_intent",
+  }, "GET");
+}
+
+export function createPaymentIntent(params: Record<string, string>) {
+  return stripe("payment_intents", params, "POST");
+}
+
+function timingSafeEqual(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let out = 0;
+  for (let i = 0; i < a.length; i++) out |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return out === 0;
+}
+
+export async function verifyStripeSignature(raw: string, header: string, secret: string) {
+  const v1s: string[] = [];
+  let t = "";
+  for (const part of header.split(",")) {
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    const k = part.slice(0, eq).trim();
+    const v = part.slice(eq + 1).trim();
+    if (k === "t") t = v;
+    if (k === "v1") v1s.push(v);
+  }
+  if (!t || v1s.length === 0) return false;
+  const age = Math.abs(Date.now() / 1000 - Number(t));
+  if (!Number.isFinite(age) || age > 300) return false;
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + raw));
+  const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return v1s.some((v) => timingSafeEqual(v, hex));
+}

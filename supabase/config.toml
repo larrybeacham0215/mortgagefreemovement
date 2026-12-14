@@ -1,0 +1,26 @@
+project_id = "mortgagefreemovement"
+
+# Forms, the drip cron, Stripe, and the unsubscribe link do not send a
+# logged-in user JWT. Each function checks its own secret where one is
+# required. Deploy with: supabase functions deploy --no-verify-jwt
+
+[functions.lead]
+verify_jwt = false
+
+[functions.drip]
+verify_jwt = false
+
+[functions.mark-booked]
+verify_jwt = false
+
+[functions.unsubscribe]
+verify_jwt = false
+
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.upsell]
+verify_jwt = false
