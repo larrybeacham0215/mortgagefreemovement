@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "source"
 OUT_EMAILS = ROOT / "supabase" / "functions" / "_shared" / "templates.ts"
 
-BOOK_TITLE = "The FLIP Method Ebook by Larry Beacham, $4.99 | Mortgage Free Movement"
+BOOK_TITLE = "The FLIP Method Ebook, $4.99 | Mortgage Free Movement"
 BOOK_DESC = (
     "Paid your mortgage for years and the balance barely moves? The FLIP Method is a $4.99 ebook "
     "that shows where the interest sits on your own paperwork and how the money moves. Education only."
