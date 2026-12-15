@@ -1,0 +1,82 @@
+import { sendEmail } from "./brevo.ts";
+import { esc, POSTAL_ADDRESS, SITE_URL } from "./http.ts";
+
+const CALL = SITE_URL + "/call";
+const HELP_EMAIL = "hello@mortgagefreemovement.com";
+
+export function accessUrl(token: string, anchor = "") {
+  return SITE_URL + "/access/?t=" + encodeURIComponent(token) + (anchor ? "#" + anchor : "");
+}
+
+function shell(inner: string) {
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f1ed"><div style="max-width:560px;margin:0 auto;padding:24px 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a2533"><div style="background:#ffffff;border-radius:14px;padding:24px 22px">${inner}</div>${help()}<p style="font-size:12px;color:#777;margin-top:18px">Mortgage Free Movement provides education only, not financial, legal or tax advice.<br>${esc(POSTAL_ADDRESS)}</p></div></body></html>`;
+}
+
+function help() {
+  return `<div style="background:#061221;color:#ffffff;border-radius:14px;padding:18px 20px;margin-top:16px"><p style="margin:0;font-size:15px"><strong style="color:#ff8a1f">Questions or trouble with your order?</strong><br>Email <a href="mailto:${HELP_EMAIL}" style="color:#ffffff;text-decoration:underline">${HELP_EMAIL}</a> and include the email you used at checkout.</p></div>`;
+}
+
+function button(label: string, href: string) {
+  return `<p style="margin:20px 0"><a href="${esc(href)}" style="background:#ec6f00;color:#ffffff;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:10px;display:inline-block">${esc(label)}</a></p>`;
+}
+
+function keep() {
+  return `<p style="font-size:14px;color:#4d5660">Keep this email. Your page link works anytime and is just for you, so please don't share it. If you can't find this email later, check your spam or promotions folder.</p>`;
+}
+
+function callBlock() {
+  return `<p>P.S. When you want to look at your own numbers with someone, you can book a call. It's a coaching conversation, not a loan offer.</p>${button("Book a call", CALL)}<p style="font-size:14px;color:#4d5660;margin-top:-8px">I may receive a referral fee if you work with Replace Your University.</p>`;
+}
+
+function hi(firstName: string) {
+  return esc((firstName || "").trim() || "there");
+}
+
+export function ebookEmail(firstName: string, token: string) {
+  return shell(`
+    <p>Hi ${hi(firstName)},</p>
+    <p>Thank you for getting The FLIP Method. Your ebook is ready on your private download page.</p>
+    ${button("Download your ebook", accessUrl(token, "ebook"))}
+    <p><strong>On a phone:</strong> tap the button, open the PDF, then tap Share and choose Save to Files (iPhone) or Download (Android).<br><strong>On a computer:</strong> click the button and save the PDF to your desktop or documents.</p>
+    <p><strong>Where to start tonight:</strong> turn to Chapter 2. Find your Loan Estimate (page 3) or Closing Disclosure (page 5) and write down two numbers, Total of Payments and TIP. Most homeowners have never looked at them.</p>
+    ${keep()}
+    <p>Larry Beacham<br>Mortgage Free Movement</p>
+    ${callBlock()}
+  `);
+}
+
+export function audiobookEmail(firstName: string, token: string) {
+  return shell(`
+    <p>Hi ${hi(firstName)},</p>
+    <p>Thank you for adding the audiobook. It's ready on your private page, right under your ebook.</p>
+    ${button("Play your audiobook", accessUrl(token, "audiobook"))}
+    <p>Press play to listen right in your browser, chapter by chapter. Prefer an app? Download the whole audiobook as one file with chapters, or save the chapters one at a time.</p>
+    ${keep()}
+    <p>Larry Beacham<br>Mortgage Free Movement</p>
+  `);
+}
+
+export function courseEmail(firstName: string, token: string) {
+  return shell(`
+    <p>Hi ${hi(firstName)},</p>
+    <p>Your FLIP Method Companion Course is open. No login needed. Your private page is the key.</p>
+    ${button("Start your course", accessUrl(token, "course"))}
+    <p>There are 10 video lessons, and each one follows part of the book. Read a chapter, then watch its lesson to see the numbers move. Or watch first, then read to go deeper.</p>
+    <p>If you only watch one lesson this week, make it Lesson 6, How the Money Moves. It matches Chapter 8, where the whole idea clicks for most people.</p>
+    ${keep()}
+    <p>Larry Beacham<br>Mortgage Free Movement</p>
+    ${callBlock()}
+  `);
+}
+
+export function sendEbook(to: string, firstName: string, token: string) {
+  return sendEmail(to, "Your copy of The FLIP Method is ready", ebookEmail(firstName, token));
+}
+
+export function sendAudiobook(to: string, firstName: string, token: string) {
+  return sendEmail(to, "Your FLIP Method audiobook is ready", audiobookEmail(firstName, token));
+}
+
+export function sendCourse(to: string, firstName: string, token: string) {
+  return sendEmail(to, "Your FLIP Method Companion Course is open", courseEmail(firstName, token));
+}

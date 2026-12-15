@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe | Mortgage Free Movement</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/images/mfm-flip-favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#061221;color:#fff;font-family:"DM Sans",sans-serif}
+main{max-width:36rem;margin:0 auto;padding:4rem 1.25rem;text-align:center}
+h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15}
+p{color:rgba(255,255,255,.8);line-height:1.6}
+a{color:#f3b784}
+</style>
+</head>
+<body>
+<main>
+<h1>Unsubscribe</h1>
+<p id="status">One moment.</p>
+<p><a href="/">Back to Mortgage Free Movement</a></p>
+</main>
+<script src="/assets/site-config.js"></script>
+<script>
+(function () {
+  var status = document.getElementById("status");
+  var token = new URLSearchParams(location.search).get("t") || "";
+  if (!token) {
+    status.textContent = "This unsubscribe link is missing its token.";
+    return;
+  }
+  var cfg = window.MFM || {};
+  var url = "";
+  if (cfg.supabaseUrl) url = String(cfg.supabaseUrl).replace(/\/$/, "") + "/functions/v1/unsubscribe";
+  else if (location.hostname === "localhost" || location.hostname === "127.0.0.1") url = "/api/unsubscribe";
+  if (!url) {
+    status.textContent = "Unsubscribe is not connected yet.";
+    return;
+  }
+  var headers = { "Content-Type": "application/json" };
+  if (cfg.supabaseAnonKey) {
+    headers.apikey = cfg.supabaseAnonKey;
+    headers.Authorization = "Bearer " + cfg.supabaseAnonKey;
+  }
+  fetch(url, { method: "POST", headers: headers, body: JSON.stringify({ token: token }) })
+    .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+    .then(function (r) {
+      status.textContent = (r.ok && r.data && r.data.ok)
+        ? "You are unsubscribed. You will not get more emails in this series."
+        : "We could not find that unsubscribe link. Reply to any email and we will take you off.";
+    })
+    .catch(function () {
+      status.textContent = "Something went wrong. Please try the link again.";
+    });
+})();
+</script>
+</body>
+</html>

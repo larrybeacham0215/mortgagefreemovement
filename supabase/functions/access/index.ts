@@ -1,0 +1,69 @@
+// Private members page data. GET ?t=ACCESS_TOKEN returns what this buyer owns
+// with short-lived signed links to the private storage bucket.
+// GET ?session_id=cs_... (from the Stripe success redirect) returns the token once
+// the webhook has recorded the order, so the thank-you page can show the files.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { cors, db, json } from "../_shared/http.ts";
+import { itemsFor } from "../_shared/buyers.ts";
+import { BUCKET, CHAPTERS, EBOOK, AUDIOBOOK_FULL, LESSONS } from "../_shared/catalog.ts";
+
+const TTL = 6 * 3600;
+
+function storage() {
+  const url = Deno.env.get("SUPABASE_URL")!;
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  return createClient(url, key, { auth: { persistSession: false } }).storage.from(BUCKET);
+}
+
+async function signMany(paths: string[], download = false) {
+  const s = storage();
+  const out: Record<string, string> = {};
+  await Promise.all(paths.map(async (p) => {
+    const { data } = await s.createSignedUrl(p, TTL, download ? { download: true } : undefined);
+    out[p] = data?.signedUrl || "";
+  }));
+  return out;
+}
+
+Deno.serve(async (req) => {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
+  if (req.method !== "GET" && req.method !== "POST") return json({ ok: false }, 405, origin);
+  const u = new URL(req.url);
+  let token = (u.searchParams.get("t") || "").trim();
+  const sessionId = (u.searchParams.get("session_id") || "").trim();
+  const client = db();
+
+  if (!token && sessionId) {
+    if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) return json({ ok: false, error: "bad session" }, 400, origin);
+    const { data: order } = await client.from("orders").select("email").eq("stripe_session_id", sessionId).maybeSingle();
+    if (!order) return json({ ok: false, pending: true }, 202, origin);
+    const { data: b } = await client.from("buyers").select("access_token").eq("email", order.email).maybeSingle();
+    if (!b) return json({ ok: false, pending: true }, 202, origin);
+    token = b.access_token;
+  }
+  if (!/^[0-9a-f]{48}$/.test(token)) return json({ ok: false, error: "This link is not valid." }, 404, origin);
+
+  const { data: buyer } = await client.from("buyers").select("email, first_name").eq("access_token", token).maybeSingle();
+  if (!buyer) return json({ ok: false, error: "This link is not valid." }, 404, origin);
+  const items = await itemsFor(client, buyer.email);
+  const out: Record<string, unknown> = { ok: true, token, first_name: buyer.first_name || "", items };
+
+  if (items.includes("ebook")) {
+    const s = await signMany([EBOOK.path], true);
+    out.ebook = { title: EBOOK.title, download: s[EBOOK.path] };
+  }
+  if (items.includes("audiobook")) {
+    const play = await signMany(CHAPTERS.map((c) => c.path));
+    const dl = await signMany([AUDIOBOOK_FULL.path, ...CHAPTERS.map((c) => c.path)], true);
+    out.audiobook = {
+      full: { title: AUDIOBOOK_FULL.title, download: dl[AUDIOBOOK_FULL.path], size_mb: AUDIOBOOK_FULL.size_mb },
+      chapters: CHAPTERS.map((c) => ({ n: c.n, title: c.title, seconds: c.seconds, play: play[c.path], download: dl[c.path] })),
+    };
+  }
+  if (items.includes("course")) {
+    const play = await signMany(LESSONS.map((l) => l.path));
+    out.course = { lessons: LESSONS.map((l) => ({ n: l.n, title: l.title, goes_with: l.goes_with, play: play[l.path] })) };
+  }
+  return json(out, 200, origin);
+});

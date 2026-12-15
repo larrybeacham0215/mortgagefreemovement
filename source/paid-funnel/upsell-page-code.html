@@ -1,0 +1,125 @@
+<!-- Mortgage Free Movement | Upsell 1: Companion Course $37 | FLIP paid funnel (Dec 14, 2026). Paste into one Custom JS/HTML element. Placeholders in double braces get replaced before publishing. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+.mfm{--navy-deep:#061221;--navy:#0e2034;--steel:#667d94;--stone:#f4f1ed;--graphite:#272f37;--ember:#ec6f00;--teal:#006d93;--border:#d3d8de;--muted:#4d5660;--display:"Archivo",system-ui,sans-serif;--sans:"DM Sans",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;font-family:var(--sans);color:var(--graphite);background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+.mfm *{box-sizing:border-box;margin:0;padding:0}
+.mfm img{max-width:100%;display:block}
+.mfm a{color:inherit}
+.mfm h1,.mfm h2,.mfm h3{font-family:var(--display);color:var(--navy-deep);letter-spacing:-.02em;line-height:1.1}
+.mfm h1{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:800}
+.mfm h2{font-size:clamp(1.65rem,5.5vw,2.4rem);font-weight:700}
+.mfm h3{font-size:1.15rem;font-weight:700;line-height:1.3}
+.mfm .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 1.25rem}
+.mfm .narrow{max-width:700px;margin:0 auto;padding:0 1.25rem}
+.mfm .sec{padding:3.75rem 0}
+.mfm .stone{background:var(--stone)}
+.mfm .eyebrow{display:block;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ember)}
+.mfm .muted{color:var(--muted)}
+.mfm .btn{display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;background:var(--ember);color:#fff;font-family:var(--display);font-weight:700;font-size:1.12rem;text-decoration:none;padding:1.1rem 1.5rem;border-radius:.6rem;box-shadow:0 12px 30px -10px rgba(236,111,0,.65);transition:transform .15s,background .15s;text-align:center;line-height:1.2}
+.mfm .btn:hover{background:#d86500;transform:translateY(-1px)}
+@media(min-width:760px){.mfm .btn{display:inline-flex;width:auto;min-width:320px}}
+.mfm .fine{font-size:.82rem;color:var(--muted);margin-top:.7rem}
+.mfm .bar{background:var(--navy-deep);color:#fff;padding:.9rem 0}
+.mfm .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.mfm .wm{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none}
+.mfm .wm i{width:30px;height:30px;border-radius:8px;background:var(--ember);display:grid;place-items:center;font-style:normal;font-size:1rem}
+.mfm .wm b{color:var(--ember)}
+.mfm .hero{background:radial-gradient(120% 90% at 80% 10%,#16314f 0%,var(--navy-deep) 60%);color:#fff;padding:2.75rem 0 3.5rem;overflow:hidden}
+.mfm .hero h1{color:#fff}
+.mfm .hero .sub{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:rgba(255,255,255,.85);margin-top:.8rem;line-height:1.45}
+.mfm .hero .hook{margin-top:1.1rem;color:rgba(255,255,255,.82);font-size:1.05rem}
+.mfm .hero .fine{color:rgba(255,255,255,.6)}
+.mfm .hero-grid{display:grid;gap:2rem;align-items:center}
+.mfm .book{max-width:300px;margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+@media(min-width:900px){.mfm .hero-grid{grid-template-columns:1.25fr 1fr}.mfm .book{max-width:420px}.mfm .hero{padding:4.5rem 0 5rem}}
+.mfm .price{display:flex;align-items:baseline;gap:.6rem;margin:1.4rem 0 1rem}
+.mfm .price strong{font-family:var(--display);font-size:2.2rem;font-weight:800;color:#fff}
+.mfm .price span{color:rgba(255,255,255,.75)}
+.mfm .letter p{margin-top:1.05rem;font-size:1.08rem}
+.mfm .letter .big{font-family:var(--display);font-weight:700;font-size:1.35rem;color:var(--navy-deep);line-height:1.3}
+.mfm .callout{background:#fff;border-left:5px solid var(--ember);border-radius:10px;padding:1.2rem 1.3rem;margin-top:1.4rem;box-shadow:0 8px 28px -18px rgba(6,18,33,.5)}
+.mfm .callout .n{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--ember);line-height:1}
+.mfm .note{font-size:.8rem;color:var(--steel);margin-top:.5rem}
+.mfm .steps{display:grid;gap:1rem;margin-top:2rem}
+.mfm .step{display:grid;grid-template-columns:56px 1fr;gap:1rem;background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.2rem}
+.mfm .step .L{width:56px;height:56px;border-radius:12px;background:var(--navy-deep);color:var(--ember);font-family:var(--display);font-weight:800;font-size:1.8rem;display:grid;place-items:center}
+.mfm .step p{color:var(--muted);margin-top:.3rem;font-size:.98rem}
+@media(min-width:860px){.mfm .steps{grid-template-columns:1fr 1fr}}
+.mfm .pages{list-style:none;margin-top:1.8rem;display:grid;gap:.75rem}
+.mfm .pages li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem 1.1rem;background:var(--stone);border-radius:12px}
+.mfm .pages .pg{font-family:var(--display);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:var(--navy-deep);color:#fff;border-radius:6px;padding:.3rem .55rem;white-space:nowrap}
+.mfm .qa{margin-top:1.6rem;display:grid;gap:1rem}
+.mfm .qa div{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.2rem}
+.mfm .qa b{font-family:var(--display);color:var(--navy-deep);display:block;margin-bottom:.35rem}
+.mfm .notfor li{margin:.6rem 0 0 1.2rem}
+.mfm .stack{background:#fff;border:2px solid var(--navy-deep);border-radius:18px;overflow:hidden;margin-top:1.8rem}
+.mfm .stack .row{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:1.1rem 1.3rem;border-bottom:1px solid var(--border)}
+.mfm .stack .row p{color:var(--muted);font-size:.95rem;margin-top:.2rem}
+.mfm .stack .tag{font-family:var(--display);font-weight:700;color:var(--teal);white-space:nowrap}
+.mfm .stack .total{background:var(--navy-deep);color:#fff;padding:1.4rem 1.3rem;text-align:center}
+.mfm .stack .total strong{font-family:var(--display);font-size:2.4rem;font-weight:800;display:block;color:#fff}
+.mfm .ftc{font-size:.85rem;color:var(--muted);font-style:italic;margin-top:.4rem}
+.mfm .refund{display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:center;background:var(--stone);border-radius:16px;padding:1.4rem}
+.mfm .refund .seal{width:64px;height:64px;border-radius:50%;border:3px solid var(--ember);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--ember);font-size:.85rem;text-align:center;line-height:1.05}
+.mfm .author{display:grid;gap:1.2rem;align-items:center}
+@media(min-width:760px){.mfm .author{grid-template-columns:160px 1fr}}
+.mfm .author .ph{width:140px;height:140px;border-radius:50%;background:var(--navy-deep);color:var(--ember);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2.4rem}
+.mfm .foot{background:var(--navy-deep);color:rgba(255,255,255,.65);font-size:.82rem;padding:2.5rem 0 6.5rem;line-height:1.6}
+.mfm .foot a{color:rgba(255,255,255,.85)}
+.mfm .foot p+p{margin-top:.7rem}
+@media(min-width:760px){.mfm .foot{padding-bottom:2.5rem}}
+.mfm .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(6,18,33,.97);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));display:flex;gap:.8rem;align-items:center;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.mfm .sticky .btn{padding:.85rem 1rem;font-size:1rem}
+.mfm .sticky small{color:#fff;font-family:var(--display);font-weight:700;white-space:nowrap}
+@media(min-width:760px){.mfm .sticky{display:none}}
+.mfm .center{text-align:center}
+.mfm .mt1{margin-top:1rem}.mfm .mt2{margin-top:2rem}
+.mfm .progress{display:flex;gap:.4rem;margin:0 auto 1.6rem;max-width:520px}
+.mfm .progress div{flex:1;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);padding-top:.55rem;border-top:4px solid rgba(255,255,255,.2)}
+.mfm .progress .on{color:#fff;border-color:var(--ember)}
+.mfm .mods{list-style:none;display:grid;gap:.6rem;margin-top:1.5rem;counter-reset:m}
+.mfm .mods li{display:grid;grid-template-columns:40px 1fr auto;gap:.8rem;align-items:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:.85rem 1rem}
+.mfm .mods li::before{counter-increment:m;content:counter(m);width:40px;height:40px;border-radius:10px;background:var(--navy-deep);color:var(--ember);font-family:var(--display);font-weight:800;display:grid;place-items:center}
+.mfm .mods b{font-family:var(--display);color:var(--navy-deep);font-size:.98rem;display:block;line-height:1.3}
+.mfm .mods small{color:var(--steel);font-size:.8rem}
+.mfm .mods .t{font-size:.78rem;font-weight:700;color:var(--steel);white-space:nowrap}
+.mfm .no{display:block;text-align:center;margin-top:1.1rem;color:var(--muted);font-size:.95rem;text-decoration:underline}
+.mfm .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.4rem;display:grid;gap:.8rem}
+.mfm .card .btn{margin-top:.3rem}
+.mfm .ghost{background:var(--navy-deep)}
+.mfm .ghost:hover{background:#13253b}
+.mfm .hidden-slot{display:none}
+</style>
+<div class="mfm" id="top">
+<div class="bar"><div class="wrap"><a class="wm" href="https://mortgagefreemovement.com" aria-label="Mortgage Free Movement"><i>&#8962;</i><span>Mortgage <b>Free</b> Movement</span></a></div></div>
+<section class="hero" style="padding-top:2rem"><div class="narrow center">
+<div class="progress"><div class="on">Order received</div><div class="on">One more option</div><div>Your book</div></div>
+<span class="eyebrow">Wait, your book is ready. One quick option first.</span>
+<h1 style="margin-top:.7rem;font-size:clamp(2rem,7vw,3rem)">Watch the FLIP Method come to life, chapter by chapter</h1>
+<p class="hook">The FLIP Method Companion Course: short video lessons that follow the book in order, with the example numbers moving on screen. Watch anytime, on any device.</p>
+<div class="mt2"><a class="btn" href="{{UPSELL_YES}}">Yes, add the Companion Course for $37 &rarr;</a></div>
+<p class="fine">One-time $37. Added to the order you just placed, so you don't re-enter your card.</p>
+</div></section>
+<section class="sec"><div class="narrow letter">
+<p>Some ideas are easier to see than to read.</p>
+<p>In the book, Chapter 8 is where the whole idea clicks for most people: how the timing of your paycheck changes the interest you're charged. In the course, you watch it happen, day by day, on screen.</p>
+<p>Each lesson matches a chapter, so you can read a chapter and then watch it, or watch first and read to go deeper.</p>
+<ul class="mods">
+<li><span><b>Where Your Interest Hides</b><small>Chapters 1 to 6</small></span></li>
+<li><span><b>How the Money Moves</b><small>Chapters 7 and 8</small></span></li>
+<li><span><b>Doing It the Right Way</b><small>Chapters 9 to 14</small></span></li>
+<li><span><b>Tracking Your Progress</b><small>Chapter 15</small></span></li>
+</ul>
+</div></section>
+<section class="sec stone"><div class="narrow">
+<div class="stack">
+<div class="row"><div><h3>Video lessons that follow the book</h3><p>Each lesson is paired with its chapters in the book.</p></div><span class="tag">Included</span></div>
+<div class="row"><div><h3>Lifetime access</h3><p>In your own member area. Watch on any device, as often as you like.</p></div><span class="tag">Included</span></div>
+<div class="total"><span>One-time, no subscription</span><strong>$37</strong><a class="btn mt1" href="{{UPSELL_YES}}">Yes, add the Companion Course &rarr;</a></div>
+</div>
+<a class="no" href="{{UPSELL_NO}}">No thanks, I'll just read the book</a>
+</div></section>
+<footer class="foot"><div class="narrow"><p><strong>Mortgage Free Movement provides education only.</strong> We're not a lender, broker or bank, and we don't offer loans or credit. Nothing on this page is financial, legal or tax advice. Please talk with a qualified professional about your own situation.</p><p>The Millers are an illustration built from standard loan math, rounded, and are not a projection or promise. Your numbers will differ. Results vary and are not guaranteed. Examples in the course are for illustration purposes.</p><p><a href="https://mortgagefreemovement.com/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="https://mortgagefreemovement.com/terms">Terms</a> &nbsp;&middot;&nbsp; hello@mortgagefreemovement.com</p><p>Mortgage Free Movement, 15985 Preserve Marketplace #1111, Odessa, FL 33556</p></div></footer>
+</div>
