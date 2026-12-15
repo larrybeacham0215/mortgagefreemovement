@@ -63,7 +63,8 @@ Deno.serve(async (req) => {
   }
   if (items.includes("course")) {
     const play = await signMany(LESSONS.map((l) => l.path));
-    out.course = { lessons: LESSONS.map((l) => ({ n: l.n, title: l.title, goes_with: l.goes_with, play: play[l.path] })) };
+    const sheets = await signMany(LESSONS.map((l) => l.sheet), true);
+    out.course = { lessons: LESSONS.map((l) => ({ n: l.n, title: l.title, goes_with: l.goes_with, play: play[l.path], sheet: sheets[l.sheet] })) };
   }
   return json(out, 200, origin);
 });

@@ -1,7 +1,7 @@
 import { sendEmail } from "./brevo.ts";
 import { esc, POSTAL_ADDRESS, SITE_URL } from "./http.ts";
 
-const CALL = SITE_URL + "/call";
+const callUrl = () => SITE_URL + "/call";
 const HELP_EMAIL = "hello@mortgagefreemovement.com";
 
 export function accessUrl(token: string, anchor = "") {
@@ -25,7 +25,7 @@ function keep() {
 }
 
 function callBlock() {
-  return `<p>P.S. When you want to look at your own numbers with someone, you can book a call. It's a coaching conversation, not a loan offer.</p>${button("Book a call", CALL)}<p style="font-size:14px;color:#4d5660;margin-top:-8px">I may receive a referral fee if you work with Replace Your University.</p>`;
+  return `<p>P.S. When you want to look at your own numbers with someone, you can book a call. It's a coaching conversation, not a loan offer.</p>${button("Book a call", callUrl())}<p style="font-size:14px;color:#4d5660;margin-top:-8px">I may receive a referral fee if you work with Replace Your University.</p>`;
 }
 
 function hi(firstName: string) {
@@ -61,8 +61,8 @@ export function courseEmail(firstName: string, token: string) {
     <p>Hi ${hi(firstName)},</p>
     <p>Your FLIP Method Companion Course is open. No login needed. Your private page is the key.</p>
     ${button("Start your course", accessUrl(token, "course"))}
-    <p>There are 10 video lessons, and each one follows part of the book. Read a chapter, then watch its lesson to see the numbers move. Or watch first, then read to go deeper.</p>
-    <p>If you only watch one lesson this week, make it Lesson 6, How the Money Moves. It matches Chapter 8, where the whole idea clicks for most people.</p>
+    <p>There are 11 video lessons, and each one follows part of the book, with a one-page worksheet to print for every lesson. Read a chapter, then watch its lesson to see the numbers move. Or watch first, then read to go deeper.</p>
+    <p>If you only watch one lesson this week, make it Lesson 6, Why Your Paycheck Timing Matters. It matches Chapter 8, where the whole idea clicks for most people.</p>
     ${keep()}
     <p>Larry Beacham<br>Mortgage Free Movement</p>
     ${callBlock()}

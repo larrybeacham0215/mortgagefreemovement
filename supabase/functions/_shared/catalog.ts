@@ -134,65 +134,83 @@ export const CHAPTERS: { n: number; title: string; seconds: number; path: string
   }
 ];
 
-export const LESSONS: { n: number; title: string; goes_with: string; path: string }[] = [
+// Course v2 (Dec 15 2026): 11 lessons, each with a one-page worksheet. v1 files stay at course/lesson-NN.mp4.
+export const LESSONS: { n: number; title: string; goes_with: string; path: string; sheet: string }[] = [
   {
     "n": 1,
-    "title": "Welcome: Why Homeowners Feel Stuck",
-    "goes_with": "Chapter 1",
-    "path": "course/lesson-01.mp4"
+    "title": "Why So Many Homeowners Feel Stuck",
+    "goes_with": "Introduction and Chapter 1",
+    "path": "course/v2/lesson-01.mp4",
+    "sheet": "course/v2/worksheets/lesson-01-worksheet.pdf"
   },
   {
     "n": 2,
-    "title": "What Your Mortgage Really Costs",
+    "title": "The Page Most People Skip",
     "goes_with": "Chapters 2 and 3",
-    "path": "course/lesson-02.mp4"
+    "path": "course/v2/lesson-02.mp4",
+    "sheet": "course/v2/worksheets/lesson-02-worksheet.pdf"
   },
   {
     "n": 3,
-    "title": "The Two Mindsets That Keep People Stuck",
+    "title": "Two Mindsets That Keep People Stuck",
     "goes_with": "Chapters 4 and 5",
-    "path": "course/lesson-03.mp4"
+    "path": "course/v2/lesson-03.mp4",
+    "sheet": "course/v2/worksheets/lesson-03-worksheet.pdf"
   },
   {
     "n": 4,
     "title": "The Usual Ways Out, and How Far They Go",
     "goes_with": "Chapter 6",
-    "path": "course/lesson-04.mp4"
+    "path": "course/v2/lesson-04.mp4",
+    "sheet": "course/v2/worksheets/lesson-04-worksheet.pdf"
   },
   {
     "n": 5,
     "title": "The Tool Most Homeowners Never Hear Explained",
     "goes_with": "Chapter 7",
-    "path": "course/lesson-05.mp4"
+    "path": "course/v2/lesson-05.mp4",
+    "sheet": "course/v2/worksheets/lesson-05-worksheet.pdf"
   },
   {
     "n": 6,
-    "title": "How the Money Moves",
+    "title": "Why Your Paycheck Timing Matters",
     "goes_with": "Chapter 8",
-    "path": "course/lesson-06.mp4"
+    "path": "course/v2/lesson-06.mp4",
+    "sheet": "course/v2/worksheets/lesson-06-worksheet.pdf"
   },
   {
     "n": 7,
     "title": "The Skeptic's Question",
     "goes_with": "Chapter 9",
-    "path": "course/lesson-07.mp4"
+    "path": "course/v2/lesson-07.mp4",
+    "sheet": "course/v2/worksheets/lesson-07-worksheet.pdf"
   },
   {
     "n": 8,
     "title": "Variable Rates and Freezes, Honestly",
     "goes_with": "Chapter 10",
-    "path": "course/lesson-08.mp4"
+    "path": "course/v2/lesson-08.mp4",
+    "sheet": "course/v2/worksheets/lesson-08-worksheet.pdf"
   },
   {
     "n": 9,
     "title": "Your Top Questions, Answered",
     "goes_with": "Chapter 11",
-    "path": "course/lesson-09.mp4"
+    "path": "course/v2/lesson-09.mp4",
+    "sheet": "course/v2/worksheets/lesson-09-worksheet.pdf"
   },
   {
     "n": 10,
-    "title": "Who This Fits and Your Next Step",
-    "goes_with": "Chapters 12 to 15",
-    "path": "course/lesson-10.mp4"
+    "title": "Who This Fits, and Who It Doesn't",
+    "goes_with": "Chapter 12",
+    "path": "course/v2/lesson-10.mp4",
+    "sheet": "course/v2/worksheets/lesson-10-worksheet.pdf"
+  },
+  {
+    "n": 11,
+    "title": "Your Next Steps",
+    "goes_with": "Chapters 13 to 15",
+    "path": "course/v2/lesson-11.mp4",
+    "sheet": "course/v2/worksheets/lesson-11-worksheet.pdf"
   }
 ];

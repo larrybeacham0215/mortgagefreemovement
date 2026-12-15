@@ -5,7 +5,7 @@
 // The Stripe account is shared with other businesses, so only sessions with
 // metadata.app = "mfm" are handled. Everything else is acknowledged and ignored.
 import { sendAudiobook, sendCourse, sendEbook } from "../_shared/deliver.ts";
-import { db } from "../_shared/http.ts";
+import { db, refreshSiteUrl } from "../_shared/http.ts";
 import { cfg } from "../_shared/config.ts";
 import { buyerToken } from "../_shared/buyers.ts";
 import { verifyStripeSignature } from "../_shared/stripe.ts";
@@ -33,8 +33,12 @@ Deno.serve(async (req) => {
   if (!sessionId) return new Response("missing session", { status: 400 });
 
   const client = db();
-  const { data: existing } = await client.from("orders").select("id, delivery_sent_at").eq("stripe_session_id", sessionId).maybeSingle();
+  const { data: existing } = await client.from("orders").select("id, delivery_sent_at, status").eq("stripe_session_id", sessionId).maybeSingle();
   if (existing?.delivery_sent_at) return ok({ duplicate: true });
+  // delivery_sent_at stays empty until Brevo accepts every email, so a Stripe
+  // retry after a failed send is not treated as a duplicate.
+
+  await refreshSiteUrl();
 
   const email = String(session.customer_details?.email || session.customer_email || meta.email || "").toLowerCase();
   const first = String(meta.first_name || "");
@@ -52,23 +56,45 @@ Deno.serve(async (req) => {
     stripe_customer_id: customer || null,
     items,
     amount_cents: session.amount_total ?? null,
-    status: "paid",
+    // A retry must not flip a refunded order back to paid.
+    status: existing?.status && existing.status !== "paid" ? existing.status : "paid",
     livemode: event.livemode === true,
-    delivery_sent_at: new Date().toISOString(),
   };
-  if (existing) await client.from("orders").update(row).eq("id", existing.id);
-  else {
-    const { error } = await client.from("orders").insert(row);
+  let orderId: string | null = existing?.id ?? null;
+  if (existing) {
+    const { error } = await client.from("orders").update(row).eq("id", existing.id);
+    if (error) console.error("order update failed");
+  } else {
+    const { data: inserted, error } = await client.from("orders").insert(row).select("id").maybeSingle();
     if (error) console.error("order insert failed");
+    orderId = inserted?.id ?? null;
   }
 
+  const failures: string[] = [];
   if (email) {
     const token = await buyerToken(client, email, first);
-    if (kind === "course") await sendCourse(email, first, token);
-    else {
-      await sendEbook(email, first, token);
-      if (audiobook) await sendAudiobook(email, first, token);
+    if (kind === "course") {
+      const r = await sendCourse(email, first, token);
+      if (!r.ok) failures.push("course: " + (r.error || "send failed"));
+    } else {
+      const r = await sendEbook(email, first, token);
+      if (!r.ok) failures.push("ebook: " + (r.error || "send failed"));
+      if (audiobook) {
+        const a = await sendAudiobook(email, first, token);
+        if (!a.ok) failures.push("audiobook: " + (a.error || "send failed"));
+      }
     }
+  } else {
+    failures.push("no buyer email on the session");
   }
+
+  if (failures.length) {
+    const msg = failures.join(" | ").slice(0, 1000);
+    console.error("delivery email failed", msg);
+    if (orderId) await client.from("orders").update({ delivery_error: msg }).eq("id", orderId);
+    // Non-2xx makes Stripe retry this event later.
+    return new Response(JSON.stringify({ received: false, delivery: "failed" }), { status: 500, headers: { "Content-Type": "application/json" } });
+  }
+  if (orderId) await client.from("orders").update({ delivery_sent_at: new Date().toISOString(), delivery_error: null }).eq("id", orderId);
   return ok({ items });
 });

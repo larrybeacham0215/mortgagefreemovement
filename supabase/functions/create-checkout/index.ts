@@ -1,6 +1,6 @@
 // Creates a Stripe Checkout session for the $4.99 ebook and the optional audiobook.
 // Refuses unless STRIPE_ENABLED is the word true.
-import { clean, cors, EMAIL_RE, json, SITE_URL } from "../_shared/http.ts";
+import { clean, cors, EMAIL_RE, json, refreshSiteUrl } from "../_shared/http.ts";
 import { createCheckout, paymentsOn, priceCents } from "../_shared/stripe.ts";
 
 Deno.serve(async (req) => {
@@ -8,6 +8,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405, origin);
   if (!(await paymentsOn())) return json({ ok: false, error: "Payments are switched off." }, 403, origin);
+  const SITE_URL = await refreshSiteUrl();
 
   let body: Record<string, unknown> = {};
   try {

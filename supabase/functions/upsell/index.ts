@@ -4,7 +4,7 @@
 // Refuses unless STRIPE_ENABLED is the word true.
 import { sendCourse } from "../_shared/deliver.ts";
 import { buyerToken, itemsFor } from "../_shared/buyers.ts";
-import { clean, cors, db, json, SITE_URL } from "../_shared/http.ts";
+import { clean, cors, db, json, refreshSiteUrl } from "../_shared/http.ts";
 import { createCheckout, createPaymentIntent, getSession, paymentsOn, priceCents } from "../_shared/stripe.ts";
 
 Deno.serve(async (req) => {
@@ -12,6 +12,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405, origin);
   if (!(await paymentsOn())) return json({ ok: false, error: "Payments are switched off." }, 403, origin);
+  const SITE_URL = await refreshSiteUrl();
 
   let body: Record<string, unknown> = {};
   try {
@@ -62,7 +63,7 @@ Deno.serve(async (req) => {
         "metadata[first_name]": first,
       });
       if (intent.status === "succeeded") {
-        await client.from("orders").insert({
+        const { data: courseOrder } = await client.from("orders").insert({
           email,
           first_name: first || null,
           stripe_payment_intent: intent.id,
@@ -72,9 +73,15 @@ Deno.serve(async (req) => {
           amount_cents: amount,
           status: "paid",
           livemode: intent.livemode === true,
-          delivery_sent_at: new Date().toISOString(),
-        });
-        if (email) await sendCourse(email, first, await buyerToken(client, email, first));
+        }).select("id").maybeSingle();
+        // delivery_sent_at is set only after Brevo accepts the email.
+        const sent = email ? await sendCourse(email, first, await buyerToken(client, email, first)) : { ok: false, error: "no buyer email" };
+        if (courseOrder?.id) {
+          await client.from("orders").update(sent.ok
+            ? { delivery_sent_at: new Date().toISOString(), delivery_error: null }
+            : { delivery_error: ("course: " + (sent.error || "send failed")).slice(0, 1000) }).eq("id", courseOrder.id);
+        }
+        if (!sent.ok) console.error("course delivery email failed", sent.error);
         return json({ ok: true, redirect: thanks }, 200, origin);
       }
     } catch {

@@ -168,9 +168,9 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:16/9;margin-bot
     if (d.course) {
       n++;
       var ls = d.course.lessons.map(function(l, i){
-        return '<li data-i="' + i + '"><button class="play" aria-label="Play ' + esc(l.title) + '">' + I.tri + '</button><span class="t">Lesson ' + l.n + ': ' + esc(l.title) + '<small>Goes with ' + esc(l.goes_with) + '</small></span></li>';
+        return '<li data-i="' + i + '"><button class="play" aria-label="Play ' + esc(l.title) + '">' + I.tri + '</button><span class="t">Lesson ' + l.n + ': ' + esc(l.title) + '<small>Goes with ' + esc(l.goes_with) + '</small></span>' + (l.sheet ? '<a class="dl" href="' + esc(l.sheet) + '" aria-label="Download the Lesson ' + l.n + ' worksheet" title="Worksheet">' + I.dl + '</a>' : '') + '</li>';
       }).join("");
-      html += step(n, I.video, "Your course", "Watch the 10 video lessons right here.",
+      html += step(n, I.video, "Your course", "Watch the 11 video lessons right here. Tap the arrow beside a lesson to save its one-page worksheet.",
         '<button class="btn" id="cOpen">' + I.play + 'Start your course</button>' +
         '<div class="panel" id="cPanel" hidden><p class="now" id="cNow"></p><video id="vid" controls playsinline preload="none"></video><ul class="list" id="cList">' + ls + '</ul></div>');
     }
