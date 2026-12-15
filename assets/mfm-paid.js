@@ -94,6 +94,13 @@
     });
   }
 
+  // Carry the Stripe session to the thank-you page so it can show the buyer's files.
+  var sid = new URLSearchParams(location.search).get("session_id");
+  var thanks = "/order-thank-you/" + (sid ? "?session_id=" + encodeURIComponent(sid) : "");
+  if (sid) {
+    document.querySelectorAll("a[href='/order-thank-you/']").forEach(function (a) { a.setAttribute("href", thanks); });
+  }
+
   document.querySelectorAll("[data-upsell='yes']").forEach(function (a) {
     a.addEventListener("click", function (ev) {
       if (!cfg.paymentsEnabled) return;
@@ -101,7 +108,7 @@
       var session = new URLSearchParams(location.search).get("session_id");
       var url = fnUrl("upsell");
       if (!session || !url) {
-        location.href = "/order-thank-you/";
+        location.href = thanks;
         return;
       }
       a.setAttribute("aria-busy", "true");
@@ -113,9 +120,9 @@
         return res.json();
       }).then(function (data) {
         if (data && data.url) location.href = data.url;
-        else location.href = (data && data.redirect) || "/order-thank-you/?course=1";
+        else location.href = (data && data.redirect) || thanks;
       }).catch(function () {
-        location.href = "/order-thank-you/";
+        location.href = thanks;
       });
     });
   });

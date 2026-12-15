@@ -2,17 +2,16 @@
 // Charges the card saved by Checkout when Stripe attached one. If that
 // charge cannot complete off-session, returns a second Checkout url.
 // Refuses unless STRIPE_ENABLED is the word true.
-// Deploy: supabase functions deploy upsell --no-verify-jwt
 import { sendCourse } from "../_shared/deliver.ts";
-import { clean, cors, db, json } from "../_shared/http.ts";
+import { buyerToken, itemsFor } from "../_shared/buyers.ts";
+import { clean, cors, db, json, SITE_URL } from "../_shared/http.ts";
 import { createCheckout, createPaymentIntent, getSession, paymentsOn, priceCents } from "../_shared/stripe.ts";
-import { SITE_URL } from "../_shared/http.ts";
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405, origin);
-  if (!paymentsOn()) return json({ ok: false, error: "Payments are switched off." }, 403, origin);
+  if (!(await paymentsOn())) return json({ ok: false, error: "Payments are switched off." }, 403, origin);
 
   let body: Record<string, unknown> = {};
   try {
@@ -22,6 +21,7 @@ Deno.serve(async (req) => {
   }
   const sessionId = clean(body.session_id, 120);
   if (!sessionId.startsWith("cs_")) return json({ ok: false, error: "Missing session." }, 400, origin);
+  const thanks = "/order-thank-you/?session_id=" + encodeURIComponent(sessionId);
 
   let session;
   try {
@@ -29,25 +29,22 @@ Deno.serve(async (req) => {
   } catch {
     return json({ ok: false, error: "We could not find that order." }, 404, origin);
   }
-  if (session.payment_status !== "paid") {
+  if (session.payment_status !== "paid" || session.metadata?.app !== "mfm") {
     return json({ ok: false, error: "That order is not paid yet." }, 400, origin);
   }
 
-  const email = String(session.customer_email || session.customer_details?.email || session.metadata?.email || "").toLowerCase();
+  const email = String(session.customer_details?.email || session.customer_email || session.metadata?.email || "").toLowerCase();
   const first = String(session.metadata?.first_name || "");
   const customer = typeof session.customer === "string" ? session.customer : "";
   const pi = session.payment_intent && typeof session.payment_intent === "object" ? session.payment_intent : null;
   const paymentMethod = pi && typeof pi.payment_method === "string" ? pi.payment_method : "";
   const client = db();
 
-  if (email) {
-    const { data: prior } = await client.from("orders").select("id").eq("email", email).contains("items", ["course"]).limit(1);
-    if (prior && prior.length) {
-      return json({ ok: true, redirect: "/order-thank-you/?course=1" }, 200, origin);
-    }
+  if (email && (await itemsFor(client, email)).includes("course")) {
+    return json({ ok: true, redirect: thanks }, 200, origin);
   }
 
-  const amount = priceCents("COURSE_PRICE_CENTS", 3700);
+  const amount = await priceCents("COURSE_PRICE_CENTS", 3700);
 
   if (customer && paymentMethod) {
     try {
@@ -58,7 +55,8 @@ Deno.serve(async (req) => {
         payment_method: paymentMethod,
         off_session: "true",
         confirm: "true",
-        description: "FLIP Method Companion Course",
+        description: "Mortgage Free Movement: FLIP Method Companion Course",
+        "metadata[app]": "mfm",
         "metadata[kind]": "course",
         "metadata[email]": email,
         "metadata[first_name]": first,
@@ -73,10 +71,11 @@ Deno.serve(async (req) => {
           items: ["course"],
           amount_cents: amount,
           status: "paid",
+          livemode: intent.livemode === true,
           delivery_sent_at: new Date().toISOString(),
         });
-        if (email) await sendCourse(email, first);
-        return json({ ok: true, redirect: "/order-thank-you/?course=1" }, 200, origin);
+        if (email) await sendCourse(email, first, await buyerToken(client, email, first));
+        return json({ ok: true, redirect: thanks }, 200, origin);
       }
     } catch {
       console.error("off-session course charge did not complete");
@@ -87,14 +86,16 @@ Deno.serve(async (req) => {
     const params: Record<string, string> = {
       mode: "payment",
       success_url: SITE_URL + "/order-thank-you/?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: SITE_URL + "/order-thank-you/",
+      cancel_url: SITE_URL + thanks,
+      "metadata[app]": "mfm",
       "metadata[kind]": "course",
       "metadata[email]": email,
       "metadata[first_name]": first,
+      "payment_intent_data[metadata][app]": "mfm",
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "usd",
       "line_items[0][price_data][unit_amount]": String(amount),
-      "line_items[0][price_data][product_data][name]": "FLIP Method Companion Course",
+      "line_items[0][price_data][product_data][name]": "FLIP Method Companion Course (digital access)",
     };
     if (customer) params.customer = customer;
     else if (email) params.customer_email = email;
