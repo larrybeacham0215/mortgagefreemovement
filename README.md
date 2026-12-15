@@ -44,7 +44,7 @@ python3 scripts/build.py
 | `/privacy/` and `/terms/` | The site's privacy and terms wording |
 | any other path | The same 404 page the live site shows |
 
-Nothing public offers a free class, a free book, or a sign-up for either. The class videos are now the companion course material and sit in `/media/`. No public page embeds them.
+Nothing public offers a free class, a free book, or a sign-up for either. The class videos and the ebook PDF are not in this repo. Paid files live in a private storage bucket.
 
 ## What you set before go-live
 
