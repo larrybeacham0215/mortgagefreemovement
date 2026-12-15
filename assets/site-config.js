@@ -13,7 +13,7 @@ window.MFM = {
   paidBook: false,
   /* Stripe checkout stays off until this is true AND the server secret
      STRIPE_ENABLED is the word true. */
-  paymentsEnabled: false,
+  paymentsEnabled: true,
   audiobookPriceCents: 1200,
   ebookPriceCents: 499,
   coursePriceCents: 3700,
