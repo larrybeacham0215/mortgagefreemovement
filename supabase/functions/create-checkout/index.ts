@@ -1,6 +1,5 @@
 // Creates a Stripe Checkout session for the $4.99 ebook and the optional audiobook.
 // Refuses unless STRIPE_ENABLED is the word true.
-// Deploy: supabase functions deploy create-checkout --no-verify-jwt
 import { clean, cors, EMAIL_RE, json, SITE_URL } from "../_shared/http.ts";
 import { createCheckout, paymentsOn, priceCents } from "../_shared/stripe.ts";
 
@@ -8,7 +7,7 @@ Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405, origin);
-  if (!paymentsOn()) return json({ ok: false, error: "Payments are switched off." }, 403, origin);
+  if (!(await paymentsOn())) return json({ ok: false, error: "Payments are switched off." }, 403, origin);
 
   let body: Record<string, unknown> = {};
   try {
@@ -22,8 +21,8 @@ Deno.serve(async (req) => {
   if (!first) return json({ ok: false, error: "Please enter your first name." }, 400, origin);
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please enter a valid email." }, 400, origin);
 
-  const ebook = priceCents("EBOOK_PRICE_CENTS", 499);
-  const audio = priceCents("AUDIOBOOK_PRICE_CENTS", 1200);
+  const ebook = await priceCents("EBOOK_PRICE_CENTS", 499);
+  const audio = await priceCents("AUDIOBOOK_PRICE_CENTS", 1200);
   const params: Record<string, string> = {
     mode: "payment",
     customer_creation: "always",
@@ -31,6 +30,9 @@ Deno.serve(async (req) => {
     success_url: SITE_URL + "/upsell/?session_id={CHECKOUT_SESSION_ID}",
     cancel_url: SITE_URL + "/checkout/",
     "payment_intent_data[setup_future_usage]": "off_session",
+    "payment_intent_data[description]": "Mortgage Free Movement: The FLIP Method",
+    "payment_intent_data[metadata][app]": "mfm",
+    "metadata[app]": "mfm",
     "metadata[kind]": "ebook",
     "metadata[audiobook]": audiobook ? "1" : "0",
     "metadata[email]": email,
@@ -38,15 +40,14 @@ Deno.serve(async (req) => {
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(ebook),
-    "line_items[0][price_data][product_data][name]": "The FLIP Method (ebook)",
+    "line_items[0][price_data][product_data][name]": "The FLIP Method (digital download)",
   };
   if (audiobook) {
     params["line_items[1][quantity]"] = "1";
     params["line_items[1][price_data][currency]"] = "usd";
     params["line_items[1][price_data][unit_amount]"] = String(audio);
-    params["line_items[1][price_data][product_data][name]"] = "The FLIP Method audiobook";
+    params["line_items[1][price_data][product_data][name]"] = "The FLIP Method audiobook (digital download)";
   }
-
   try {
     const session = await createCheckout(params);
     if (!session.url) return json({ ok: false, error: "Checkout could not start." }, 502, origin);

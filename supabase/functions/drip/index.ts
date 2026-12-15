@@ -6,12 +6,13 @@
 //
 // Deploy: supabase functions deploy drip --no-verify-jwt
 import { db, json } from "../_shared/http.ts";
+import { cfg } from "../_shared/config.ts";
 import { nextTemplateId, sendSequenceEmail, sequenceDue } from "../_shared/sequence.ts";
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: { "Content-Type": "application/json" } });
-  const secret = Deno.env.get("DRIP_CRON_SECRET") || "";
+  const secret = await cfg("DRIP_CRON_SECRET");
   const given = req.headers.get("x-cron-secret") || "";
   if (!secret || given !== secret) return json({ ok: false, error: "Unauthorized." }, 401, origin);
 

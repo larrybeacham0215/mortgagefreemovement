@@ -13,7 +13,8 @@ OUT_EMAILS = ROOT / "supabase" / "functions" / "_shared" / "templates.ts"
 BOOK_TITLE = "The FLIP Method Ebook, $4.99 | Mortgage Free Movement"
 BOOK_DESC = (
     "Paid your mortgage for years and the balance barely moves? The FLIP Method is a $4.99 ebook "
-    "that shows where the interest sits on your own paperwork and how the money moves. Education only."
+    "about the off the menu banking tool that could put you on the road to a faster payoff and a lot "
+    "less interest, without extra payments or changing your lifestyle. Education only."
 )
 
 VIDEO_KEYS = {
@@ -244,13 +245,12 @@ def build_pages():
             robots="noindex",
             tail=PAID_JS,
         ),
-        "order-thank-you/index.html": wrap(
-            prepare_paid("thankyou-page-code.html"),
-            "Your book is ready | Mortgage Free Movement",
-            robots="noindex",
-            tail=PAID_JS,
-        ),
     }
+    # Buyers' page: one self-contained file serves the Stripe success redirect
+    # (/order-thank-you/?session_id=...) and the private emailed link (/access/?t=...).
+    access = (SRC / "pages" / "access.html").read_text(encoding="utf-8")
+    pages["access/index.html"] = access
+    pages["order-thank-you/index.html"] = access
     for rel, text in pages.items():
         write(rel, text)
     not_found = (SRC / "pages" / "404.html").read_text(encoding="utf-8")

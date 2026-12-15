@@ -1,17 +1,18 @@
 import { UA } from "./http.ts";
+import { cfg } from "./config.ts";
 
-export function paymentsOn() {
-  return Deno.env.get("STRIPE_ENABLED") === "true";
+export async function paymentsOn() {
+  return (await cfg("STRIPE_ENABLED")) === "true";
 }
 
-export function priceCents(name: string, fallback: number) {
-  const n = Number(Deno.env.get(name) || String(fallback));
+export async function priceCents(name: string, fallback: number) {
+  const n = Number((await cfg(name)) || String(fallback));
   if (!Number.isInteger(n) || n < 50 || n > 100000) return fallback;
   return n;
 }
 
 async function stripe(path: string, params: Record<string, string>, method = "POST") {
-  const key = Deno.env.get("STRIPE_SECRET_KEY");
+  const key = await cfg("STRIPE_SECRET_KEY");
   if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
   const url = method === "GET"
     ? "https://api.stripe.com/v1/" + path + "?" + new URLSearchParams(params).toString()
@@ -38,9 +39,7 @@ export function createCheckout(params: Record<string, string>) {
 }
 
 export function getSession(id: string) {
-  return stripe("checkout/sessions/" + encodeURIComponent(id), {
-    "expand[]": "payment_intent",
-  }, "GET");
+  return stripe("checkout/sessions/" + encodeURIComponent(id), { "expand[]": "payment_intent" }, "GET");
 }
 
 export function createPaymentIntent(params: Record<string, string>) {
@@ -68,13 +67,7 @@ export async function verifyStripeSignature(raw: string, header: string, secret:
   if (!t || v1s.length === 0) return false;
   const age = Math.abs(Date.now() / 1000 - Number(t));
   if (!Number.isFinite(age) || age > 300) return false;
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + raw));
   const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
   return v1s.some((v) => timingSafeEqual(v, hex));

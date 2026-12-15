@@ -10,13 +10,14 @@
 // That sets booked_at and adds the tag discovery-booked. Later drip runs skip them.
 // Deploy: supabase functions deploy mark-booked --no-verify-jwt
 import { clean, cors, db, EMAIL_RE, json } from "../_shared/http.ts";
+import { cfg } from "../_shared/config.ts";
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405, origin);
 
-  const secret = Deno.env.get("MARK_BOOKED_SECRET") || "";
+  const secret = await cfg("MARK_BOOKED_SECRET");
   const given = req.headers.get("x-mfm-secret") || "";
   if (!secret || given !== secret) return json({ ok: false, error: "Unauthorized." }, 401, origin);
 
