@@ -1,31 +1,10 @@
-// Mortgage Free Movement — public site configuration.
-//
-// Fill in the three placeholder values below to activate lead capture.
-// See docs/SETUP-supabase-brevo.md for step-by-step instructions.
-//
-// SECURITY NOTES:
-// - The Supabase "anon" (publishable) key is designed to be public in
-//   browser code. Row Level Security (see supabase/schema.sql) is what
-//   protects the data: anonymous visitors can INSERT a lead and nothing else.
-// - NEVER put the Supabase service-role key, a Brevo API key, or any other
-//   secret in this file or anywhere in this repo. Those belong only in
-//   server-side environments.
-
+// Mortgage Free Movement — join.mortgagefreemovement.com public configuration.
+// The publishable key is browser-safe by design; lead capture runs through
+// the Supabase `join-lead` Edge Function, which holds all secrets server-side.
+// NEVER put a service-role/secret key or a Brevo API key in this repo.
 window.MFM_CONFIG = {
-  // 1) Supabase project URL, e.g. "https://abcdefghijkl.supabase.co"
-  //    Supabase dashboard > Project Settings > API > Project URL
-  SUPABASE_URL: "REPLACE_WITH_SUPABASE_PROJECT_URL",
-
-  // 2) Supabase anon / publishable key (public by design, RLS-protected).
-  //    Supabase dashboard > Project Settings > API > anon public key
-  SUPABASE_ANON_KEY: "REPLACE_WITH_SUPABASE_ANON_KEY",
-
-  // 3) Brevo hosted form endpoint, e.g.
-  //    "https://xxxx.sibforms.com/serve/MUIFxxxxxxxxxxxxxxxxxxxxxxxx"
-  //    Brevo > Contacts > Forms > your form > Share / form action URL.
-  //    Leave as the placeholder to use Supabase only.
-  BREVO_FORM_ACTION: "REPLACE_WITH_BREVO_FORM_ACTION_URL",
-
-  // Tag stored with every lead so you can tell where it came from.
-  SOURCE: "mortgagefreemovement-landing"
+  SUPABASE_URL: "https://myanlehtftniumeemlhr.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_j8B1tHtioL7o3Xrv3AYsdw_KFp3y8Qb",
+  LEAD_FUNCTION: "join-lead",
+  SOURCE: "join"
 };
