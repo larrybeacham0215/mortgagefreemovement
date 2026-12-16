@@ -23,7 +23,7 @@ function replyFor(msg: string, stage: string, conv: any): { reply: string; stage
     return { stage, reply: "Two ways people earn with this: (1) Front end — daily sales of the FLIP Method book plus add-ons/upsell through your own checkout, and you keep 100% of add-on/upsell sale prices (before processing/taxes). The training teaches you to set that up. (2) Back end — $1,000 per homeowner who enrolls through our back-end partner, paid weekly. Training is a one-time $100. " + DISCLAIMER + " Want me to send the checkout link, or do you have questions first?" };
   }
   if (has("video", "step one", "step two", "watch", "link") && !has("checkout", "enroll", "buy")) {
-    return { stage, reply: "Start here: " + SITE + " — read the page in full, then watch Step One and Step Two in full (the form on that page sends them to your inbox). Once you've watched, come back here and tell me — I'll answer questions and send the next step." };
+    return { stage, reply: "You're already in the right place — the Step One and Step Two videos are right here on this page. Watch both in full, then come back to this chat and tell me. I'll answer your questions and drop the checkout link here when you're ready." };
   }
   if (has("checkout", "enroll", "ready to go", "sign up", "buy", "start", "join", "training kit", "i'm in", "im in")) {
     return { stage: "checkout_sent", reply: "Love it. Before I send you to checkout — any questions before moving forward to get your training kit? If you're good, here's enrollment for Remote MPA Certification Training + Launch Kit ($100 one-time): " + CHECKOUT + " After you enroll, watch for the welcome email with your course login. If anything looks off at checkout, tell me here and I'll flag Larry." };
@@ -32,16 +32,16 @@ function replyFor(msg: string, stage: string, conv: any): { reply: string; stage
     return { stage: "questions", reply: "Ask away — I'll answer what I can from the training details, and flag Larry for anything I can't. Common ones: price ($100 one-time), how you earn (front-end daily book/add-on sales you keep 100% of; $1,000 per enrolled homeowner on the back end, paid weekly), and the guarantee. " + DISCLAIMER };
   }
   if (stage === "start" || stage === "greeted") {
-    return { stage: "qualifying", reply: "Thanks for that. Did you read the site in full and watch Step One and Step Two in full? If not, here's the site: " + SITE + " If you have watched, do you have any questions before moving forward to get your training kit? If no questions, say \"ready\" and I'll send the checkout link." };
+    return { stage: "qualifying", reply: "Thanks for that. Have you watched Step One and Step Two in full? They're right here on this page if not. If you have watched both, do you have any questions before moving forward to get your training kit? If no questions, say \"ready\" and I'll drop the checkout link right here in chat." };
   }
   if (/^(yes|yeah|yep|watched|done|no questions|none)\b/.test(m)) {
     return { stage: "checkout_sent", reply: "Perfect. Here's enrollment for Remote MPA Certification Training + Launch Kit ($100 one-time): " + CHECKOUT + " Watch for the welcome email with your course login after checkout. Any trouble, tell me here." };
   }
   if (/^(no|not yet|haven't|havent)\b/.test(m)) {
-    return { stage: "qualifying", reply: "No problem — start here: " + SITE + " Read it in full, watch Step One and Step Two in full, then come back and tell me. I'll answer questions and send the next step." };
+    return { stage: "qualifying", reply: "No problem — Step One and Step Two are right here on this page. Watch both in full, then come back to this chat and tell me. I'll answer your questions and drop the checkout link here." };
   }
   return { stage: stage === "start" ? "qualifying" : stage,
-    reply: "Got it. To point you right: have you read the site and watched Step One and Step Two in full? Site: " + SITE + " If you're ready to enroll, say \"ready\" and I'll send checkout. If you have a specific question (price, how you earn, guarantee), ask it here." };
+    reply: "Got it. To point you right: have you watched Step One and Step Two in full? They're on this page. If you're ready to enroll, say \"ready\" and I'll drop the checkout link right here in chat. If you have a specific question (price, how you earn, guarantee), ask it here." };
 }
 
 Deno.serve(async (req) => {

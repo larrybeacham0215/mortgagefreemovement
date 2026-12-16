@@ -29,7 +29,7 @@
  hist.forEach(function(h){add(h.t,h.me)});
  function save(t,me){hist.push({t:t,me:me});hist=hist.slice(-40);localStorage.setItem("mfm_chat_hist",JSON.stringify(hist));}
  function openChat(){box.classList.add("open");input.focus();
-   if(!hist.length){var g="Hey, my name is Larry and I'm the owner. Thanks for checking us out. Did you read the site in full and watch Step One and Step Two in full? What's your name, what city are you in, and where did you find us — Craigslist Jobs/Sales, Gigs/computer, domestic, labor, or somewhere else?";add(g,false);save(g,false);}}
+   if(!hist.length){var g="Hey, my name is Larry and I'm the owner. Thanks for checking us out. Have you watched Step One and Step Two in full? They're right here on this page. What's your name, what city are you in, and where did you find us — Craigslist Jobs/Sales, Gigs/computer, domestic, labor, or somewhere else?";add(g,false);save(g,false);}}
  btn.onclick=function(){box.classList.contains("open")?box.classList.remove("open"):openChat();};
  document.querySelectorAll("[data-mfm-chat-open]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();openChat();var m=el.getAttribute("data-mfm-chat-message");if(m){setTimeout(function(){send(m);},350);}});});
  box.querySelectorAll("[data-q]").forEach(function(b){b.onclick=function(){send(b.dataset.q);};});
