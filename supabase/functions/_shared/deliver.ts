@@ -91,7 +91,7 @@ export function remoteMpaCourseEmail(firstName: string, setPasswordUrl?: string)
     <p>Welcome to <strong>Remote MPA Certification Training + Launch Kit</strong>. Your enrollment is confirmed and your course access is active.</p>
     ${action}
     <p>Start with Module 0, work in order, and check off each module as you finish it — your completion checklist is how we track your progress for the guarantee below.</p>
-    <p><strong>Our guarantee:</strong> Complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 12 months of completing the course. To claim, text 727-267-8106 or email hello@mortgagefreemovement.com with your documentation. Approved refunds go back to your original payment method within 10 business days.</p>
+    <p><strong>Our guarantee:</strong> Complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 12 months of completing the course. To claim, text 813-562-6602 or email hello@mortgagefreemovement.com with your documentation. Approved refunds go back to your original payment method within 10 business days.</p>
     <p style="font-size:14px;color:#4d5660">This training is education only. Mortgage Free Movement is not a lender, mortgage broker, or bank, and does not provide personalized financial, legal, or tax advice. No income is guaranteed; results vary and depend on effort, experience, and market conditions.</p>
     <p>Larry Beacham<br>Mortgage Free Movement</p>
   `);
