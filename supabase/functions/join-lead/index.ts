@@ -81,7 +81,12 @@ Deno.serve(async (req) => {
     }
   }
 
-  await addBrevoContact(email, first, last, tags, BREVO_LIST_ID);
+  // Brevo key lives in private app_config (same pattern as the drip function),
+  // not in function env secrets.
+  const { data: cfgRows } = await client.from("app_config").select("key, value").eq("key", "BREVO_API_KEY").maybeSingle();
+  const brevoKey = (cfgRows?.value || "").trim() || undefined;
+  if (!brevoKey) console.error("BREVO_API_KEY missing from app_config");
+  await addBrevoContact(email, first, last, tags, BREVO_LIST_ID, brevoKey);
 
   if (!existing) {
     const html = `<p>Hi ${esc(first)},</p>
@@ -90,7 +95,7 @@ Deno.serve(async (req) => {
 <p>Talk soon,<br>Larry Beacham<br>Mortgage Free Movement</p>
 <p style="color:#666;font-size:12px">${esc(POSTAL_ADDRESS)}<br>
 Education only. Mortgage Free Movement is not a lender, broker or bank, and does not give financial, legal or tax advice. Any income examples are illustrative only; results vary and depend on effort and market conditions. Nothing here guarantees income or a mortgage payoff timeline.</p>`;
-    await sendEmail(email, "You're in — Step One & Step Two are next", html);
+    await sendEmail(email, "You're in — Step One & Step Two are next", html, undefined, brevoKey);
   }
 
   return json({ ok: true, duplicate: !!existing }, 200, origin);

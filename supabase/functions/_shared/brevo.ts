@@ -1,7 +1,7 @@
 import { FROM_EMAIL, FROM_NAME, REPLY_TO, UA } from "./http.ts";
 
-export async function sendEmail(to: string, subject: string, html: string, extraHeaders?: Record<string, string>) {
-  const key = (Deno.env.get("BREVO_API_KEY") || "").trim();
+export async function sendEmail(to: string, subject: string, html: string, extraHeaders?: Record<string, string>, keyOverride?: string) {
+  const key = (keyOverride || Deno.env.get("BREVO_API_KEY") || "").trim();
   if (!key) {
     console.error("BREVO_API_KEY is not set");
     return false;
@@ -32,8 +32,8 @@ export async function sendEmail(to: string, subject: string, html: string, extra
   return true;
 }
 
-export async function addBrevoContact(email: string, firstName: string, lastName: string, tags: string[], listIdOverride?: number) {
-  const key = Deno.env.get("BREVO_API_KEY");
+export async function addBrevoContact(email: string, firstName: string, lastName: string, tags: string[], listIdOverride?: number, keyOverride?: string) {
+  const key = keyOverride || Deno.env.get("BREVO_API_KEY");
   const listId = listIdOverride ? String(listIdOverride) : Deno.env.get("BREVO_LIST_ID");
   if (!key) return;
   const body: Record<string, unknown> = {
