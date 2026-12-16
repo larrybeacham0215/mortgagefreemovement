@@ -89,6 +89,7 @@ export function remoteMpaCourseEmail(firstName: string, setPasswordUrl?: string)
   return shell(`
     <p>Hi ${hi(firstName)},</p>
     <p>Welcome to <strong>Remote MPA Certification Training + Launch Kit</strong>. Your enrollment is confirmed and your course access is active.</p>
+    <p><strong>4 simple steps:</strong> (1) You're reading the welcome email — keep it. (2) Set your password with the link below (or create your account at the course login with the same email you used at checkout). (3) Log in to your course, Modules 0–9. (4) Start Module 0, Lesson 1 — the Done For You offer — before any setup lesson. Need help? Use live chat on join.mortgagefreemovement.com or reply to this email.</p>
     ${action}
     <p>Start with Module 0, work in order, and check off each module as you finish it — your completion checklist is how we track your progress for the guarantee below.</p>
     <p><strong>Our guarantee:</strong> Complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 12 months of completing the course. To claim, email hello@mortgagefreemovement.com or use live chat on this site with your documentation. Approved refunds go back to your original payment method within 10 business days.</p>
