@@ -73,7 +73,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    document.getElementById('auth-card').classList.add('hidden');
    var done={}; (d.completed||[]).forEach(function(id){done[id]=true;});
    var html='<div class="card"><h1>Your course</h1><p>Signed in as <strong>'+esc(d.email)+'</strong> · '+d.completed.length+' of '+d.modules.length+' modules complete.</p>'
-     +'<p>Work in order. Check off each module when you have finished its lessons and homework — your completion checklist documents your progress for the guarantee (complete all modules + checklist, apply 90 days with documented activity; if no income, request your $100 refund within 12 months of completion by texting 813-562-6602 or emailing hello@mortgagefreemovement.com).</p>'
+     +'<p>Work in order. Check off each module when you have finished its lessons and homework — your completion checklist documents your progress for the guarantee (complete all modules + checklist, apply 90 days with documented activity; if no income, request your $100 refund within 12 months of completion by emailing hello@mortgagefreemovement.com or using live chat on this site).</p>'
      +'<button type="button" class="secondary" id="signout">Sign out</button></div>';
    d.modules.forEach(function(m){
      html+='<div class="card module'+(done[m.id]?' done':'')+'"><span class="badge">'+(done[m.id]?'Complete':'Module')+'</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.summary)+'</p>'
@@ -82,7 +82,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
        +'<h3>Homework / completion checklist</h3><ul>'+m.checklist.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'
        +'<label style="font-weight:700"><input type="checkbox" data-module="'+esc(m.id)+'" '+(done[m.id]?'checked':'')+' style="width:auto"> I completed this module and its checklist</label></div>';
    });
-   html+='<div class="card"><p class="fine">Education only. Mortgage Free Movement (Beacham Enterprises) is not a lender, mortgage broker, or bank, and does not provide personalized financial, legal, or tax advice. No income is guaranteed; results vary. Questions: text 813-562-6602 or email hello@mortgagefreemovement.com.</p></div>';
+   html+='<div class="card"><p class="fine">Education only. Mortgage Free Movement (Beacham Enterprises) is not a lender, mortgage broker, or bank, and does not provide personalized financial, legal, or tax advice. No income is guaranteed; results vary. Questions: email hello@mortgagefreemovement.com or use live chat on this site.</p></div>';
    var c=document.getElementById('course'); c.innerHTML=html; c.classList.remove('hidden');
    document.getElementById('signout').onclick=function(){localStorage.removeItem('mfm_course_session');location.reload();};
    c.querySelectorAll('input[data-module]').forEach(function(box){
@@ -124,4 +124,4 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  loadCourse();
 })();
 </script>
-</body></html>
+<script src="/assets/live-chat.js" defer></script></body></html>
