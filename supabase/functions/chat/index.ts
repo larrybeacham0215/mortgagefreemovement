@@ -22,6 +22,9 @@ function replyFor(msg: string, stage: string, conv: any): { reply: string; stage
   if (has("how much", "price", "cost", "earn", "paid", "daily", "1000", "$1,000", "income", "make money", "compensation", "commission")) {
     return { stage, reply: "Two ways people earn with this: (1) Front end — daily sales of the FLIP Method book plus add-ons/upsell through your own checkout, and you keep 100% of add-on/upsell sale prices (before processing/taxes). The training teaches you to set that up. (2) Back end — $1,000 per homeowner who enrolls through our back-end partner, paid weekly. Training is a one-time $100. " + DISCLAIMER + " Want me to send the checkout link, or do you have questions first?" };
   }
+  if (has("watched both", "watched step", "watched them", "watched in full", "yes watched") && !has("haven't", "havent", "not yet")) {
+    return { stage: "checkout_sent", reply: "Perfect — thanks for watching both in full. Any questions before moving forward to get your training kit? If you're good, here's your checkout link right here in chat — Remote MPA Certification Training + Launch Kit ($100 one-time): " + CHECKOUT + " After checkout you'll land on a congratulations page with your login steps, and a welcome email with set-password access. Any trouble, tell me here and I'll flag Larry." };
+  }
   if (has("video", "step one", "step two", "watch", "link") && !has("checkout", "enroll", "buy")) {
     return { stage, reply: "You're already in the right place — the Step One and Step Two videos are right here on this page. Watch both in full, then come back to this chat and tell me. I'll answer your questions and drop the checkout link here when you're ready." };
   }
