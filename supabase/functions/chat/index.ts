@@ -1,7 +1,7 @@
 // Live chat for join.mortgagefreemovement.com — autonomous rule-based replies
 // in Larry's approved flow. Logs conversations, captures leads, flags escalations.
 // Deploy: supabase functions deploy chat --no-verify-jwt
-import { addBrevoContact } from "../_shared/brevo.ts";
+import { addBrevoContact, sendEmail } from "../_shared/brevo.ts";
 import { clean, cors, db, EMAIL_RE, hashIp, json } from "../_shared/http.ts";
 
 const CHECKOUT = "https://join.mortgagefreemovement.com/checkout.html";
@@ -31,8 +31,51 @@ function replyFor(msg: string, stage: string, conv: any): { reply: string; stage
   if (has("checkout", "enroll", "ready to go", "sign up", "buy", "start", "join", "training kit", "i'm in", "im in")) {
     return { stage: "checkout_sent", reply: "Love it. Before I send you to checkout — any questions before moving forward to get your training kit? If you're good, here's enrollment for Remote MPA Certification Training + Launch Kit ($100 one-time): " + CHECKOUT + " After you enroll, watch for the welcome email with your course login. If anything looks off at checkout, tell me here and I'll flag Larry." };
   }
-  if (has("question", "help", "how does", "what is", "who", "when", "where")) {
-    return { stage: "questions", reply: "Ask away — I'll answer what I can from the training details, and flag Larry for anything I can't. Common ones: price ($100 one-time), how you earn (front-end daily book/add-on sales you keep 100% of; $1,000 per enrolled homeowner on the back end, paid weekly), and the guarantee. " + DISCLAIMER };
+
+  // Broad common-sense FAQ coverage
+  if (has("experience", "beginner", "new to", "skills", "background check", "qualified", "qualify")) {
+    return { stage, reply: "No experience or special skills needed to start, and no background check. The training teaches it from the ground up — positioning, lead generation, the book front end, and handing qualified homeowners into the back-end process. What it does take is consistent daily activity. " + DISCLAIMER + " Have you watched Step One and Step Two in full yet?" };
+  }
+  if (has("how long", "time", "hours", "part time", "part-time", "full time", "schedule", "when can i start", "how fast")) {
+    return { stage, reply: "You work it on your schedule — part time, full time, or some of the time, from a phone or laptop. You can start the training as soon as you enroll; how fast you earn depends on how consistently you put it into action, and no timeline is guaranteed. Want the checkout link, or more questions first?" };
+  }
+  if (has("laptop", "phone", "computer", "equipment", "internet")) {
+    return { stage, reply: "Just a phone or laptop and an internet connection. The course walks you through setting up your accounts and pages step by step, and Module 0 Lesson 1 covers a Done For You option if you'd rather our agency build the setup for you. Have you watched both videos in full?" };
+  }
+  if (has("mlm", "multi-level", "multilevel", "pyramid", "recruit")) {
+    return { stage, reply: "This isn't built around recruiting a downline. You learn to earn two ways: front-end book/add-on/upsell sales through your own checkout (you keep 100% of add-on/upsell sale prices before processing/taxes), and $1,000 per homeowner who enrolls through our back-end partner, paid weekly. " + DISCLAIMER };
+  }
+  if (has("license", "licensed", "mortgage broker", "lender", "real estate")) {
+    return { stage, reply: "You're trained as an educator/connector, not a lender or mortgage broker — you don't originate loans or give personalized financial advice. You help homeowners understand the approach and connect qualified ones into the back-end process. If your state or situation has specific licensing questions, tell me here and I'll flag Larry to respond personally." };
+  }
+  if (has("book", "flip method", "audiobook", "ebook")) {
+    return { stage, reply: "The FLIP Method book is the front-end door: homeowners buy it ($4.99, optional $12 audiobook add-on, $37 companion course upsell on Larry's site), and the training teaches you to build your own version with resell rights connected to your own Stripe — daily sales, you keep 100% of add-on/upsell sale prices before fees/taxes. Sales aren't guaranteed; they come from your daily activity." };
+  }
+  if (has("done for you", "dfy", "build it for me", "not technical", "agency")) {
+    return { stage, reply: "Yes — Module 0, Lesson 1 is our Done For You agency option for people who don't want to do the technical setup: we build your book site, checkout, upsell, email, and live chat flow connected to your own Stripe, one-time fee (price and checkout link are in that first lesson). You still own every account. Enroll first, then decide in Lesson 1: " + CHECKOUT };
+  }
+  if (has("support", "community", "help", "mentor", "coaching", "alone")) {
+    return { stage, reply: "You're not on your own — training, launch kit checklists, and this chat for questions. Anything I can't answer gets flagged for Larry personally. Have you watched Step One and Step Two in full?" };
+  }
+  if (has("login", "password", "access", "welcome email", "can't get in", "cant get in", "enrolled", "already paid", "already bought")) {
+    return { stage: "escalated", escalate: "access/login help: " + msg.slice(0,200),
+      reply: "Let's get you in: (1) check your inbox/spam for the welcome email from hello@mortgagefreemovement.com with the set-password link; (2) or go to https://join.mortgagefreemovement.com/course/ and create/sign in with the same email you used at checkout. I'm also flagging this for Larry — drop your checkout email here so he can verify your access personally." };
+  }
+  if (has("pay with", "payment method", "credit card", "debit", "paypal", "apple pay", "installment", "payment plan", "monthly")) {
+    return { stage, reply: "Enrollment is a one-time $100 through Stripe hosted checkout — card details go to Stripe, never to us or this chat. There's no subscription. Here's the link when you're ready: " + CHECKOUT };
+  }
+  if (has("who is larry", "who are you", "owner", "beacham", "legit", "real company", "trust")) {
+    return { stage, reply: "Larry Beacham is the owner — Mortgage Free Movement is operated by Beacham Enterprises, Odessa, Florida. Larry wrote The FLIP Method book and built this training. Anything you'd like Larry to answer personally, ask here and I'll flag it for him with your email." };
+  }
+  if (has("remote", "work from home", "location", "where", "state", "country", "outside")) {
+    return { stage, reply: "It's remote — phone or laptop, your schedule, helping homeowners online. If you're outside the US or have a state-specific question, drop your city/state and email here and I'll flag Larry to confirm personally." };
+  }
+  if (has("homeowner", "mortgage", "pay off", "payoff", "interest", "heloc")) {
+    return { stage, reply: "On the homeowner side, the approach helps families understand their true interest cost and build a payoff plan using cash flow more efficiently — education and coaching, not lending, and no payoff timeline is guaranteed for anyone. As a trainee you learn to start those conversations and connect qualified homeowners into the back-end process, where you can earn $1,000 per enrolled homeowner, paid weekly. " + DISCLAIMER };
+  }
+  if (msg.includes("?") && msg.length > 12) {
+    return { stage: "escalated", escalate: "unanswered question for Larry: " + msg.slice(0, 300),
+      reply: "Good question — that one needs Larry's eyes, so I'm flagging it for him personally. Drop your email here so he can respond directly. Meanwhile: training is $100 one-time, front-end daily book/add-on sales you keep 100% of, back-end $1,000 per enrolled homeowner paid weekly, with a conditional guarantee. " + DISCLAIMER };
   }
   if (stage === "start" || stage === "greeted") {
     return { stage: "qualifying", reply: "Thanks for that. Have you watched Step One and Step Two in full? They're right here on this page if not. If you have watched both, do you have any questions before moving forward to get your training kit? If no questions, say \"ready\" and I'll drop the checkout link right here in chat." };
@@ -96,6 +139,12 @@ Deno.serve(async (req) => {
   await client.from("chat_conversations").update(updates).eq("id", conv.id);
   await client.from("chat_messages").insert({ conversation_id: conv.id, role: "bot", body: reply, ip_hash: ipHash });
 
+  if (escalate && !conv.escalated) {
+    const { data: cfgE } = await client.from("app_config").select("value").eq("key", "BREVO_API_KEY").maybeSingle();
+    await sendEmail("larrybeacham@gmail.com", "Live chat escalation — Mortgage Free Movement",
+      "<p>A live chat visitor needs your response.</p><p><strong>Reason:</strong> " + escalate.replace(/</g,"&lt;") + "</p><p><strong>Visitor email:</strong> " + (((updates.email as string) || conv.email || "not captured yet")) + "</p><p><strong>Name/city/source:</strong> " + ((updates.name as string) || conv.name || "-") + " / " + ((updates.city as string) || conv.city || "-") + " / " + ((updates.source_section as string) || conv.source_section || "-") + "</p><p><strong>Conversation ID:</strong> " + conv.id + " (Supabase chat_conversations, escalated=true)</p>",
+      undefined, (cfgE?.value || "").trim() || undefined);
+  }
   const finalEmail = (updates.email as string) || conv.email || "";
   if (finalEmail) {
     const tags = ["mfm-chat", "remote-mpa-prospect"];
