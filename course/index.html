@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Login — Remote MPA Certification Training + Launch Kit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.6}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;text-align:center;padding:14px}.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase}.top span{color:#f5a300}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border-radius:14px;padding:30px 28px;box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:18px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.12;margin:0 0 12px;text-transform:uppercase}h2{margin:22px 0 8px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}input{width:100%;padding:12px 14px;border:1px solid #ccd6e2;border-radius:8px;font:inherit}
+button{background:#f5a300;color:#1a1200;border:0;border-radius:8px;padding:13px 20px;font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;margin-top:18px}
+button.secondary{background:#eef3fa;color:#0d1b2e}button.link{background:none;color:#b97a00;text-transform:none;letter-spacing:0;padding:4px;margin:0}
+.fine{font-size:13px;color:#5a6b7f}.status{display:none;margin-top:16px;padding:12px;border-radius:8px;background:#eef3fa}
+.module{border:1px solid #dde5ef;border-radius:12px;padding:18px 20px;margin:14px 0}.module.done{border-color:#2e9e5b;background:#f2fbf5}
+.badge{display:inline-block;background:#0d1b2e;color:#ffc44d;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
+.hidden{display:none}
+</style></head>
+<body><div class="top"><b>Mortgage Free <span>Movement</span></b></div>
+<div class="wrap">
+ <div class="card" id="auth-card">
+  <h1>Remote MPA Certification Training + Launch Kit</h1>
+  <p>Sign in with the email you used at checkout. New here after enrolling? Create your account with that same email — your access is tied to it.</p>
+  <form id="auth-form" novalidate>
+   <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+   <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+   <button type="submit" id="signin">Sign in</button>
+   <button type="button" class="secondary" id="signup">Create account</button>
+   <p><button type="button" class="link" id="forgot">Forgot password?</button></p>
+   <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+  <div id="setpw" class="hidden">
+   <h2>Set your password</h2>
+   <label for="newpw">New password</label><input id="newpw" type="password" autocomplete="new-password">
+   <button type="button" id="savepw">Save password &amp; open course</button>
+  </div>
+  <p class="fine">Not enrolled yet? <a href="/checkout.html">Enroll for $100 one-time</a>. Education only; no income is guaranteed and results vary. Mortgage Free Movement is not a lender, mortgage broker, or bank.</p>
+ </div>
+ <div id="course" class="hidden"></div>
+</div>
+<footer><p><a href="/">Home</a> · <a href="/checkout.html">Enroll</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
+<p>Beacham Enterprises · 15985 Preserve Marketplace Blvd, Odessa, FL 33556 [mailbox # to be confirmed] · hello@mortgagefreemovement.com</p></footer>
+<script src="/assets/config.js"></script>
+<script>
+(function(){
+ var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
+ var status=document.getElementById('status');
+ function show(m){status.style.display='block';status.textContent=m;}
+ function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function session(){try{return JSON.parse(localStorage.getItem('mfm_course_session')||'null');}catch(e){return null;}}
+ function saveSession(d){if(d&&d.access_token)localStorage.setItem('mfm_course_session',JSON.stringify(d));}
+ // Tokens arriving in the URL hash (email confirm / set-password links)
+ if(location.hash.indexOf('access_token=')>-1){
+   var h=new URLSearchParams(location.hash.slice(1));
+   saveSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});
+   if(h.get('type')==='recovery'){document.getElementById('setpw').classList.remove('hidden');show('Welcome! Set your password below to finish opening your course.');}
+   history.replaceState(null,'',location.pathname);
+ }
+ async function auth(path,body,method){
+   var r=await fetch(SB+path,{method:method||'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(body)});
+   var d=await r.json().catch(function(){return{};});
+   return {ok:r.ok,data:d};
+ }
+ async function loadCourse(){
+   var s=session(); if(!s||!s.access_token)return;
+   var r=await fetch(SB+'/functions/v1/course-content',{headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}});
+   var d=await r.json().catch(function(){return{};});
+   if(!r.ok||!d.ok){
+     if(d.code==='no_access')show(d.error);
+     else if(r.status===401){localStorage.removeItem('mfm_course_session');show(d.error||'Please sign in.');}
+     else show(d.error||'Could not load your course. Please try again.');
+     return;
+   }
+   document.getElementById('auth-card').classList.add('hidden');
+   var done={}; (d.completed||[]).forEach(function(id){done[id]=true;});
+   var html='<div class="card"><h1>Your course</h1><p>Signed in as <strong>'+esc(d.email)+'</strong> · '+d.completed.length+' of '+d.modules.length+' modules complete.</p>'
+     +'<p>Work in order. Check off each module when you have finished its lessons and homework — your completion checklist documents your progress for the guarantee (complete all modules + checklist, apply 90 days with documented activity; if no income, request your $100 refund within 12 months of completion by texting 727-267-8106 or emailing hello@mortgagefreemovement.com).</p>'
+     +'<button type="button" class="secondary" id="signout">Sign out</button></div>';
+   d.modules.forEach(function(m){
+     html+='<div class="card module'+(done[m.id]?' done':'')+'"><span class="badge">'+(done[m.id]?'Complete':'Module')+'</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.summary)+'</p>'
+       +'<p><strong>Asset you build:</strong> '+esc(m.asset)+'</p><h3>Objectives</h3><ul>'+m.objectives.map(function(o){return '<li>'+esc(o)+'</li>';}).join('')+'</ul>'
+       +'<h3>Lessons</h3>'+m.lessons.map(function(l){return '<p><strong>'+esc(l.title)+'.</strong> '+esc(l.point)+'</p>';}).join('')
+       +'<h3>Homework / completion checklist</h3><ul>'+m.checklist.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'
+       +'<label style="font-weight:700"><input type="checkbox" data-module="'+esc(m.id)+'" '+(done[m.id]?'checked':'')+' style="width:auto"> I completed this module and its checklist</label></div>';
+   });
+   html+='<div class="card"><p class="fine">Education only. Mortgage Free Movement (Beacham Enterprises) is not a lender, mortgage broker, or bank, and does not provide personalized financial, legal, or tax advice. No income is guaranteed; results vary. Questions: text 727-267-8106 or email hello@mortgagefreemovement.com.</p></div>';
+   var c=document.getElementById('course'); c.innerHTML=html; c.classList.remove('hidden');
+   document.getElementById('signout').onclick=function(){localStorage.removeItem('mfm_course_session');location.reload();};
+   c.querySelectorAll('input[data-module]').forEach(function(box){
+     box.onchange=async function(){
+       var s2=session();
+       await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s2.access_token},body:JSON.stringify({action:box.checked?'complete':'uncomplete',module_id:box.dataset.module})});
+       loadCourse();
+     };
+   });
+ }
+ document.getElementById('auth-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   var email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
+   var r=await auth('/auth/v1/token?grant_type=password',{email:email,password:pw});
+   if(r.ok&&r.data.access_token){saveSession(r.data);show('Signed in. Loading your course…');loadCourse();}
+   else show(r.data.error_description||r.data.msg||'Sign-in failed. Check your email and password, or create your account with your checkout email.');
+ });
+ document.getElementById('signup').onclick=async function(){
+   var email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
+   if(!email||pw.length<8)return show('Enter your checkout email and a password of at least 8 characters, then tap Create account.');
+   var r=await auth('/auth/v1/signup',{email:email,password:pw});
+   if(r.ok&&r.data.access_token){saveSession(r.data);show('Account created. Loading your course…');loadCourse();}
+   else if(r.ok)show('Account created. Check your inbox to confirm your email, then sign in here.');
+   else show(r.data.error_description||r.data.msg||'Could not create your account. If you already have one, sign in instead.');
+ };
+ document.getElementById('forgot').onclick=async function(){
+   var email=document.getElementById('email').value.trim();
+   if(!email)return show('Enter your email above first, then tap Forgot password.');
+   await auth('/auth/v1/recover',{email:email});
+   show('If an account exists for that email, a password-reset link is on its way.');
+ };
+ document.getElementById('savepw').onclick=async function(){
+   var s=session(),pw=document.getElementById('newpw').value;
+   if(pw.length<8)return show('Choose a password of at least 8 characters.');
+   var r=await fetch(SB+'/auth/v1/user',{method:'PUT',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify({password:pw})});
+   if(r.ok){show('Password saved. Loading your course…');document.getElementById('setpw').classList.add('hidden');loadCourse();}
+   else show('Could not save that password. Request a fresh link with Forgot password.');
+ };
+ loadCourse();
+})();
+</script>
+</body></html>

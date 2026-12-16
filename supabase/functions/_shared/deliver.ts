@@ -1,0 +1,102 @@
+import { sendEmail } from "./brevo.ts";
+import { esc, POSTAL_ADDRESS, SITE_URL } from "./http.ts";
+
+const callUrl = () => SITE_URL + "/call";
+const HELP_EMAIL = "hello@mortgagefreemovement.com";
+
+export function accessUrl(token: string, anchor = "") {
+  return SITE_URL + "/access/?t=" + encodeURIComponent(token) + (anchor ? "#" + anchor : "");
+}
+
+function shell(inner: string) {
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f1ed"><div style="max-width:560px;margin:0 auto;padding:24px 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a2533"><div style="background:#ffffff;border-radius:14px;padding:24px 22px">${inner}</div>${help()}<p style="font-size:12px;color:#777;margin-top:18px">Mortgage Free Movement provides education only, not financial, legal or tax advice.<br>${esc(POSTAL_ADDRESS)}</p></div></body></html>`;
+}
+
+function help() {
+  return `<div style="background:#061221;color:#ffffff;border-radius:14px;padding:18px 20px;margin-top:16px"><p style="margin:0;font-size:15px"><strong style="color:#ff8a1f">Questions or trouble with your order?</strong><br>Email <a href="mailto:${HELP_EMAIL}" style="color:#ffffff;text-decoration:underline">${HELP_EMAIL}</a> and include the email you used at checkout.</p></div>`;
+}
+
+function button(label: string, href: string) {
+  return `<p style="margin:20px 0"><a href="${esc(href)}" style="background:#ec6f00;color:#ffffff;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:10px;display:inline-block">${esc(label)}</a></p>`;
+}
+
+function keep() {
+  return `<p style="font-size:14px;color:#4d5660">Keep this email. Your page link works anytime and is just for you, so please don't share it. If you can't find this email later, check your spam or promotions folder.</p>`;
+}
+
+function callBlock() {
+  return `<p>P.S. When you want to look at your own numbers with someone, you can book a call. It's a coaching conversation, not a loan offer.</p>${button("Book a call", callUrl())}<p style="font-size:14px;color:#4d5660;margin-top:-8px">I may receive a referral fee if you work with Replace Your University.</p>`;
+}
+
+function hi(firstName: string) {
+  return esc((firstName || "").trim() || "there");
+}
+
+export function ebookEmail(firstName: string, token: string) {
+  return shell(`
+    <p>Hi ${hi(firstName)},</p>
+    <p>Thank you for getting The FLIP Method. Your ebook is ready on your private download page.</p>
+    ${button("Download your ebook", accessUrl(token, "ebook"))}
+    <p><strong>On a phone:</strong> tap the button, open the PDF, then tap Share and choose Save to Files (iPhone) or Download (Android).<br><strong>On a computer:</strong> click the button and save the PDF to your desktop or documents.</p>
+    <p><strong>Where to start tonight:</strong> turn to Chapter 2. Find your Loan Estimate (page 3) or Closing Disclosure (page 5) and write down two numbers, Total of Payments and TIP. Most homeowners have never looked at them.</p>
+    ${keep()}
+    <p>Larry Beacham<br>Mortgage Free Movement</p>
+    ${callBlock()}
+  `);
+}
+
+export function audiobookEmail(firstName: string, token: string) {
+  return shell(`
+    <p>Hi ${hi(firstName)},</p>
+    <p>Thank you for adding the audiobook. It's ready on your private page, right under your ebook.</p>
+    ${button("Play your audiobook", accessUrl(token, "audiobook"))}
+    <p>Press play to listen right in your browser, chapter by chapter. Prefer an app? Download the whole audiobook as one file with chapters, or save the chapters one at a time.</p>
+    ${keep()}
+    <p>Larry Beacham<br>Mortgage Free Movement</p>
+  `);
+}
+
+export function courseEmail(firstName: string, token: string) {
+  return shell(`
+    <p>Hi ${hi(firstName)},</p>
+    <p>Your FLIP Method Companion Course is open. No login needed. Your private page is the key.</p>
+    ${button("Start your course", accessUrl(token, "course"))}
+    <p>There are 11 video lessons, and each one follows part of the book, with a one-page worksheet to print for every lesson. Read a chapter, then watch its lesson to see the numbers move. Or watch first, then read to go deeper.</p>
+    <p>If you only watch one lesson this week, make it Lesson 6, Why Your Paycheck Timing Matters. It matches Chapter 8, where the whole idea clicks for most people.</p>
+    ${keep()}
+    <p>Larry Beacham<br>Mortgage Free Movement</p>
+    ${callBlock()}
+  `);
+}
+
+export function sendEbook(to: string, firstName: string, token: string) {
+  return sendEmail(to, "Your copy of The FLIP Method is ready", ebookEmail(firstName, token));
+}
+
+export function sendAudiobook(to: string, firstName: string, token: string) {
+  return sendEmail(to, "Your FLIP Method audiobook is ready", audiobookEmail(firstName, token));
+}
+
+export function sendCourse(to: string, firstName: string, token: string) {
+  return sendEmail(to, "Your FLIP Method Companion Course is open", courseEmail(firstName, token));
+}
+
+export function remoteMpaCourseEmail(firstName: string, setPasswordUrl?: string) {
+  const courseUrl = "https://join.mortgagefreemovement.com/course/";
+  const action = setPasswordUrl
+    ? `<p>Your course account is ready. Set your password using the button below (the link expires, so use it soon), then sign in any time at <a href="${courseUrl}">${courseUrl}</a> with the email you used at checkout.</p>${button("Set your password & start", setPasswordUrl)}`
+    : `<p>To open your course, go to <a href="${courseUrl}">${courseUrl}</a> and create your account (or sign in if you already have one) using <strong>the same email address you used at checkout</strong>. Your access is tied to that email.</p>${button("Open your course", courseUrl)}`;
+  return shell(`
+    <p>Hi ${hi(firstName)},</p>
+    <p>Welcome to <strong>Remote MPA Certification Training + Launch Kit</strong>. Your enrollment is confirmed and your course access is active.</p>
+    ${action}
+    <p>Start with Module 0, work in order, and check off each module as you finish it — your completion checklist is how we track your progress for the guarantee below.</p>
+    <p><strong>Our guarantee:</strong> Complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 12 months of completing the course. To claim, text 727-267-8106 or email hello@mortgagefreemovement.com with your documentation. Approved refunds go back to your original payment method within 10 business days.</p>
+    <p style="font-size:14px;color:#4d5660">This training is education only. Mortgage Free Movement is not a lender, mortgage broker, or bank, and does not provide personalized financial, legal, or tax advice. No income is guaranteed; results vary and depend on effort, experience, and market conditions.</p>
+    <p>Larry Beacham<br>Mortgage Free Movement</p>
+  `);
+}
+
+export function sendRemoteMpaCourse(to: string, firstName: string, setPasswordUrl?: string) {
+  return sendEmail(to, "Welcome to Remote MPA Certification Training + Launch Kit — your course is open", remoteMpaCourseEmail(firstName, setPasswordUrl));
+}

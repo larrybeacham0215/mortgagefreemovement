@@ -6,7 +6,23 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 export const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
-export const SITE_URL = (Deno.env.get("SITE_URL") || "https://mortgagefreemovement.com").replace(/\/$/, "");
+export let SITE_URL = (Deno.env.get("SITE_URL") || "https://mortgagefreemovement.com").replace(/\/$/, "");
+export const JOIN_URL = (Deno.env.get("JOIN_URL") || "https://join.mortgagefreemovement.com").replace(/\/$/, "");
+let siteUrlCheckedAt = 0;
+export async function refreshSiteUrl(): Promise<string> {
+  const env = Deno.env.get("SITE_URL");
+  if (env) { SITE_URL = env.replace(/\/$/, ""); return SITE_URL; }
+  if (siteUrlCheckedAt && Date.now() - siteUrlCheckedAt < 60_000) return SITE_URL;
+  try {
+    const { data, error } = await db().from("app_config").select("value").eq("key", "SITE_URL").maybeSingle();
+    if (!error) {
+      const v = typeof data?.value === "string" ? data.value.trim() : "";
+      SITE_URL = (v || "https://mortgagefreemovement.com").replace(/\/$/, "");
+      siteUrlCheckedAt = Date.now();
+    }
+  } catch { /* keep current */ }
+  return SITE_URL;
+}
 
 // Mailing address for every email footer. Set the POSTAL_ADDRESS secret to override.
 // Change it with: supabase secrets set POSTAL_ADDRESS="..."

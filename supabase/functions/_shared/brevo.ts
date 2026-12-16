@@ -1,10 +1,12 @@
 import { FROM_EMAIL, FROM_NAME, REPLY_TO, UA } from "./http.ts";
+import { cfg } from "./config.ts";
+export type SendResult = { ok: boolean; error?: string };
 
-export async function sendEmail(to: string, subject: string, html: string, extraHeaders?: Record<string, string>, keyOverride?: string) {
-  const key = (keyOverride || Deno.env.get("BREVO_API_KEY") || "").trim();
+export async function sendEmail(to: string, subject: string, html: string, extraHeaders?: Record<string, string>, keyOverride?: string): Promise<SendResult> {
+  const key = (keyOverride || (await cfg("BREVO_API_KEY")) || "").trim();
   if (!key) {
     console.error("BREVO_API_KEY is not set");
-    return false;
+    return { ok: false, error: "BREVO_API_KEY is not set" };
   }
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -27,9 +29,9 @@ export async function sendEmail(to: string, subject: string, html: string, extra
   if (!res.ok) {
     const text = await res.text().catch(() => "");
     console.error("Brevo send error", res.status, text.slice(0, 500));
-    return false;
+    return { ok: false, error: "Brevo " + res.status };
   }
-  return true;
+  return { ok: true };
 }
 
 export async function addBrevoContact(email: string, firstName: string, lastName: string, tags: string[], listIdOverride?: number, keyOverride?: string) {

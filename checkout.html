@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enroll — Remote MPA Certification Training + Launch Kit — Mortgage Free Movement</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.6}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;text-align:center;padding:14px}.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase}.top span{color:#f5a300}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border-radius:14px;padding:30px 28px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0 0 12px;text-transform:uppercase}h2{margin:26px 0 8px}
+.price{font-size:44px;font-weight:800;color:#b97a00}.price small{font-size:16px;color:#5a6b7f;font-weight:400}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}input[type=text],input[type=email],input[type=password]{width:100%;padding:12px 14px;border:1px solid #ccd6e2;border-radius:8px;font:inherit}
+button{width:100%;background:#f5a300;color:#1a1200;border:0;border-radius:8px;padding:15px;font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;margin-top:20px}
+button.secondary{background:#eef3fa;color:#0d1b2e}.fine{font-size:13px;color:#5a6b7f}.status{display:none;margin-top:16px;padding:12px;border-radius:8px;background:#eef3fa}
+footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
+ul{padding-left:20px}.gold{background:#fff7e6;border:1px solid #f5a300;border-radius:12px;padding:18px 20px}</style></head>
+<body><div class="top"><b>Mortgage Free <span>Movement</span></b></div>
+<div class="wrap"><div class="card">
+<h1>Remote MPA Certification Training + Launch Kit</h1>
+<p>Train from the ground up to help homeowners understand how mortgage interest works — and build a remote business around honest, education-first conversations. Modules 0–9 take you from orientation and compliance through positioning, lead generation, follow-up, discovery conversations, and your 90-day operating rhythm, with a completion checklist for every module.</p>
+<p class="price">$100 <small>one-time enrollment · no subscription</small></p>
+<ul>
+<li>Modules 0–9 with objectives, lessons, and homework/checklists</li>
+<li>Launch Kit assets: positioning, scripts, funnel and follow-up checklists</li>
+<li>Course login by email — access is tied to the email you enroll with</li>
+<li>Completion checklist tracking toward the guarantee below</li>
+</ul>
+<div class="gold"><h2 style="margin-top:0">Our guarantee</h2><p>Complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 12 months of completing the course. To claim, text <a href="sms:+17272678106">727-267-8106</a> or email <a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a> with your documentation. Approved refunds are returned to your original payment method within 10 business days.</p></div>
+<form id="checkout-form" novalidate>
+<label for="first">First name</label><input id="first" type="text" autocomplete="given-name" required>
+<label for="email">Email (your course login email)</label><input id="email" type="email" autocomplete="email" required>
+<label style="display:flex;gap:10px;font-weight:400"><input id="agree" type="checkbox" required style="margin-top:5px"><span>I agree to the <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>, and I understand this is education only, no income is guaranteed, and results vary.</span></label>
+<button type="submit" id="pay">Enroll now — $100</button>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="fine">Payment is processed securely by Stripe on Stripe's hosted checkout page. We never see or store your card details. After payment, we email your course access to the email above.</p>
+</form>
+<p class="fine">Education only. Mortgage Free Movement (Beacham Enterprises) is not a lender, mortgage broker, or bank, and does not provide personalized financial, legal, or tax advice. No income is guaranteed. Results vary and depend on effort, experience, consistency, and market conditions; many participants may earn little or nothing. The guarantee above is a refund of the $100 enrollment under its stated conditions — it is not a promise of income or of any mortgage payoff timeline.</p>
+<p class="fine">Questions before you enroll? Text "Ready To Go" to <a href="sms:+17272678106?&body=Ready%20To%20Go">727-267-8106</a> or email hello@mortgagefreemovement.com. Message and data rates may apply. Reply STOP to end, HELP for help.</p>
+</div></div>
+<footer><p><a href="/">Home</a> · <a href="/checkout.html">Enroll</a> · <a href="/course/">Course login</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
+<p>Beacham Enterprises · 15985 Preserve Marketplace Blvd, Odessa, FL 33556 [mailbox # to be confirmed] · hello@mortgagefreemovement.com</p></footer>
+<script src="assets/config.js"></script><script>
+document.getElementById('checkout-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var s=document.getElementById('status'),b=document.getElementById('pay');
+ var first=document.getElementById('first').value.trim(),email=document.getElementById('email').value.trim();
+ function show(m){s.style.display='block';s.textContent=m;}
+ if(!first)return show('Please enter your first name.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return show('Please enter a valid email.');
+ if(!document.getElementById('agree').checked)return show('Please tick the agreement box to continue.');
+ b.disabled=true;b.textContent='Opening secure checkout…';
+ try{
+  var r=await fetch(window.MFM_CONFIG.SUPABASE_URL+'/functions/v1/create-course-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.MFM_CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify({first_name:first,email:email})});
+  var d=await r.json();
+  if(d.ok&&d.url){location.href=d.url;return;}
+  show(d.error||'Checkout could not start. Please try again.');
+ }catch(err){show('Checkout could not start. Please check your connection and try again.');}
+ b.disabled=false;b.textContent='Enroll now — $100';
+});
+</script></body></html>
