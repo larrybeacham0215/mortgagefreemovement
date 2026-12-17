@@ -342,7 +342,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    if(!email||pw.length<8)return show('Only create an account if you enrolled and no account was created for you. Enter your checkout email and a password of at least 8 characters.');
    var r=await window.MFMAuth.signUp(email,pw,'https://join.mortgagefreemovement.com/course/');
    if(r.ok&&r.data.access_token){show('Account created. Loading your course…');loadCourse();}
-   else if(r.ok&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){show('An account already exists for that email — creating another will not change its password. Tap Forgot password below, open the newest Mortgage Free Movement email, and save a new password.');}
+   else if(r.ok&&((Array.isArray(r.data.identities)&&r.data.identities.length===0)||(r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0))){show('An account already exists for that email — creating another will not change its password. Tap Forgot password below, open the newest Mortgage Free Movement email, and save a new password.');}
    else if(r.ok)show('Account created. Check your inbox to confirm your email, then sign in here with the password you just chose.');
    else show(r.error||'Could not create your account. If you already enrolled, use Forgot password instead.');
  };
