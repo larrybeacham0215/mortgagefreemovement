@@ -77,7 +77,7 @@ const QA_BANK: QA[] = [
   id: 15,
   patterns: [/refund (policy|if|when)/i, /what if i make nothing/i, /claim.*refund/i, /change my mind/i],
   replies: [
-   "If you complete the training, apply it 90 days with documented activity, and earn no income from it, yes — request the full $100 back at the end of that 90-day period, by emailing hello@mortgagefreemovement.com with your completion record and activity log.",
+   "If you complete the training, apply it 90 days with documented activity, and earn no income from it, yes — request the full $100 back within 90 days of completing the course, by emailing hello@mortgagefreemovement.com with your completion record and activity log.",
    "It isn't a no-questions change-of-mind refund; it's protection for people who genuinely do the work. Approved refunds go back to your original payment method within 10 business days."
   ],
   noFollow: false
@@ -86,7 +86,7 @@ const QA_BANK: QA[] = [
   id: 14,
   patterns: [/\bguarantee\b/i, /\bgaurantee\b/i, /\bguarentee\b/i, /money[- ]back/i, /am i protected/i],
   replies: [
-   "Complete all modules and the completion checklist, actively apply the training for 90 days with documented activity, and if you've earned no income from applying it, you can request a full refund of your $100 at the end of that 90-day period.",
+   "Complete all modules and the completion checklist, actively apply the training for 90 days with documented activity, and if you've earned no income from applying it, you can request a full refund of your $100 within 90 days of completing the course.",
    "It's a conditional refund of the fee — not a guarantee of income. Email hello@mortgagefreemovement.com with your documentation; approved refunds return to your original payment method within 10 business days."
   ],
   noFollow: false
@@ -226,7 +226,7 @@ const QA_BANK: QA[] = [
   id: 1,
   patterns: [/\bscam\b/i, /\blegit(imate)?\b/i, /is (this|it) real\b/i, /real (company|business|training)/i, /\btrust (you|this|it|larry|the company)\b/i, /can i trust/i, /\btrustworthy\b/i],
   replies: [
-   "No — and I'm glad you asked straight out. 😊 This is Mortgage Free Movement, run by Larry Beacham through Beacham Enterprises here in Odessa, Florida. What you're buying is real training: the Remote MPS Certification Training + Launch Kit for $100 one-time, with a written guarantee — complete the training, put it to work for 90 days with documented effort, and if you haven't earned income from it, you can request a full refund at the end of that 90-day period. What I won't do is promise you'll make money, because nobody honest can. Your results depend on your effort and how well you follow the training. That's exactly why the guarantee is there — so you're not taking Larry's word for it, you're protected while you prove it to yourself. Sound fair?"
+   "No — and I'm glad you asked straight out. 😊 This is Mortgage Free Movement, run by Larry Beacham through Beacham Enterprises here in Odessa, Florida. What you're buying is real training: the Remote MPS Certification Training + Launch Kit for $100 one-time, with a written guarantee — complete the training, put it to work for 90 days with documented effort, and if you haven't earned income from it, you can request a full refund within 90 days of completing the course. What I won't do is promise you'll make money, because nobody honest can. Your results depend on your effort and how well you follow the training. That's exactly why the guarantee is there — so you're not taking Larry's word for it, you're protected while you prove it to yourself. Sound fair?"
   ],
   noFollow: true
  },
@@ -235,7 +235,7 @@ const QA_BANK: QA[] = [
   patterns: [/\breviews?\b/i, /\btestimonials?\b/i, /success stor/i, /show me (proof|results)/i, /anyone (actually )?(made|making) money/i, /(any|have|got) proof/i, /proof (it|this) works/i],
   replies: [
    "Fair question. I won't point you to cherry-picked income screenshots — those don't prove what YOU would do, and results vary with effort. Some people may earn little or nothing.",
-   "What protects you is the written guarantee: complete the training, apply it 90 days with documented activity, and if you've earned no income from it, request your $100 back at the end of that 90-day period. Judge it by doing it, protected."
+   "What protects you is the written guarantee: complete the training, apply it 90 days with documented activity, and if you've earned no income from it, request your $100 back within 90 days of completing the course. Judge it by doing it, protected."
   ],
   noFollow: false
  },
@@ -464,7 +464,7 @@ const QA_BANK: QA[] = [
   id: 55,
   patterns: [/is it worth/i, /worth (it|the money|\$100)/i, /good investment/i],
   replies: [
-   "Only you can decide that — and I won't hype you. For $100 one-time you get the full training, Launch Kit, free system setup, and a written conditional guarantee: complete it, apply it 90 days with documented effort, earn no income, and you can request your $100 back at the end of that 90-day period.",
+   "Only you can decide that — and I won't hype you. For $100 one-time you get the full training, Launch Kit, free system setup, and a written conditional guarantee: complete it, apply it 90 days with documented effort, earn no income, and you can request your $100 back within 90 days of completing the course.",
    "If you'll actually do the daily work, that's a protected way to find out. If you won't, save your money — no training works sitting unopened. Sound fair?"
   ],
   noFollow: false
@@ -863,7 +863,7 @@ const MEMBER_BTNS: Btn[] = [MB.setPassword, MB.openCourse, MB.module0, MB.progre
 const MODULES: Record<string, string> = {
   "0": "Orientation — You Are Opening a Business. Start with the Welcome tour, then the Done For You decision, before any setup lesson.",
   "1": "Module 1 — Foundations: the homeowner problem and your lane as an educator/connector (not a lender or advisor).",
-  "2": "Module 2 — Positioning: niche, avatar, and personal brand.",
+  "2": "Module 2 — Positioning: the homeowner message — who the book is for, what to say, and clean profile basics, all faceless.",
   "3": "Module 3 — Build your book site with Muse/Ace: the offer, front-end funnel, and Launch Kit setup step by step. Setup is free.",
   "4": "Module 4 — Lead Generation I: sphere and social content.",
   "5": "Module 5 — Lead Generation II: partners and outreach.",
@@ -1019,7 +1019,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   }
   if (has("progress", "next step", "checklist", "certificate", "certification", "completed", "completion", "how far", "track", "document", "90 days", "guarantee claim")) {
     return home(["Your progress lives in the course: work Orientation + Modules 1–9 in order and check off each module/lesson as you complete it — that completion record is your proof of finishing.",
-      "For the guarantee, keep documenting your activity as you go: complete all modules and the completion checklist, apply the training for 90 days with a documented activity log, and if you've earned no income from it, you may request your $100 back at the end of that 90-day period. Email hello@mortgagefreemovement.com with your documentation to claim.",
+      "For the guarantee, keep documenting your activity as you go: complete all modules and the completion checklist, apply the training for 90 days with a documented activity log, and if you've earned no income from it, you may request your $100 back within 90 days of completing the course. Email hello@mortgagefreemovement.com with your documentation to claim.",
       "Next step right now: finish the module you're on, check it off, and move to the next. Want me to point you to a specific module?"],
       [MB.openCourse, MB.module0]);
   }
@@ -1048,7 +1048,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.progress, MB.openCourse]);
   }
   if (has("guarantee", "refund")) {
-    return home(["Your 90-day guarantee: complete all modules and the completion checklist, apply the training for 90 days with documented activity, and if you've earned no income from it, request your full $100 back at the end of that 90-day period — email hello@mortgagefreemovement.com with your completion record and activity log. Approved refunds go to your original payment method within 10 business days.",
+    return home(["Your 90-day guarantee: complete all modules and the completion checklist, apply the training for 90 days with documented activity, and if you've earned no income from it, request your full $100 back within 90 days of completing the course — email hello@mortgagefreemovement.com with your completion record and activity log. Approved refunds go to your original payment method within 10 business days.",
       "Best move now: keep checking off modules and logging activity as you go, so your documentation is ready either way."],
       [MB.progress, MB.openCourse]);
   }

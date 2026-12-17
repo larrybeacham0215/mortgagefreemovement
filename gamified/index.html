@@ -91,8 +91,8 @@ label{font:700 14px Arial}.fine{font:13px Arial;color:#8fa3ba;line-height:1.6}
 <section class="stage" id="s5">
 <p class="kicker">The episodes</p><h2>Watch both, in full.</h2>
 <p class="lead">Your progress is tracked — that's how Debra knows you're ready.</p>
-<button class="ep" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v12-4932df.mp4" data-title="Step One" data-video-id="step-one"><b>▶ Episode 1 — Step One</b><span>The problem, the need, and why this is different.</span></button>
-<button class="ep" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v11-7eecde.mp4" data-title="Step Two" data-video-id="step-two"><b>▶ Episode 2 — Step Two</b><span>How Remote MPS training works, how you can earn, and your next step.</span></button>
+<button class="ep" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v13-cc.mp4" data-title="Step One" data-video-id="step-one" data-captions="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one.vtt"><b>▶ Episode 1 — Step One</b><span>The problem, the need, and why this is different.</span></button>
+<button class="ep" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v12-cc.mp4" data-title="Step Two" data-video-id="step-two" data-captions="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two.vtt"><b>▶ Episode 2 — Step Two</b><span>How Remote MPS training works, how you can earn, and your next step.</span></button>
 <button class="cta" onclick="go(6)">I've watched — show me the offer →</button>
 <button class="ghost" onclick="go(6)">Skip for now</button>
 </section>
@@ -107,7 +107,7 @@ label{font:700 14px Arial}.fine{font:13px Arial;color:#8fa3ba;line-height:1.6}
 ✅ Optional $67 agency setup if you'd rather we build everything for you<br>
 ✅ Debra in live chat, every step of the way</p>
 <p><strong>How you can earn:</strong> front-end daily sales possible through your own checkout, keeping 100% of add-on/upsell sale prices; back end, $1,000 per homeowner who enrolls through our preferred partner, paid weekly. Possible isn't promised — no income is guaranteed, results vary, and many may earn little or nothing.</p>
-<p><strong>90-day guarantee:</strong> complete the training and checklist, apply it 90 days with documented activity, and if you've earned no income from it, request a full refund at the end of that 90-day period.</p>
+<p><strong>90-day guarantee:</strong> complete the training and checklist, apply it 90 days with documented activity, and if you've earned no income from it, request a full refund within 90 days of completing the course.</p>
 </div>
 
 <div class="reelwrap">
@@ -134,13 +134,13 @@ label{font:700 14px Arial}.fine{font:13px Arial;color:#8fa3ba;line-height:1.6}
 
 <div id="videoModal" style="display:none;position:fixed;inset:0;background:rgba(5,12,24,.94);z-index:9998;align-items:center;justify-content:center;padding:20px">
 <div style="width:min(960px,100%);background:#0a1a2f;border-radius:14px;overflow:hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#f7f3e8;font-weight:700"><span id="videoTitle">Watch</span><button id="videoClose" style="background:none;border:0;color:#fff;font-size:26px;cursor:pointer" aria-label="Close">&times;</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#f7f3e8;font-weight:700"><span id="videoTitle">Watch</span><button id="videoCC" style="background:#22344f;border:1px solid #c49a2c;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:700;margin-left:auto;margin-right:12px" aria-pressed="true">CC: On</button><button id="videoClose" style="background:none;border:0;color:#fff;font-size:26px;cursor:pointer" aria-label="Close">&times;</button></div>
 <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;display:block;background:#000"></video>
 <div style="padding:12px 16px"><div style="height:8px;background:#22344f;border-radius:99px;overflow:hidden"><div id="videoProgressBar" style="height:100%;width:0;background:#f5a300;transition:width .4s"></div></div><div id="videoProgressLabel" style="color:#b9c7da;font-size:13px;margin-top:7px">Watch in full — your progress is tracked</div></div>
 </div></div>
 
 <script src="/assets/config.js"></script>
-<script src="/assets/video-tracker.js?v=1"></script>
+<script src="/assets/video-tracker.js?v=2"></script>
 <script src="/assets/live-chat.js?v=13" defer></script>
 <script>
 var answers=[];
