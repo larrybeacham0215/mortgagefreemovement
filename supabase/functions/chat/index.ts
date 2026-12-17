@@ -31,7 +31,6 @@ const TOPIC_BTNS: Btn[] = [
   { label: "🛡️ Guarantee?", value: "Is there a guarantee?" },
   { label: "🎓 Experience needed?", value: "Do I need experience?" },
   { label: "⏰ Time needed?", value: "How much time does it take?" },
-  { label: "🛠️ Agency setup $67?", value: "What is the agency setup?" },
   B.talkLarry,
 ];
 const SOURCE_BTNS: Btn[] = [
@@ -115,7 +114,7 @@ const QA_BANK: QA[] = [
   patterns: [/hidden (fees|costs|charges)/i, /other costs/i, /what else.*pay/i, /ongoing (expenses|costs)/i, /all[- ]in price/i, /upsells? i must buy/i, /must buy/i],
   replies: [
    "No hidden training fees and no required upsell to access what you bought. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place.",
-   "The only optional setup charge is if you want us to build everything for you: our agency setup is $67 one-time. Otherwise, setup is free. Like any small business, you may later choose optional tools as you grow, and the training shows what's needed vs. optional before you spend."
+   "Setup is free. Like any small business, you may later choose optional tools as you grow, and the training shows what's needed vs. optional before you spend."
   ],
   noFollow: false
  },
@@ -123,7 +122,7 @@ const QA_BANK: QA[] = [
   id: 12,
   patterns: [/monthly (fee|payment|charge|cost)/i, /is (it|there) (a )?monthly/i, /pay monthly/i, /subscription/i, /\brenew(al|s)?\b/i, /membership fee/i, /annual fee/i, /every month/i],
   replies: [
-   "No subscription, no monthly fee, no renewal on the training. $100 one-time, and the course is yours to work through. Even the system setup is free unless you choose the optional $67 agency setup — so you'll have a free site in place."
+   "No subscription, no monthly fee, no renewal on the training. $100 one-time, and the course is yours to work through. Even the system setup is free, so you'll have a free site in place."
   ],
   noFollow: false
  },
@@ -218,7 +217,7 @@ const QA_BANK: QA[] = [
   id: 10,
   patterns: [/how much (is it|does it cost|do i pay)/i, /what('s| is) the (price|cost)/i, /(what|how much|total|training|course|program|it|this).{0,20}\b(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /^\s*(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /\$100\b/i, /what do i pay/i],
   replies: [
-   "Here's the distinction: setting up your business doesn't cost you — system setup is free and you'll have a free site in place. What costs is the professional training and real human support: Remote MPS Certification Training + Launch Kit, $100 one-time. You're not paying for a website; you're paying to be trained properly and supported. Optional agency setup where we build everything: $67.",
+   "Here's the distinction: setting up your business doesn't cost you — system setup is free and you'll have a free site in place. What costs is the professional training and real human support: Remote MPS Certification Training + Launch Kit, $100 one-time. You're not paying for a website; you're paying to be trained properly and supported.",
    "Checkout is through Stripe, so your card details go to Stripe — never to us or this chat."
   ],
   noFollow: false
@@ -323,7 +322,7 @@ const QA_BANK: QA[] = [
   patterns: [/not technical/i, /bad with computers/i, /setup hard/i, /tech skills/i, /stuck technically/i],
   replies: [
    "Yes — the modules spell out every step in plain language, and we show you how to set all of this up in your training. The system setup itself is free, so you'll have a free site in place.",
-   "About 20–30% of people still prefer not to do setup themselves. For them, Module 0 Lesson 1 offers our agency setup for $67 one-time — we build everything for you. Either way, you own your accounts."
+   "You own your accounts, and the training walks you through each step in order."
   ],
   noFollow: false
  },
@@ -331,7 +330,7 @@ const QA_BANK: QA[] = [
   id: 24,
   patterns: [/\bequipment\b/i, /need a laptop/i, /from my phone/i, /\binternet\b/i, /what tools/i],
   replies: [
-   "A phone or laptop and internet access. That's the starting kit — the course walks you through every account and page, and the system setup is free. If you'd rather we build everything for you, the optional agency setup is $67 one-time."
+   "A phone or laptop and internet access. That's the starting kit — the course walks you through every account and page, and the system setup is free."
   ],
   noFollow: false
  },
@@ -401,7 +400,7 @@ const QA_BANK: QA[] = [
   id: 45,
   patterns: [/spend.*ads/i, /advertising budget/i, /free marketing/i, /ad (costs|spend)/i, /no ad spend/i],
   replies: [
-   "You can start with free/organic activity — posts, listings, conversations — and the training shows those first. Even the system setup is free unless you choose the optional $67 agency setup, so you'll have a free site in place. Paid ads are optional later, at a budget you choose; nobody requires ad spend to begin.",
+   "You can start with free/organic activity — posts, listings, conversations — and the training shows those first. Even the system setup is free, so you'll have a free site in place. Paid ads are optional later, at a budget you choose; nobody requires ad spend to begin.",
    "Any marketing spend is your business decision, and returns aren't guaranteed, so start lean and test."
   ],
   noFollow: false
@@ -447,8 +446,8 @@ const QA_BANK: QA[] = [
   id: 53,
   patterns: [/agency setup/i, /done[- ]for[- ]you/i, /build (it|everything|the site|my site) for me/i, /can you build/i, /setup (cost|price|fee)/i, /\$67\b/i, /build everything/i],
   replies: [
-   "Yes — that's our agency setup: $67 one-time, and we build everything for you. It's the option about 20–30% of people choose because they'd rather not do setup themselves. You'll find it in Module 0 Lesson 1, right after you enroll.",
-   "And just so you know, it's completely optional: we show you how to set all of this up in your training, and the system setup is free — so you'll have a free site in place either way. You own your accounts in both cases."
+   "That's covered inside the training in Module 0, Lesson 1, right after you enroll.",
+   "We show you how to set all of this up in your training, and the system setup is free — so you'll have a free site in place. You own your accounts."
   ],
   noFollow: false
  },
@@ -457,7 +456,7 @@ const QA_BANK: QA[] = [
   patterns: [/free site/i, /free setup/i, /is (the )?setup free/i, /website (included|cost)/i, /need a website/i],
   replies: [
    "Yes — even the system setup is free. We show you how to set all of this up in your training, so you'll have a free site in place, in your own accounts.",
-   "The only optional setup charge is the $67 one-time agency setup if you'd rather we build everything for you."
+   "There is no setup charge to get your free site in place."
   ],
   noFollow: false
  },
@@ -492,7 +491,7 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/what do i get/i, /what'?s included/i, /what is included/i, /whats included/i, /^\s*included\s*\??\s*$/i, /course include/i, /\bmodules\b/i, /training include/i, /what (do i|will i) learn/i],
   replies: [
-   "You get Remote MPS Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus positioning guides, checklists, and community support. If you'd rather we build everything for you, the optional agency setup is $67 one-time.",
+   "You get Remote MPS Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus positioning guides, checklists, and community support.",
    "One-time $100, with the conditional guarantee I can walk you through."
   ],
   noFollow: false
@@ -846,22 +845,26 @@ const MB = {
   setPassword: { label: "🔑 Set my password", value: "How do I set my password?" },
   openCourse: { label: "🎓 Open my course", value: "Open my course", action: "url", url: COURSE },
   module0: { label: "🚀 Start Module 0", value: "Where do I start? Module 0" },
-  agency: { label: "🛠️ $67 agency setup", value: "Tell me about the $67 agency setup" },
   progress: { label: "🧭 My progress / next step", value: "What's my next step and how is progress tracked?" },
   tech: { label: "🆘 Tech help", value: "I need tech help" },
   another: { label: "❓ Another question", value: "Another question" },
   menu: { label: "🏠 Member menu", value: "Member menu" },
   stillLocked: { label: "🔒 Still locked out", value: "I'm still locked out of my course" },
   stillBroken: { label: "⚠️ Still not working", value: "It's still not working" },
+  loginForgot: { label: "🔑 I forgot my password", value: "I forgot my password" },
+  loginNoEmail: { label: "📧 No welcome email", value: "I never got the welcome email" },
+  loginWrong: { label: "🚫 Password not accepted", value: "My password is not accepted" },
+  loginError: { label: "⚠️ I see an error", value: "I see an error when I sign in" },
+  loginTried: { label: "🔒 I tried that — still locked out", value: "I tried that and I'm still locked out" },
   talkLarry: B.talkLarry,
   skip: B.skip,
 };
-const MEMBER_BTNS: Btn[] = [MB.setPassword, MB.openCourse, MB.module0, MB.agency, MB.progress, MB.tech];
+const MEMBER_BTNS: Btn[] = [MB.setPassword, MB.openCourse, MB.module0, MB.progress, MB.tech];
 const MODULES: Record<string, string> = {
-  "0": "Module 0 — Orientation: You Are Opening a Business. Lesson 1 is the $67 Done-For-You agency offer — decide that first, before any setup lesson.",
+  "0": "Module 0 — Orientation: You Are Opening a Business. Start with Lesson 1 before any setup lesson.",
   "1": "Module 1 — Foundations: the homeowner problem and your lane as an educator/connector (not a lender or advisor).",
   "2": "Module 2 — Positioning: niche, avatar, and personal brand.",
-  "3": "Module 3 — Build your book site with Muse/Ace: the offer, front-end funnel, and Launch Kit setup step by step. Self-setup is free; the $67 agency option builds it all for you.",
+  "3": "Module 3 — Build your book site with Muse/Ace: the offer, front-end funnel, and Launch Kit setup step by step. Setup is free.",
   "4": "Module 4 — Lead Generation I: sphere and social content.",
   "5": "Module 5 — Lead Generation II: partners and outreach.",
   "6": "Module 6 — Capture and nurture: the follow-up machine, including the email sequence.",
@@ -878,7 +881,7 @@ function memberGreeting(pageKind: string, conv: any): Out {
     buttons: MEMBER_BTNS };
   return { stage: "member_home",
     replies: [`Welcome${first} 👋 I'm Debra — you're in member mode now, so no sales pitch from me, just help with your training.`,
-      "What do you need: your next step, Module 0, the $67 agency setup, or tech help?"],
+      "What do you need: your next step, Module 0, login help, or tech help?"],
     buttons: MEMBER_BTNS };
 }
 
@@ -892,6 +895,10 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   const askEmail = (escalate: string, replies: string[]): Out => ({ stage: "member_ask_email", escalate, replies,
     buttons: [MB.skip, MB.menu] });
 
+  if (stage === "member_ask_email" && /trouble|log ?in|password|welcome email|sign in/i.test(msg) && !/@/.test(msg)) {
+    return { stage: "member_login_1", replies: ["Let's back up and fix the login itself — no need to repeat yourself. Which of these is happening?"],
+      buttons: [MB.loginForgot, MB.loginNoEmail, MB.loginWrong, MB.loginError] };
+  }
   if (stage === "member_ask_email") {
     if (/@/.test(msg)) return home([`Thank you${first} — I've flagged this for Larry with that email. He'll reply personally. Anything else I can help with in your training meanwhile?`]);
     if (has("skip")) return home(["No problem — Larry still has the flag from this chat. You can also email hello@mortgagefreemovement.com anytime. What else can I do for you?"]);
@@ -905,13 +912,47 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
     return { stage: "member_ask_email_optional", replies: ["Drop your email and Larry will reply personally — or tap Skip."], buttons: [MB.skip, MB.menu] };
   }
 
+  // Login help: diagnose first, escalate only if still locked after steps.
+  const loginIntent = /trouble (logging|signing)|having trouble.*(log|sign)|can'?t (log|sign) in|cannot (log|sign) in|login (help|problem|issue|trouble)|log ?in (help|problem|issue|trouble)|password (not accepted|doesn'?t work|isn'?t working)|forgot (my )?password|never got.*email|no welcome email|welcome email.*(missing|never|didn'?t)|locked out|do i need to create an account|need to create an account|create an account\?/i.test(msg);
+  if (stage === "member_login_2" && has("still locked", "tried that", "still can't", "still cant", "still not working", "didn't work", "didnt work")) {
+    return askEmail("member still locked after login steps: " + msg.slice(0, 200),
+      ["Okay — you've tried the steps and you're still locked out, so I'm flagging Larry to verify your access personally.",
+       "Drop the exact email you used at checkout here, and he'll check the account tied to it."]);
+  }
+  if (has("do i need to create an account", "need to create an account", "should i create an account")) {
+    return { stage: "member_login_1", replies: ["If you already enrolled or received a welcome/set-password email, no — don't create a second account. Sign in with that same checkout email, or tap Forgot password on the course page to set/reset your password.",
+      "Only use Create account if you enrolled but have never set a password and have no welcome link — and use the exact checkout email. Which part is stopping you?"],
+      buttons: [MB.loginForgot, MB.loginNoEmail, MB.loginWrong, MB.loginError, MB.openCourse] };
+  }
+  if (loginIntent || stage === "member_login_1") {
+    if (has("forgot", "don't remember my password", "dont remember my password", "password not accepted", "wrong password", "invalid login", "invalid credentials")) {
+      return { stage: "member_login_2", replies: ["Let's reset it cleanly: on the course page, type your checkout email first, then tap Forgot password. Open the newest reset email and set a password of at least 8 characters.",
+        "Then come back and Sign in — don't tap Create account. Did that get you in, or are you still locked out?"],
+        buttons: [MB.openCourse, MB.loginTried, MB.menu] };
+    }
+    if (has("never got", "no welcome", "didn't get the email", "didnt get the email", "no email", "missing email")) {
+      return { stage: "member_login_2", replies: ["Check spam/promotions for hello@mortgagefreemovement.com, and make sure you're looking in the inbox for the exact email used at checkout.",
+        "Still nothing? On the course page enter that checkout email and tap Forgot password — that sends a fresh set-password link even if the welcome email went missing. Tell me if you're still locked out after that."],
+        buttons: [MB.openCourse, MB.loginTried, MB.menu] };
+    }
+    if (has("error", "blank", "not loading", "won't load", "wont load")) {
+      return { stage: "member_login_2", replies: ["Try this order: refresh once, sign in with the exact checkout email, then try a private/incognito window. That separates a password issue from a browser-cache issue.",
+        "If an error message remains, type the exact words you see here. Or tap below if you're still locked out."],
+        buttons: [MB.openCourse, MB.loginTried, MB.menu] };
+    }
+    if (stage === "member_login_1" && !loginIntent) {
+      return { stage: "member_login_1", replies: ["I don't want to send you in circles — tap the closest one and I'll give you the exact next step:"], buttons: [MB.loginForgot, MB.loginNoEmail, MB.loginWrong, MB.loginError] };
+    }
+    return { stage: "member_login_1", replies: ["Sorry you're hitting that — let's pinpoint it instead of repeating steps. Are you already enrolled with a welcome email? If so, you do not need to create a new account; sign in or reset the password with that same email.",
+      "Which of these is happening?"], buttons: [MB.loginForgot, MB.loginNoEmail, MB.loginWrong, MB.loginError] };
+  }
   // Escalations: payment/complaint/legal/refund, locked access, explicit Larry.
   if (has("chargeback", "lawyer", "attorney", "complaint", "payment failed", "card declined", "declined", "dispute", "sue", "charged me", "refund my", "i want a refund", "cancel my enrollment", "double charged", "charged twice")) {
     return askEmail("member payment/complaint/legal: " + msg.slice(0, 200),
       ["I'm flagging this for Larry personally right now — he reviews flagged member chats himself. What's the best email for him to reach you?",
        "You can also email hello@mortgagefreemovement.com anytime."]);
   }
-  if (has("still locked", "locked out", "can't log in", "cant log in", "can't get in", "cant get in", "no welcome email", "didn't get the email", "didnt get the email", "never got the email", "paid but", "no access", "access denied", "not authorized", "account not found", "still can't", "still cant", "still not working", "still broken")) {
+  if (has("paid but", "no access", "access denied", "not authorized", "account not found")) {
     return askEmail("member locked access/tech: " + msg.slice(0, 200),
       ["Let's get you sorted — and I'm flagging Larry at the same time so he can verify your access personally.",
        "Quick checks: use the exact email from checkout, check spam/promotions for hello@mortgagefreemovement.com, and try Forgot password at " + COURSE + " . Drop your checkout email here so Larry can check your account."]);
@@ -967,13 +1008,13 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.openCourse, MB.module0]);
   }
   if (has("module 0", "where do i start", "where to start", "first lesson", "lesson 1", "get started", "start training", "begin")) {
-    return home(["Start at Module 0, Lesson 1 — that's the Done-For-You decision: build it yourself with the training (system setup is free), or our agency builds everything for $67 one-time. Decide that before any setup lesson, so you don't do work you might hand off.",
+    return home(["Start at Module 0, Lesson 1 before any setup lesson — it orients you first, and the system setup itself is free.",
       "Then work in order: Module 1 foundations, Module 2 positioning, Module 3 building your site and Launch Kit, and so on. One module at a time — check each off as you finish."],
-      [MB.openCourse, MB.agency, MB.progress]);
+      [MB.openCourse, MB.progress]);
   }
   if (has("agency", "done for you", "done-for-you", "dfy", "$67", "67", "build it for me", "build everything", "build for me", "not technical", "tech challenged")) {
-    return home(["The agency setup is $67 one-time: Larry's team builds everything for you — your book site, checkout, upsell, email, and live chat flow, connected to your own Stripe — so you can start without doing the technical build yourself.",
-      "It's introduced in Module 0, Lesson 1, and that's where the agency checkout lives. You'll still supply your own accounts/domain/Stripe and approve the finished build. Prefer DIY? The training shows every step and the system setup itself is free."],
+    return home(["That's covered inside the training in Module 0, Lesson 1 — start there and it will walk you through your options.",
+      "The training shows every setup step and the system setup itself is free."],
       [MB.openCourse, MB.module0, MB.tech]);
   }
   if (has("progress", "next step", "checklist", "certificate", "certification", "completed", "completion", "how far", "track", "document", "90 days", "guarantee claim")) {
@@ -987,7 +1028,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
     return home([MODULES[modMatch[1]], "Open your course and pick it up right there — and ask me anything as you work through it."], [MB.openCourse]);
   }
   if (has("what's in the course", "whats in the course", "curriculum", "modules", "what will i learn", "course content", "lessons")) {
-    return home(["Here's your map: Module 0 orientation + $67 agency decision · 1 foundations · 2 positioning · 3 build your site & Launch Kit · 4–5 lead generation · 6 capture & nurture · 7 conversations & handoff · 8 numbers & weekly rhythm · 9 completion & certification.",
+    return home(["Here's your map: Module 0 orientation · 1 foundations · 2 positioning · 3 build your site & Launch Kit · 4–5 lead generation · 6 capture & nurture · 7 conversations & handoff · 8 numbers & weekly rhythm · 9 completion & certification.",
       "Work them in order and check each off. Which module are you on?"], [MB.openCourse, MB.progress]);
   }
   if (has("tech help", "not working", "won't play", "wont play", "video", "blank page", "error", "broken", "glitch", "stuck", "confused", "don't understand", "dont understand")) {
@@ -998,8 +1039,8 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   }
   if (has("stripe", "github", "supabase", "brevo", "muse", "telegram", "domain", "dns", "setup", "set up", "accounts")) {
     return home(["That's Module 3 territory — it walks every account and page step by step, with the exact prompts to paste in: Muse/Ace, GitHub, Supabase, Brevo, your own Stripe, domain/DNS, checkout and upsell. The system setup itself is free.",
-      "If a link inside a lesson looks missing, tell me which lesson and I'll flag Larry. And if you'd rather skip the build entirely, the $67 agency setup in Module 0 Lesson 1 has us build everything for you."],
-      [MB.agency, MB.openCourse]);
+      "If a link inside a lesson looks missing, tell me which lesson and I'll flag Larry."],
+      [MB.openCourse, MB.module0]);
   }
   if (has("earn", "make money", "paid", "commission", "$1,000", "1000", "income", "sales")) {
     return home(["Quick refresher from your training: front end, you keep 100% of add-on/upsell sale prices through your own checkout — daily sales are possible depending on setup speed, marketing timing, and effort. Back end, $1,000 per homeowner who enrolls through our partner, paid weekly.",
@@ -1026,16 +1067,16 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   if (msg.includes("?") && msg.length > 12) {
     if (stage === "member_unknown" || has("still need", "you didn't answer", "didnt answer", "answer my question")) {
       return { stage: "member_ask_email_optional",
-        replies: ["I want you to get a straight answer on that one. Drop your email and I'll have Larry reply personally — or tap Skip and ask me about access, modules, the $67 agency setup, or tech help right here."],
+        replies: ["I want you to get a straight answer on that one. Drop your email and I'll have Larry reply personally — or tap Skip and ask me about access, modules, or tech help right here."],
         buttons: [MB.skip, MB.menu] };
     }
     return { stage: "member_unknown",
-      replies: ["Good question — I don't want to guess at that one. I can help right here with: getting logged in, Module 0 and every module, your progress/next step, the $67 agency setup, and tech troubleshooting. Tap one or rephrase it for me?",
+      replies: ["Good question — I don't want to guess at that one. I can help right here with: getting logged in, Module 0 and every module, your progress/next step, and tech troubleshooting. Tap one or rephrase it for me?",
         "If you'd rather Larry answer personally, tap Talk to Larry."],
       buttons: [...MEMBER_BTNS, MB.talkLarry] };
   }
   return { stage: "member_home",
-    replies: [`Got it${first}. What would help most right now — getting logged in, your next module, the $67 agency setup, or tech help?`],
+    replies: [`Got it${first}. What would help most right now — getting logged in, your next module, or tech help?`],
     buttons: MEMBER_BTNS };
 }
 

@@ -19,7 +19,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 <div class="wrap">
  <div class="card" id="auth-card">
   <h1>Remote MPS Certification Training + Launch Kit</h1>
-  <p>Sign in with the email you used at checkout. New here after enrolling? Create your account with that same email — your access is tied to it.</p>
+  <p><strong>Already enrolled or got a welcome email? Do not create a new account.</strong> Sign in with the email you used at checkout, or enter that email and tap <strong>Forgot password?</strong> to set/reset your password. Only use Create account if you enrolled, never set a password, and have no welcome link — with that same checkout email.</p>
   <form id="auth-form" novalidate>
    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
@@ -113,7 +113,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
    var r=await auth('/auth/v1/token?grant_type=password',{email:email,password:pw});
    if(r.ok&&r.data.access_token){saveSession(r.data);show('Signed in. Loading your course…');loadCourse();}
-   else show(r.data.error_description||r.data.msg||'Sign-in failed. Check your email and password, or create your account with your checkout email.');
+   else show('Sign-in failed. Use the exact checkout email; if the password is not accepted, tap Forgot password below to reset it. Do not create a second account.');
  });
  document.getElementById('signup').onclick=async function(){
    var email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
