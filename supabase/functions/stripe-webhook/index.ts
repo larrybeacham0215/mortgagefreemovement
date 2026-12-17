@@ -5,7 +5,8 @@
 // The Stripe account is shared with other businesses, so only sessions with
 // metadata.app = "mfm" are handled. Everything else is acknowledged and ignored.
 import { sendAudiobook, sendCourse, sendEbook, sendRemoteMpsCourse } from "../_shared/deliver.ts";
-import { db, refreshSiteUrl } from "../_shared/http.ts";
+import { db, esc, refreshSiteUrl } from "../_shared/http.ts";
+import { sendEmail } from "../_shared/brevo.ts";
 import { cfg } from "../_shared/config.ts";
 import { buyerToken } from "../_shared/buyers.ts";
 import { verifyStripeSignature } from "../_shared/stripe.ts";
@@ -42,9 +43,9 @@ Deno.serve(async (req) => {
 
   const email = String(session.customer_details?.email || session.customer_email || meta.email || "").toLowerCase();
   const first = String(meta.first_name || "");
-  const kind = meta.kind === "remote_mpa_course" ? "remote_mpa_course" : meta.kind === "course" ? "course" : "ebook";
+  const kind = meta.kind === "agency_setup" ? "agency_setup" : meta.kind === "remote_mpa_course" ? "remote_mpa_course" : meta.kind === "course" ? "course" : "ebook";
   const audiobook = meta.audiobook === "1";
-  const items = kind === "remote_mpa_course" ? ["remote_mpa_course"] : kind === "course" ? ["course"] : ["ebook", ...(audiobook ? ["audiobook"] : [])];
+  const items = kind === "agency_setup" ? ["agency_setup"] : kind === "remote_mpa_course" ? ["remote_mpa_course"] : kind === "course" ? ["course"] : ["ebook", ...(audiobook ? ["audiobook"] : [])];
   const paymentIntent = typeof session.payment_intent === "string" ? session.payment_intent : "";
   const customer = typeof session.customer === "string" ? session.customer : "";
 
@@ -73,7 +74,33 @@ Deno.serve(async (req) => {
   const failures: string[] = [];
   if (email) {
     const token = await buyerToken(client, email, first);
-    if (kind === "remote_mpa_course") {
+    if (kind === "agency_setup") {
+      // Create the order-to-be-filled, then send the buyer to the thank-you/intake page.
+      const { data: existingAgency } = await client.from("agency_orders").select("order_number").eq("stripe_session_id", sessionId).maybeSingle();
+      let orderNumber = existingAgency?.order_number || "";
+      if (!orderNumber) {
+        orderNumber = "DFY-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" +
+          Math.random().toString(36).slice(2, 7).toUpperCase();
+        const { error: agencyError } = await client.from("agency_orders").insert({
+          order_number: orderNumber, email, first_name: first || null,
+          stripe_session_id: sessionId, stripe_payment_intent: paymentIntent || null,
+          amount_cents: session.amount_total ?? 6700, status: "paid_awaiting_intake",
+          paid_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+        });
+        if (agencyError) failures.push("agency order create failed");
+      }
+      const intakeUrl = "https://join.mortgagefreemovement.com/agency-intake.html";
+      const buyer = await sendEmail(email, "Thank you — complete your agency setup intake (" + orderNumber + ")",
+        `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55"><p>Hi ${esc(first || "there")},</p>` +
+        `<p>Thank you! Your Done For You agency setup is paid (order <strong>${esc(orderNumber)}</strong>).</p>` +
+        `<p><strong>One step left:</strong> sign in with this email and complete the intake form so we have everything needed to build your site.</p>` +
+        `<p><a href="${intakeUrl}" style="background:#f5a300;color:#1a1200;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:10px;display:inline-block">Complete my intake form</a></p>` +
+        `<p>Never send us your passwords — account access is by invite only, and you own every account.</p>` +
+        `<p>Larry Beacham<br>Mortgage Free Movement</p></div>`);
+      if (!buyer.ok) failures.push("agency intake email: " + (buyer.error || "send failed"));
+      await sendEmail("larrybeacham@gmail.com", "Agency setup paid — awaiting intake (" + orderNumber + ")",
+        `<div style="font-family:Arial,sans-serif;font-size:15px"><p>${esc(email)} paid $67 for Done For You agency setup, order ${esc(orderNumber)}. Intake pending.</p><p><a href="https://join.mortgagefreemovement.com/agency-admin.html">Open the order queue</a></p></div>`);
+    } else if (kind === "remote_mpa_course") {
       // Grant course access keyed to the checkout email (idempotent on retry).
       const { data: priorAccess } = await client.from("course_access").select("status").eq("email", email).maybeSingle();
       if (priorAccess?.status !== "active") {

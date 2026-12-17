@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You — Agency Setup Intake | Mortgage Free Movement</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.55}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;padding:14px 20px}.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase}.top span{color:#f5a300}
+.wrap{max-width:860px;margin:0 auto;padding:32px 18px 56px}.card{background:#fff;border-radius:16px;padding:30px clamp(20px,4vw,40px);box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:20px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.12;margin:0 0 10px}h2{font-size:20px;margin:30px 0 4px;padding-top:22px;border-top:2px solid #eef3fa}h2:first-of-type{border:0;padding-top:0}
+.sub{color:#43566e}.fine{font-size:13px;color:#5a6b7f}.gold{color:#b97a00;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}label .opt{font-weight:400;color:#5a6b7f}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd6e2;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:84px}.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:14px 0}.check input{width:auto;margin-top:4px;transform:scale(1.25)}
+button{background:#f5a300;color:#1a1200;border:0;border-radius:10px;padding:15px 26px;font:inherit;font-weight:800;cursor:pointer;font-size:17px}
+button.secondary{background:#eef3fa;color:#0d1b2e}button:disabled{opacity:.5;cursor:default}
+.status{display:none;margin:18px 0;padding:14px 16px;border-radius:10px;background:#eef3fa}.status.err{background:#fdecec;color:#8a1f1f}.status.ok{background:#e7f4ec;color:#14532d}
+.hidden{display:none!important}.pill{display:inline-block;background:#fff3d6;color:#7a5200;border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px}
+.warn{background:#fff8e6;border:1px solid #f5a300;border-radius:12px;padding:16px 18px;margin:18px 0}
+footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
+</style></head>
+<body>
+<div class="top"><b>Mortgage Free <span>Movement</span></b></div>
+<div class="wrap">
+ <div class="card">
+  <span class="pill" id="order-pill">Done For You Agency Setup</span>
+  <h1 id="headline">Thank you — you're in! 🎉</h1>
+  <p class="sub" id="intro">Your agency setup is paid. Now we need your full details so we can build everything for you, test it end to end, and hand it over live and working. Complete this form once — it becomes your order in our queue.</p>
+  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We will email you the exact invite/collaborator steps for GitHub, Supabase, Brevo, Stripe, and your domain — access is by invite only, and you can remove it any time.</div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <form id="signin-form" class="hidden">
+   <h2>Sign in to continue</h2>
+   <p class="sub">Use the same email and password as your course account.</p>
+   <div class="grid">
+    <div><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div>
+    <div><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password" required></div>
+   </div>
+   <p style="margin-top:20px"><button type="submit">Sign in &amp; open my intake form</button></p>
+   <p class="fine">Forgot your password? <a href="/course/">Reset it on the course login page</a>, then come back here.</p>
+  </form>
+
+  <div id="not-purchased" class="hidden">
+   <h2>One step first</h2>
+   <p class="sub">We could not find a paid agency-setup order for this account yet. The intake form opens right after purchase — head to Orientation, Lesson 2 in your course and use the checkout button below the video.</p>
+   <p><a href="/course/"><button type="button">Open my course</button></a></p>
+  </div>
+
+  <form id="intake-form" class="hidden" novalidate>
+   <h2>1 · You and your business</h2>
+   <div class="grid">
+    <div><label>Full name *</label><input name="full_name" required autocomplete="name"></div>
+    <div><label>Business name (as it should appear on your site) *</label><input name="business_name" required></div>
+    <div><label>Legal entity name <span class="opt">(if different)</span></label><input name="legal_name"></div>
+    <div><label>Contact email *</label><input name="contact_email" type="email" required autocomplete="email"></div>
+    <div><label>Phone *</label><input name="phone" type="tel" required autocomplete="tel"></div>
+    <div><label>City &amp; state</label><input name="city_state"></div>
+    <div><label>Time zone</label><input name="timezone" placeholder="e.g. Eastern"></div>
+    <div><label>Best way / time to reach you</label><input name="best_contact" placeholder="e.g. Email, weekday mornings"></div>
+   </div>
+   <label>Business mailing address for your site footer / privacy &amp; terms pages</label>
+   <input name="postal_address" placeholder="Street, city, state, ZIP (a business mailbox is fine)">
+
+   <h2>2 · Your domain &amp; brand</h2>
+   <div class="grid">
+    <div><label>Domain status *</label><select name="domain_status" required>
+      <option value="">Choose…</option><option>I already own my domain</option>
+      <option>I need to register one (in my name, at my cost)</option>
+      <option>I need help choosing a name</option></select></div>
+    <div><label>Domain — or the name you want *</label><input name="domain" placeholder="e.g. yournamebooks.com" required></div>
+    <div><label>Registrar <span class="opt">(GoDaddy, Namecheap…)</span></label><input name="registrar"></div>
+    <div><label>Site name / headline name</label><input name="site_name" placeholder="If different from business name"></div>
+    <div><label>Brand colors <span class="opt">(or “match Mortgage Free Movement”)</span></label><input name="brand_colors"></div>
+    <div><label>Logo / headshot link <span class="opt">(Drive/Dropbox link, or “none yet”)</span></label><input name="logo_link"></div>
+   </div>
+   <label>Short bio / about you for the site <span class="opt">(2–3 sentences, or “write it for me”)</span></label>
+   <textarea name="bio"></textarea>
+   <div class="grid">
+    <div><label>Market / area you serve</label><input name="market" placeholder="e.g. Tampa Bay homeowners"></div>
+    <div><label>Social profile links</label><input name="social_links" placeholder="Facebook, Instagram, YouTube…"></div>
+   </div>
+
+   <h2>3 · Your offers &amp; pricing</h2>
+   <div class="grid">
+    <div><label>The FLIP Method book price *</label><input name="book_price" value="$4.99" required></div>
+    <div><label>Audiobook add-on price *</label><input name="audio_price" value="$12" required></div>
+    <div><label>Companion course / upsell name &amp; price</label><input name="upsell" placeholder="e.g. Companion Course — $37"></div>
+    <div><label>Course resell price <span class="opt">(if set)</span></label><input name="course_resell_price" placeholder="Leave blank if Larry has not set it yet"></div>
+    <div><label>Refund policy for your book sales</label><input name="refund_policy" placeholder="e.g. All sales final except non-delivery"></div>
+    <div><label>Support email shown to buyers</label><input name="support_email" type="email"></div>
+   </div>
+   <label>Preferred-partner intake link / tracking ID <span class="opt">(if issued to you; otherwise “not yet”)</span></label>
+   <input name="partner_link">
+
+   <h2>4 · Your accounts — status only, never passwords</h2>
+   <p class="fine">Everything is created and owned by you. Tell us where each account stands; we will email the exact invite steps. Stripe identity, bank, and tax verification can only be completed by you.</p>
+   <div class="grid">
+    <div><label>Stripe *</label><select name="stripe_status" required><option value="">Choose…</option>
+      <option>Activated — can take payments</option><option>Started, verification pending</option><option>Not created yet</option></select></div>
+    <div><label>Stripe account email</label><input name="stripe_email" type="email"></div>
+    <div><label>GitHub *</label><select name="github_status" required><option value="">Choose…</option>
+      <option>Account created</option><option>Not created yet</option></select></div>
+    <div><label>GitHub username</label><input name="github_username"></div>
+    <div><label>Supabase *</label><select name="supabase_status" required><option value="">Choose…</option>
+      <option>Account created</option><option>Not created yet</option></select></div>
+    <div><label>Supabase account email</label><input name="supabase_email" type="email"></div>
+    <div><label>Brevo (email) *</label><select name="brevo_status" required><option value="">Choose…</option>
+      <option>Account created</option><option>Not created yet</option></select></div>
+    <div><label>Brevo account email</label><input name="brevo_email" type="email"></div>
+    <div><label>Muse account</label><select name="claude_status"><option value="">Choose…</option>
+      <option>Set up</option><option>Not yet</option></select></div>
+    <div><label>From name / email for buyer emails</label><input name="from_email" placeholder="e.g. Your Name &lt;hello@yourdomain.com&gt;"></div>
+   </div>
+   <label class="check"><input type="checkbox" name="invites_ready" value="yes"> I am ready to send account invites/collaborator access when you email me the exact addresses.</label>
+
+   <h2>5 · Approvals &amp; launch</h2>
+   <div class="grid">
+    <div><label>Who approves copy, prices &amp; go-live? *</label><input name="approver" required placeholder="Usually: me"></div>
+    <div><label>Target launch date</label><input name="launch_target" type="date"></div>
+   </div>
+   <label>Anything else we should know? <span class="opt">(tech comfort level, questions, special requests)</span></label>
+   <textarea name="notes"></textarea>
+
+   <h2>6 · Acknowledgments</h2>
+   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> I will never send passwords, secret keys, or recovery codes. Access is by invite/collaborator only. *</label>
+   <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> I own my domain and accounts and I am responsible for third-party fees (domain, email, Stripe/processor fees, taxes). *</label>
+   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> Nothing goes live and no DNS changes without my approval. My timeline is confirmed once intake and account access are complete.</label>
+   <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> Setup removes the technical build; it does not guarantee sales, income, enrollments, or payoff results.</label>
+
+   <p style="margin-top:26px"><button type="submit" id="submit-btn">Submit my intake — put my order in the queue</button></p>
+   <p class="fine">You can come back and update this form any time before handover. Questions: hello@mortgagefreemovement.com or live chat.</p>
+  </form>
+
+  <div id="done" class="hidden">
+   <h2>✅ Your order is in the queue</h2>
+   <p class="sub" id="done-text"></p>
+   <p class="sub"><strong>Next steps:</strong> (1) Watch your inbox for the exact account-invite steps. (2) Complete any Stripe verification only you can do. (3) Approve your draft site, prices, and go-live. We test everything end to end before handover, so your site goes live working.</p>
+   <p><button type="button" class="secondary" id="edit-again">Review / update my answers</button>
+   <a href="/course/"><button type="button">Back to my course</button></a></p>
+  </div>
+ </div>
+</div>
+<footer><p>Beacham Enterprises · Mortgage Free Movement · hello@mortgagefreemovement.com</p>
+<p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · <a href="/course/">Course login</a></p></footer>
+
+<script src="/assets/config.js"></script>
+<script>
+(function(){
+ var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
+ var statusEl=document.getElementById('status');
+ var sessionId=new URLSearchParams(location.search).get('session_id')||'';
+ function show(m,kind){statusEl.style.display='block';statusEl.className='status '+(kind||'');statusEl.textContent=m;}
+ function session(){try{return JSON.parse(localStorage.getItem('mfm_course_session')||'null');}catch(e){return null;}}
+ async function agency(payload){
+   var s=session();
+   var r=await fetch(SB+'/functions/v1/agency',{method:'POST',
+     headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(s?s.access_token:KEY)},
+     body:JSON.stringify(payload)});
+   var d=await r.json().catch(function(){return{};});
+   return {ok:r.ok,status:r.status,data:d};
+ }
+ function prefill(intake){
+   if(!intake)return;
+   var form=document.getElementById('intake-form');
+   Object.keys(intake).forEach(function(k){
+     var el=form.elements[k]; if(!el)return;
+     if(el.type==='checkbox')el.checked=(intake[k]==='yes'||intake[k]==='true');
+     else el.value=intake[k];
+   });
+ }
+ async function load(){
+   var s=session();
+   if(!s||!s.access_token){document.getElementById('signin-form').classList.remove('hidden');return;}
+   show('Checking your order…');
+   var r=await agency({action:'status',session_id:sessionId});
+   if(r.status===401){document.getElementById('signin-form').classList.remove('hidden');show('Please sign in with your course account.');return;}
+   if(!r.data.ok){show(r.data.error||'Something went wrong. Please try again.','err');return;}
+   statusEl.style.display='none';
+   var order=r.data.order;
+   if(!order||order.status==='cancelled'){
+     document.getElementById('headline').textContent='Almost there';
+     document.getElementById('intro').textContent='The intake form opens right after purchase.';
+     document.getElementById('not-purchased').classList.remove('hidden');
+     return;
+   }
+   document.getElementById('order-pill').textContent='Order '+order.order_number+' · '+order.status.replace(/_/g,' ');
+   prefill(order.intake);
+   if(order.intake_submitted_at){
+     document.getElementById('done-text').textContent='Order '+order.order_number+' — intake received. Status: '+order.status.replace(/_/g,' ')+'.';
+     document.getElementById('done').classList.remove('hidden');
+   }else{
+     document.getElementById('intake-form').classList.remove('hidden');
+   }
+ }
+ document.getElementById('edit-again').onclick=function(){
+   document.getElementById('done').classList.add('hidden');
+   document.getElementById('intake-form').classList.remove('hidden');
+   window.scrollTo(0,0);
+ };
+ document.getElementById('signin-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   var email=document.getElementById('si-email').value.trim(),pw=document.getElementById('si-pw').value;
+   var r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',
+     headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({email:email,password:pw})});
+   var d=await r.json().catch(function(){return{};});
+   if(r.ok&&d.access_token){
+     localStorage.setItem('mfm_course_session',JSON.stringify(d));
+     document.getElementById('signin-form').classList.add('hidden');load();
+   }else show('Sign-in failed. Use your course email and password, or reset it on the course login page.','err');
+ });
+ document.getElementById('intake-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   var form=e.target,btn=document.getElementById('submit-btn');
+   var intake={};
+   new FormData(form).forEach(function(v,k){intake[k]=String(v);});
+   form.querySelectorAll('input[type=checkbox]').forEach(function(c){intake[c.name]=c.checked?'yes':'false';});
+   btn.disabled=true;btn.textContent='Submitting…';
+   var r=await agency({action:'submit_intake',session_id:sessionId,intake:intake});
+   btn.disabled=false;btn.textContent='Submit my intake — put my order in the queue';
+   if(r.data.ok){
+     form.classList.add('hidden');
+     document.getElementById('order-pill').textContent='Order '+r.data.order.order_number+' · intake submitted';
+     document.getElementById('done-text').textContent='Order '+r.data.order.order_number+' — intake received and emailed to Larry. A confirmation is on its way to your inbox.';
+     document.getElementById('done').classList.remove('hidden');
+     show('Thank you — your full details are in.','ok');window.scrollTo(0,0);
+   }else{
+     show(r.data.error||'Could not submit. Please check the form and try again.','err');
+     if(r.data.field&&form.elements[r.data.field])form.elements[r.data.field].focus();
+   }
+ });
+ load();
+})();
+</script>
+<script src="/assets/live-chat.js?v=13" defer></script>
+</body></html>
