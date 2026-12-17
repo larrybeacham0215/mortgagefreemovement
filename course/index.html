@@ -88,7 +88,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    document.getElementById('auth-card').classList.add('hidden');
    var done={}; (d.completed||[]).forEach(function(id){done[id]=true;});
    var html='<div class="card"><h1>Your course</h1><p>Signed in as <strong>'+esc(d.email)+'</strong> · '+d.completed.length+' of '+d.modules.length+' modules complete.</p>'
-     +'<p>Work in order. Check off each module when you have finished its lessons and homework — your completion checklist documents your progress for the guarantee (complete all modules + checklist, apply 90 days with documented activity; if no income, request your $100 refund within 12 months of completion by emailing hello@mortgagefreemovement.com or using live chat on this site).</p>'
+     +'<p>Work in order. Check off each module when you have finished its lessons and homework — your completion checklist documents your progress for the guarantee (complete all modules + checklist, apply 90 days with documented activity; if no income, request your $100 refund at the end of that 90-day period by emailing hello@mortgagefreemovement.com or using live chat on this site).</p>'
      +'<button type="button" class="secondary" id="signout">Sign out</button></div>';
    d.modules.forEach(function(m){
      html+='<div class="card module'+(done[m.id]?' done':'')+'"><span class="badge">'+(done[m.id]?'Complete':'Module')+'</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.summary)+'</p>'

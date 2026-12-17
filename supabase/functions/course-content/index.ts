@@ -50,7 +50,7 @@ const MODULES = [
  },
  {
   "title": "0.6 The guarantee, in plain terms \u2014 and what it is not",
-  "point": "Guarantee conditions: complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 12 months of completing the course, by emailing hello@mortgagefreemovement.com or using live chat on this site with your documentation; approved refunds go back to your original payment method within 10 business days. It is a conditional refund of the enrollment fee \u2014 it is not a guarantee of income, earnings, sales, enrollments, or any mortgage payoff timeline, and the Done For You fee, if you chose it, is governed by its own written terms [DFY REFUND TERMS \u2014 to be set by Larry]. The current terms page controls if wording ever differs, so keep your activity log from day one."
+  "point": "Guarantee conditions: complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment at the end of that 90-day period, by emailing hello@mortgagefreemovement.com or using live chat on this site with your documentation; approved refunds go back to your original payment method within 10 business days. It is a conditional refund of the enrollment fee \u2014 it is not a guarantee of income, earnings, sales, enrollments, or any mortgage payoff timeline, and the Done For You fee, if you chose it, is governed by its own written terms [DFY REFUND TERMS \u2014 to be set by Larry]. The current terms page controls if wording ever differs, so keep your activity log from day one."
  },
  {
   "title": "0.7 Tools and account setup",
@@ -497,7 +497,7 @@ const MODULES = [
    },
    {
     "title": "8.5 The 30/60/90 review",
-    "point": "Next-phase plan based on your numbers. Keep the dated activity log complete through day 90 and beyond: it is your business record and, if you ever claim it, the documentation the guarantee conditions require (all modules + checklist complete, 90 days of documented active application, no income earned, claim within 12 months of completing)."
+    "point": "Next-phase plan based on your numbers. Keep the dated activity log complete through day 90 and beyond: it is your business record and, if you ever claim it, the documentation the guarantee conditions require (all modules + checklist complete, 90 days of documented active application, no income earned, request it at the end of that 90-day period)."
    }
   ],
   "checklist": [
@@ -532,7 +532,7 @@ const MODULES = [
    },
    {
     "title": "9.3 Guarantee conditions, restated",
-    "point": "Complete all modules and the completion checklist, actively apply the training for 90 days with documented activity, and if you earned no income from applying it, request the $100 enrollment refund within 12 months of completing, with documentation, by email to hello@mortgagefreemovement.com or live chat on this site; approved refunds return to the original payment method within 10 business days. The guarantee is that conditional refund only \u2014 never a guarantee of income, sales, enrollments, or payoff timelines."
+    "point": "Complete all modules and the completion checklist, actively apply the training for 90 days with documented activity, and if you earned no income from applying it, request the $100 enrollment refund at the end of that 90-day period, with documentation, by email to hello@mortgagefreemovement.com or live chat on this site; approved refunds return to the original payment method within 10 business days. The guarantee is that conditional refund only \u2014 never a guarantee of income, sales, enrollments, or payoff timelines."
    },
    {
     "title": "9.4 Ongoing training and community rhythm",
