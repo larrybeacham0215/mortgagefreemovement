@@ -520,7 +520,7 @@ function isScamQuestion(m: string): boolean {
 function flow(msg: string, conv: any): Out {
   const m = msg.toLowerCase().trim();
   const has = (...ws: string[]) => ws.some((w) => m.includes(w));
-  const stage: string = conv.stage || "welcome";
+  const stage: string = String(conv.stage || "welcome").startsWith("member_") ? "welcome" : (conv.stage || "welcome");
   const watched: boolean | null = conv.watched ?? null;
   const first = conv.name && conv.name !== "-" ? " " + String(conv.name).split(" ")[0] : "";
 
@@ -844,6 +844,208 @@ function flow(msg: string, conv: any): Out {
   return watchedGate("Got it — thanks for that.");
 }
 
+
+// ---- Member mode (post-checkout: congratulations page + course) ----
+// Same Debra, post-purchase brain: onboarding/access/course help only.
+// No watched-videos gate, no checkout/sales flow.
+const COURSE = "https://join.mortgagefreemovement.com/course/";
+const MB = {
+  setPassword: { label: "🔑 Set my password", value: "How do I set my password?" },
+  openCourse: { label: "🎓 Open my course", value: "Open my course", action: "url", url: COURSE },
+  module0: { label: "🚀 Start Module 0", value: "Where do I start? Module 0" },
+  agency: { label: "🛠️ $67 agency setup", value: "Tell me about the $67 agency setup" },
+  progress: { label: "🧭 My progress / next step", value: "What's my next step and how is progress tracked?" },
+  tech: { label: "🆘 Tech help", value: "I need tech help" },
+  another: { label: "❓ Another question", value: "Another question" },
+  menu: { label: "🏠 Member menu", value: "Member menu" },
+  stillLocked: { label: "🔒 Still locked out", value: "I'm still locked out of my course" },
+  stillBroken: { label: "⚠️ Still not working", value: "It's still not working" },
+  talkLarry: B.talkLarry,
+  skip: B.skip,
+};
+const MEMBER_BTNS: Btn[] = [MB.setPassword, MB.openCourse, MB.module0, MB.agency, MB.progress, MB.tech];
+const MODULES: Record<string, string> = {
+  "0": "Module 0 — Orientation: You Are Opening a Business. Lesson 1 is the $67 Done-For-You agency offer — decide that first, before any setup lesson.",
+  "1": "Module 1 — Foundations: the homeowner problem and your lane as an educator/connector (not a lender or advisor).",
+  "2": "Module 2 — Positioning: niche, avatar, and personal brand.",
+  "3": "Module 3 — Build your book site with Muse/Ace: the offer, front-end funnel, and Launch Kit setup step by step. Self-setup is free; the $67 agency option builds it all for you.",
+  "4": "Module 4 — Lead Generation I: sphere and social content.",
+  "5": "Module 5 — Lead Generation II: partners and outreach.",
+  "6": "Module 6 — Capture and nurture: the follow-up machine, including the email sequence.",
+  "7": "Module 7 — Conversations: discovery, objections, and the homeowner handoff (with consent and compensation disclosure).",
+  "8": "Module 8 — The operating system: numbers and weekly rhythm, including tracking sales and enrollments.",
+  "9": "Module 9 — Completion: checklist, certification steps, and documenting your 90 days of activity for the guarantee.",
+};
+
+function memberGreeting(pageKind: string, conv: any): Out {
+  const first = conv.name && conv.name !== "-" ? " " + String(conv.name).split(" ")[0] : "";
+  if (pageKind === "success") return { stage: "member_home",
+    replies: [`🎉 Congratulations${first} — you're in! I'm Debra, Larry's assistant. Welcome to Remote MPA Certification Training + Launch Kit — I'll be with you every step of the way. 😊`,
+      "Here's your path: 1️⃣ check your email for the set-password link, 2️⃣ set your password, 3️⃣ open your course, 4️⃣ start Module 0, Lesson 1. Tap a button and I'll walk you through any step."],
+    buttons: MEMBER_BTNS };
+  return { stage: "member_home",
+    replies: [`Welcome${first} 👋 I'm Debra, Larry's assistant — you're in member mode now, so no sales pitch from me, just help with your training.`,
+      "What do you need: your next step, Module 0, the $67 agency setup, or tech help?"],
+    buttons: MEMBER_BTNS };
+}
+
+function flowMember(msg: string, conv: any, pageKind: string): Out {
+  const m = msg.toLowerCase().trim();
+  const has = (...ws: string[]) => ws.some((w) => m.includes(w));
+  const stage: string = String(conv.stage || "");
+  const first = conv.name && conv.name !== "-" ? " " + String(conv.name).split(" ")[0] : "";
+  const home = (replies: string[], extra: Btn[] = []): Out => ({ stage: "member_home", replies,
+    buttons: [...extra, MB.another, MB.menu] });
+  const askEmail = (escalate: string, replies: string[]): Out => ({ stage: "member_ask_email", escalate, replies,
+    buttons: [MB.skip, MB.menu] });
+
+  if (stage === "member_ask_email") {
+    if (/@/.test(msg)) return home([`Thank you${first} — I've flagged this for Larry with that email. He'll reply personally. Anything else I can help with in your training meanwhile?`]);
+    if (has("skip")) return home(["No problem — Larry still has the flag from this chat. You can also email hello@mortgagefreemovement.com anytime. What else can I do for you?"]);
+    return { stage: "member_ask_email", replies: ["Just drop the email you used at checkout (like name@example.com) so Larry can verify your access — or tap Skip."],
+      buttons: [MB.skip, MB.menu] };
+  }
+  if (stage === "member_ask_email_optional") {
+    if (/@/.test(msg)) return { ...home(["Thank you — I'll have Larry reply personally to that email. Meanwhile, anything about your course I can answer here?"]),
+      escalate: "member insisted on Larry follow-up: " + msg.slice(0, 200) };
+    if (has("skip")) return { stage: "member_home", replies: ["All good. Tap a topic below or ask me another way."], buttons: MEMBER_BTNS };
+    return { stage: "member_ask_email_optional", replies: ["Drop your email and Larry will reply personally — or tap Skip."], buttons: [MB.skip, MB.menu] };
+  }
+
+  // Escalations: payment/complaint/legal/refund, locked access, explicit Larry.
+  if (has("chargeback", "lawyer", "attorney", "complaint", "payment failed", "card declined", "declined", "dispute", "sue", "charged me", "refund my", "i want a refund", "cancel my enrollment", "double charged", "charged twice")) {
+    return askEmail("member payment/complaint/legal: " + msg.slice(0, 200),
+      ["I'm flagging this for Larry personally right now — he reviews flagged member chats himself. What's the best email for him to reach you?",
+       "You can also email hello@mortgagefreemovement.com anytime."]);
+  }
+  if (has("still locked", "locked out", "can't log in", "cant log in", "can't get in", "cant get in", "no welcome email", "didn't get the email", "didnt get the email", "never got the email", "paid but", "no access", "access denied", "not authorized", "account not found", "still can't", "still cant", "still not working", "still broken")) {
+    return askEmail("member locked access/tech: " + msg.slice(0, 200),
+      ["Let's get you sorted — and I'm flagging Larry at the same time so he can verify your access personally.",
+       "Quick checks: use the exact email from checkout, check spam/promotions for hello@mortgagefreemovement.com, and try Forgot password at " + COURSE + " . Drop your checkout email here so Larry can check your account."]);
+  }
+  if (has("talk to larry", "speak to larry", "talk to a human", "real person", "call me", "want larry", "ask larry")) {
+    return askEmail("member asked for Larry: " + msg.slice(0, 200),
+      ["You got it — I'll flag this for Larry personally. What's the best email for him to reply to?"]);
+  }
+  // Honest identity
+  if (/\bare you (a )?(real|human|ai|a\.?i\.?|bot|robot|person|virtual|automated)\b/.test(m)) {
+    return home(["Straight with you: I'm Debra, Larry's automated assistant in chat — a persona Larry set up so members get answers right away. I'm not a human, and I won't pretend to be.",
+      "Anything I can't fix here, I flag for Larry personally. Sound fair?"], [MB.talkLarry]);
+  }
+  // Small talk, member-flavoured
+  if (/\bhow are you\b|\bhow'?s it going\b|\bwhat'?s up\b/.test(m) || (/^(hi|hey|hello|yo|good morning|good afternoon|good evening)\b/.test(m) && msg.length < 40 && !msg.includes("?"))) {
+    return { stage: "member_home",
+      replies: [pageKind === "success"
+        ? `Wonderful${first} — especially getting to welcome a new member! 🎉 You're in. Want the set-password steps, or shall we open your course?`
+        : `Doing great${first}, thank you! 😊 Ready to help with your training — next step, a module question, or tech help?`],
+      buttons: MEMBER_BTNS };
+  }
+  if (/^(thanks|thank you|thx|appreciate)/.test(m) && msg.length < 60)
+    return home([`You're so welcome${first}! 😊 That's what I'm here for. Anything else in your training I can help with?`]);
+  if (/\b(bye|goodbye|see you|gotta go|talk later|good ?night)\b/.test(m) && msg.length < 60)
+    return home([`Take care${first}! 👋 Your course and I will be right here when you come back. Module 0 is a great next stop.`], [MB.openCourse]);
+  if (has("tell me a joke", "make me laugh", "any jokes"))
+    return home(["One from my desk: Why did the homeowner bring a ladder to the bank? To check on their interest rates. 😄", "Alright — back to your training. What can I help with?"]);
+  const nameMatch = msg.match(/^(?:hi|hey|hello)?[,.!]?\s*(?:my name is|call me|i'?m|i am|this is)\s+([A-Za-z][A-Za-z'-]{1,20})\b/i);
+  const nameStop = ["ready","in","new","here","just","not","so","very","really","looking","trying","going","a","the","debra","larry","fine","good","great","ok","okay","happy","back","stuck","lost","confused"];
+  if (nameMatch && !nameStop.includes(nameMatch[1].toLowerCase())) {
+    const nm = nameMatch[1][0].toUpperCase() + nameMatch[1].slice(1);
+    return { stage: "member_home", name: nm,
+      replies: [`Nice to meet you, ${nm}! 😊 Welcome aboard. Shall we get your login set up, or open Module 0?`],
+      buttons: MEMBER_BTNS };
+  }
+
+  if (has("member menu", "menu", "options", "what can you do", "help me", "i need help", "another question", "i have questions", "questions")) {
+    return { stage: "member_home",
+      replies: ["Of course — here's your member menu. Tap one, or just type your question:"],
+      buttons: [...MEMBER_BTNS, MB.talkLarry] };
+  }
+  // Onboarding / access
+  if (has("set my password", "set password", "set-password", "create password", "create my account", "username", "how do i log in", "how to log in", "login steps", "get into my course", "getting into", "just enrolled", "i enrolled", "i just bought", "i bought", "welcome email", "forgot my password", "forgot password", "password reset", "reset my password")) {
+    return home(["Here's exactly how to get in:",
+      "1️⃣ Check your inbox (and spam/promotions) for the welcome email from hello@mortgagefreemovement.com — it has your set-password link.",
+      "2️⃣ No email yet, or the link expired? Open " + COURSE + " and create your account / use Forgot password with the SAME email you used at checkout — access is tied to that email.",
+      "3️⃣ Once you're in, start Module 0, Lesson 1 before any setup lesson.",
+      "Try that and tell me how it goes — if you're still locked out, tap below and I'll flag Larry personally."],
+      [MB.openCourse, MB.module0, MB.stillLocked]);
+  }
+  if (has("open my course", "open course", "course link", "where is the course", "where's the course", "link to the course", "go to course")) {
+    return home(["Your course lives here: " + COURSE + " — sign in with your checkout email and password, work Modules 0–9 in order, and check off each module as you complete it."],
+      [MB.openCourse, MB.module0]);
+  }
+  if (has("module 0", "where do i start", "where to start", "first lesson", "lesson 1", "get started", "start training", "begin")) {
+    return home(["Start at Module 0, Lesson 1 — that's the Done-For-You decision: build it yourself with the training (system setup is free), or our agency builds everything for $67 one-time. Decide that before any setup lesson, so you don't do work you might hand off.",
+      "Then work in order: Module 1 foundations, Module 2 positioning, Module 3 building your site and Launch Kit, and so on. One module at a time — check each off as you finish."],
+      [MB.openCourse, MB.agency, MB.progress]);
+  }
+  if (has("agency", "done for you", "done-for-you", "dfy", "$67", "67", "build it for me", "build everything", "build for me", "not technical", "tech challenged")) {
+    return home(["The agency setup is $67 one-time: Larry's team builds everything for you — your book site, checkout, upsell, email, and live chat flow, connected to your own Stripe — so you can start without doing the technical build yourself.",
+      "It's introduced in Module 0, Lesson 1, and that's where the agency checkout lives. You'll still supply your own accounts/domain/Stripe and approve the finished build. Prefer DIY? The training shows every step and the system setup itself is free."],
+      [MB.openCourse, MB.module0, MB.tech]);
+  }
+  if (has("progress", "next step", "checklist", "certificate", "certification", "completed", "completion", "how far", "track", "document", "90 days", "guarantee claim")) {
+    return home(["Your progress lives in the course: work Modules 0–9 in order and check off each module/lesson as you complete it — that completion record is your proof of finishing.",
+      "For the guarantee, keep documenting your activity as you go: complete all modules and the completion checklist, apply the training for 90 days with a documented activity log, and if you've earned no income from it, you may request your $100 back within 12 months of completing. Email hello@mortgagefreemovement.com with your documentation to claim.",
+      "Next step right now: finish the module you're on, check it off, and move to the next. Want me to point you to a specific module?"],
+      [MB.openCourse, MB.module0]);
+  }
+  const modMatch = m.match(/module\s*([0-9])\b/);
+  if (modMatch && MODULES[modMatch[1]]) {
+    return home([MODULES[modMatch[1]], "Open your course and pick it up right there — and ask me anything as you work through it."], [MB.openCourse]);
+  }
+  if (has("what's in the course", "whats in the course", "curriculum", "modules", "what will i learn", "course content", "lessons")) {
+    return home(["Here's your map: Module 0 orientation + $67 agency decision · 1 foundations · 2 positioning · 3 build your site & Launch Kit · 4–5 lead generation · 6 capture & nurture · 7 conversations & handoff · 8 numbers & weekly rhythm · 9 completion & certification.",
+      "Work them in order and check each off. Which module are you on?"], [MB.openCourse, MB.progress]);
+  }
+  if (has("tech help", "not working", "won't play", "wont play", "video", "blank page", "error", "broken", "glitch", "stuck", "confused", "don't understand", "dont understand")) {
+    return home(["Let's troubleshoot together:",
+      "1️⃣ Refresh the page and sign in again with your checkout email. 2️⃣ Try a private/incognito window or a different browser — that clears most cache issues. 3️⃣ For videos, check your connection and let it buffer; your watched percentage is tracked, and seeking past what you've watched won't count. 4️⃣ On a phone, rotate to landscape for lessons.",
+      "Tell me exactly what you see — or if it's still not working, tap below and I'll flag Larry with the details."],
+      [MB.stillBroken, MB.openCourse, MB.stillLocked]);
+  }
+  if (has("stripe", "github", "supabase", "brevo", "muse", "telegram", "domain", "dns", "setup", "set up", "accounts")) {
+    return home(["That's Module 3 territory — it walks every account and page step by step, with the exact prompts to paste in: Muse/Ace, GitHub, Supabase, Brevo, your own Stripe, domain/DNS, checkout and upsell. The system setup itself is free.",
+      "If a link inside a lesson looks missing, tell me which lesson and I'll flag Larry. And if you'd rather skip the build entirely, the $67 agency setup in Module 0 Lesson 1 has us build everything for you."],
+      [MB.agency, MB.openCourse]);
+  }
+  if (has("earn", "make money", "paid", "commission", "$1,000", "1000", "income", "sales")) {
+    return home(["Quick refresher from your training: front end, you keep 100% of add-on/upsell sale prices through your own checkout — daily sales are possible depending on setup speed, marketing timing, and effort. Back end, $1,000 per homeowner who enrolls through our partner, paid weekly.",
+      "Possible isn't promised — no income is guaranteed, and results vary. Your modules show exactly how to set it up and document your activity. Which module are you working on?"],
+      [MB.progress, MB.openCourse]);
+  }
+  if (has("guarantee", "refund")) {
+    return home(["Your guarantee: complete all modules and the completion checklist, apply the training for 90 days with documented activity, and if you've earned no income from it, request your full $100 back within 12 months of completing — email hello@mortgagefreemovement.com with your completion record and activity log. Approved refunds go to your original payment method within 10 business days.",
+      "Best move now: keep checking off modules and logging activity as you go, so your documentation is ready either way."],
+      [MB.progress, MB.openCourse]);
+  }
+  if (has("resell", "rights", "sell the course", "sell the book")) {
+    return home(["Your resell rights are spelled out in Lesson 0.8: you may resell the book, add-on, and course through your own Stripe and keep 100% of front-end sale prices, with the required disclaimers, no endorsement or income-guarantee claims, and no sublicensing or free giveaways. The final legal terms in the lesson govern.",
+      "Want me to point you to the setup module next?"], [MB.openCourse]);
+  }
+  if (has("homeowner", "handoff", "hand off", "enroll a homeowner", "qualify")) {
+    return home(["That's Module 7: discovery conversations, qualifying with consent, disclosing compensation, and handing qualified homeowners into our partner's enrollment process — you're the educator/connector, never the lender or advisor.",
+      "Work Modules 4–6 first so you have conversations to hand off. Where are you in the training?"], [MB.openCourse, MB.progress]);
+  }
+  const yes = /^(yes|yeah|yep|sure|ok|okay|correct|👍)\b/.test(m);
+  const no = /^(no|nope|not really)\b/.test(m);
+  if (yes) return { stage: "member_home", replies: [`Perfect${first}! What next — open your course, Module 0, or another question?`], buttons: MEMBER_BTNS };
+  if (no) return { stage: "member_home", replies: ["No worries — tell me what part isn't working or what you'd like explained differently, and I'll walk it through with you."], buttons: [...MEMBER_BTNS, MB.talkLarry] };
+  if (msg.includes("?") && msg.length > 12) {
+    if (stage === "member_unknown" || has("still need", "you didn't answer", "didnt answer", "answer my question")) {
+      return { stage: "member_ask_email_optional",
+        replies: ["I want you to get a straight answer on that one. Drop your email and I'll have Larry reply personally — or tap Skip and ask me about access, modules, the $67 agency setup, or tech help right here."],
+        buttons: [MB.skip, MB.menu] };
+    }
+    return { stage: "member_unknown",
+      replies: ["Good question — I don't want to guess at that one. I can help right here with: getting logged in, Module 0 and every module, your progress/next step, the $67 agency setup, and tech troubleshooting. Tap one or rephrase it for me?",
+        "If you'd rather Larry answer personally, tap Talk to Larry."],
+      buttons: [...MEMBER_BTNS, MB.talkLarry] };
+  }
+  return { stage: "member_home",
+    replies: [`Got it${first}. What would help most right now — getting logged in, your next module, the $67 agency setup, or tech help?`],
+    buttons: MEMBER_BTNS };
+}
+
 function greeting(reset: boolean, conv: any): Out {
   return { stage: "welcome", watched: reset ? null : (conv.watched ?? null),
     replies: ["Hey 👋 I'm Debra, Larry's assistant here at Mortgage Free Movement. Thanks for checking us out.",
@@ -862,6 +1064,9 @@ Deno.serve(async (req) => {
   const message = clean(body.message, 500);
   const action = clean(body.action, 20);
   const page = clean(body.page, 500);
+  const modeIn = clean(body.mode, 20);
+  const pageKind = /checkout-success/.test(page) ? "success" : /\/course(\/|$|\?)/.test(page) ? "course" : "";
+  const member = modeIn === "member" || pageKind !== "";
   if (!visitor || (!message && action !== "start")) return json({ ok: false, error: "Message required." }, 400, origin);
 
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
@@ -884,15 +1089,19 @@ Deno.serve(async (req) => {
   let out: Out;
   if (action === "start") {
     const reset = body.reset === true;
-    if (reset) { conv = { ...conv, stage: "welcome", watched: null, name: null, city: null, source_section: null };
-      updates.name = null; updates.city = null; updates.source_section = null; updates.watched = null; }
-    out = greeting(reset, conv);
+    if (member) {
+      out = memberGreeting(pageKind || "course", conv);
+    } else {
+      if (reset) { conv = { ...conv, stage: "welcome", watched: null, name: null, city: null, source_section: null };
+        updates.name = null; updates.city = null; updates.source_section = null; updates.watched = null; }
+      out = greeting(reset, conv);
+    }
   } else {
     await client.from("chat_messages").insert({ conversation_id: conv.id, role: "visitor", body: message, ip_hash: ipHash });
     const { data: vpRows } = await client.from("video_progress")
       .select("video_id,percent,completed").eq("visitor_id", visitor);
     conv = { ...conv, _video_progress: vpRows ?? [] };
-    out = flow(message, conv);
+    out = member ? flowMember(message, conv, pageKind || "course") : flow(message, conv);
     updates.summary = ((conv.summary || "") + " | " + message.slice(0, 120)).slice(-800);
   }
 
@@ -918,7 +1127,7 @@ Deno.serve(async (req) => {
   }
   const finalEmail = (updates.email as string) || conv.email || "";
   if (finalEmail && email) {
-    const tags = ["mfm-chat", "remote-mpa-prospect"];
+    const tags = member ? ["mfm-chat", "mfm-member"] : ["mfm-chat", "remote-mpa-prospect"];
     const { data: existing } = await client.from("leads").select("*").eq("email", finalEmail).maybeSingle();
     const rec = { email: finalEmail, first_name: (updates.name as string) || conv.name || existing?.first_name || null,
       source: existing?.source || "chat", page: page || SITE, tags: Array.from(new Set([...(existing?.tags ?? []), ...tags])),
