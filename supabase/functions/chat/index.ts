@@ -864,7 +864,7 @@ const MODULES: Record<string, string> = {
   "0": "Orientation — You Are Opening a Business. Start with the Welcome tour, then the Done For You decision, before any setup lesson.",
   "1": "Module 1 — Foundations: the homeowner problem and your lane as an educator/connector (not a lender or advisor).",
   "2": "Module 2 — Positioning: the homeowner message — who the book is for, what to say, and clean profile basics, all faceless.",
-  "3": "Module 3 — Build your book site with Muse/Ace: the offer, front-end funnel, and Launch Kit setup step by step. Setup is free.",
+  "3": "Module 3 — Build your book site with Muse: the offer, front-end funnel, and Launch Kit setup step by step. Setup is free.",
   "4": "Module 4 — Lead Generation I: sphere and social content.",
   "5": "Module 5 — Lead Generation II: partners and outreach.",
   "6": "Module 6 — Capture and nurture: the follow-up machine, including the email sequence.",
@@ -1038,7 +1038,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.stillBroken, MB.openCourse, MB.stillLocked]);
   }
   if (has("stripe", "github", "supabase", "brevo", "muse", "telegram", "domain", "dns", "setup", "set up", "accounts")) {
-    return home(["That's Module 3 territory — it walks every account and page step by step, with the exact prompts to paste in: Muse/Ace, GitHub, Supabase, Brevo, your own Stripe, domain/DNS, checkout and upsell. The system setup itself is free.",
+    return home(["That's Module 3 territory — it walks every account and page step by step, with the exact prompts to paste in: Muse, GitHub, Supabase, Brevo, your own Stripe, domain/DNS, checkout and upsell. The system setup itself is free.",
       "If a link inside a lesson looks missing, tell me which lesson and I'll flag Larry."],
       [MB.openCourse, MB.module0]);
   }
