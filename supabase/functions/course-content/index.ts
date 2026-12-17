@@ -31,6 +31,11 @@ const MODULES = [
     "point": "This lesson is coaching, not mechanics: get mentally ready for success before the tactics. Two people can get the same training and tools — the one who builds a business is rarely more talented; they follow through. Name what is coming: fear (what if it does not work for me), doubt (who am I to do this), overwhelm, impatience, and comparison. None of it means you are on the wrong path; it means you are on a real one. Courage is not the absence of fear — it is action with the fear still in the room. Calm mind. Clear next step. Repeat. Do not let this be one more thing that never gets set up or finished because you got scared or lazy: scared is a feeling, lazy is a choice. Real entrepreneurs who want their freedom feel the same stuff, push it aside, and keep their word to themselves first. Your four anchors for hard days: remember your why (write it down), shrink the step until it is doable, no zero days, and ask for help before you stall — Larry and Debra are here. An employee waits to feel ready; an owner moves, then learns. Commit out loud: I will finish what I start. I will do the next step today. I will not quit on a feeling. Then write your why and weekly hours, block your calendar, and go to the next lesson."
    },
    {
+    "id": "lesson-orientation-ryu",
+    "title": "Meet Replace Your University — your preferred partner",
+    "point": "Replace Your University (also known publicly as Replace Your Mortgage) is the preferred partner behind your back end. It was founded by Michael Lush, who spent 17 years in the mortgage industry, tried to prove this cash-flow strategy wrong, then used it on his own mortgage before teaching it. The company reports 10,000+ homeowners served and an A+ BBB rating; Larry, their Senior Director of Partner Development, counts 2,000+ homeowners helped this year alone and nearly 15 years in business. What they do: a personalized cash-flow strategy — not extra payments — helping qualified homeowners use money they already earn more efficiently, with education, community, and a researched bank list (fewer than 100 of thousands interviewed meet their standards). YOUR ACCOUNT: you will set up your own Replace Your University partner account; your unique partner link is connected into your system and inside your book, so every homeowner who takes the next step tracks back to you for back-end sales. THE TOUR: (1) the homeowner completes a form from your book; (2) if qualified, they book a discovery specialist who deep-dives their situation and gives a projected payoff timeline and interest savings; (3) an enrollment specialist explains the full RYU program, answers questions, and takes payment. Once payment is made and the homeowner onboards, you earn $1,000 commission per homeowner, paid weekly — not per lead, book sale, or appointment, and never guaranteed. TAKE THE JOURNEY YOURSELF: if you are a homeowner, go through the process so you understand it from the inside; if you qualify, you could potentially be positioned to pay off your mortgage in as little as 7 years (results depend on your situation). Use the button below this video to take that step through Larry's link."
+   },
+   {
     "title": "0.3 How the pieces fit — and the site you are copying",
     "point": "Larry's front end brings people in, this course trains you, and you then build your own version of Larry's book site — the root mortgagefreemovement.com model — using Muse/Ace (Module 3), or Larry's agency builds it for you (Orientation Lesson 2). The FLIP Method book opens homeowner conversations and produces your daily front-end sales under your resell rights (Lesson 0.8), the course itself is also yours to resell through your own Stripe, and qualified homeowners are handed into the Replace Your University process for the back end."
    },
@@ -40,11 +45,11 @@ const MODULES = [
    },
    {
     "title": "0.5 Your first 7 days, hour by hour",
-    "point": "Day 1: watch Orientation Lesson 2 and choose Done For You or DIY; if DFY, complete the $67 agency-setup checkout below that video and the intake form, then create the accounts the agency needs access to. Days 1–7 otherwise: profiles live, niche chosen, CRM and email list created, sphere list built (Orientation–Module 2), accounts created (Lesson 0.7), then your front-end funnel build starts in Module 3 — or, on DFY, you supply accounts/domain/Stripe/business info and approve drafts while you work Modules 1, 2, 4, and 5."
+    "point": "Day 1: watch Orientation Lesson 2 and choose Done For You or DIY; if DFY, complete the $67 agency-setup checkout below that video and the intake form, then create the accounts the agency needs access to. Days 1–7 otherwise: your homeowner message is clear, your basic profiles and contact paths are ready, CRM and email list are created, accounts are created (Lesson 0.7), and you know exactly where you will position the book for motivated homeowners, then your front-end funnel build starts in Module 3 — or, on DFY, you supply accounts/domain/Stripe/business info and approve drafts while you work Modules 1, 2, 4, and 5."
    },
    {
     "title": "0.6 The guarantee, in plain terms — and what it is not",
-    "point": "Guarantee conditions: complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment at the end of that 90-day period, by emailing hello@mortgagefreemovement.com or using live chat on this site with your documentation; approved refunds go back to your original payment method within 10 business days. It is a conditional refund of the enrollment fee — it is not a guarantee of income, earnings, sales, enrollments, or any mortgage payoff timeline, and the Done For You fee, if you chose it, is governed by its own written terms [DFY REFUND TERMS — to be set by Larry]. The current terms page controls if wording ever differs, so keep your activity log from day one."
+    "point": "Guarantee conditions: complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 90 days of completing the course, by emailing hello@mortgagefreemovement.com or using live chat on this site with your documentation; approved refunds go back to your original payment method within 10 business days. It is a conditional refund of the enrollment fee — it is not a guarantee of income, earnings, sales, enrollments, or any mortgage payoff timeline, and the Done For You fee, if you chose it, is governed by its own written terms [DFY REFUND TERMS — to be set by Larry]. The current terms page controls if wording ever differs, so keep your activity log from day one."
    },
    {
     "title": "0.7 Tools and account setup",
@@ -59,6 +64,7 @@ const MODULES = [
    "Watch the Welcome tour (Orientation Lesson 1) and mark it complete",
    "Watch Orientation Lesson 2 and record your decision: Done For You ($67 one-time, checkout below the video, then the intake form) or DIY with Muse/Ace in Module 3 — no stalling between paths",
    "If DFY: complete the intake form and provide accounts (invited access, never passwords), domain, activated Stripe, business info, and your approval contact; your timeline is confirmed after intake and account access are complete",
+   "Meet Replace Your University in Orientation and note: you will set up your RYU partner account and connect your partner link into your book/system; if you are a homeowner, take the journey yourself via the button below that video",
    "Write your 90-day 'why' and your weekly hours commitment",
    "Draw your funnel from the template in the lesson, labeling front-end sales vs. the RYU back end, and mark which site you are modeling: the root mortgagefreemovement.com book site",
    "Save the one-page compensation summary: resell book/add-on/course through your own Stripe, keep 100% front end before fees/taxes; $1,000 per RYU-enrolled homeowner, paid weekly by RYU; nothing guaranteed",
@@ -103,30 +109,30 @@ const MODULES = [
  },
  {
   "id": "module-2",
-  "title": "Module 2 — Positioning: Niche, Avatar, Personal Brand",
+  "title": "Module 2 — Positioning: The Homeowner Message",
   "lessons": [
    {
-    "title": "2.1 Pick a niche you can reach",
-    "point": "One primary avatar beats 'everyone with a mortgage.'"
+    "title": "2.1 The homeowner you are here to help",
+    "point": "You do not have to choose who this is for. The homeowner is already defined: a motivated homeowner who wants to accelerate mortgage payoff without extra payments or changing their lifestyle. Your job is to position The FLIP Method book where that homeowner can find it, let the book educate them, and let the built-in next steps lead qualified homeowners to Replace Your University. You stay faceless — no chasing friends and family, talking to strangers, cold calling, or direct selling."
    },
    {
-    "title": "2.2 The one-sentence positioning statement",
-    "point": "Say who you help and what you teach in one breath."
+    "title": "2.2 The one-sentence homeowner message",
+    "point": "Say it simply: I help homeowners learn how mortgage interest really works and explore a cash-flow strategy that may help the right homeowner accelerate payoff without extra payments or changing their lifestyle. Keep it honest and conditional — no payoff date, savings amount, enrollment, or income is promised."
    },
    {
-    "title": "2.3 Profile rebuild",
-    "point": "Photo, bio, banner, and link that match your statement."
+    "title": "2.3 Profile basics that build trust",
+    "point": "You are faceless by design, so this is not personal-brand building. Where a platform needs a profile, keep it clean and consistent: your name or business name, a plain-English line about homeowner mortgage education, and the correct book-site link. No hype, no earnings claims, and no pressure to be present, seen, or available."
    },
    {
-    "title": "2.4 Your story post: why you, why now",
-    "point": "Credibility without earnings claims or lifestyle-as-proof."
+    "title": "2.4 Your why: why this, why now",
+    "point": "Write a short, honest why you can use where a platform asks for an introduction: homeowners deserve to understand how much interest they are paying and to learn about another path. Credibility without earnings claims, lifestyle-as-proof, or pretending to be a lender or financial advisor."
    }
   ],
   "checklist": [
-   "Complete the niche worksheet: one primary avatar",
-   "Write and review your positioning statement against the examples",
-   "Submit before/after profile screenshots to yourself and fix the gaps",
-   "Publish your story post and log the link"
+   "Complete the homeowner-message worksheet: the motivated homeowner, the interest problem, and the book as the next step",
+   "Write and review your one-sentence homeowner message against the examples",
+   "Check every profile you will actually use: clean name, plain-English homeowner-education line, correct book-site link, no hype",
+   "Save your short why where you can reuse it; publish it only where an introduction is useful"
   ]
  },
  {
@@ -414,7 +420,7 @@ const MODULES = [
    },
    {
     "title": "8.5 The 30/60/90 review",
-    "point": "Next-phase plan based on your numbers. Keep the dated activity log complete through day 90 and beyond: it is your business record and, if you ever claim it, the documentation the guarantee conditions require (all modules + checklist complete, 90 days of documented active application, no income earned, request it at the end of that 90-day period)."
+    "point": "Next-phase plan based on your numbers. Keep the dated activity log complete through day 90 and beyond: it is your business record and, if you ever claim it, the documentation the guarantee conditions require (all modules + checklist complete, 90 days of documented active application, no income earned, request it within 90 days of completing the course)."
    }
   ],
   "checklist": [
@@ -439,7 +445,7 @@ const MODULES = [
    },
    {
     "title": "9.3 Guarantee conditions, restated",
-    "point": "Complete all modules and the completion checklist, actively apply the training for 90 days with documented activity, and if you earned no income from applying it, request the $100 enrollment refund at the end of that 90-day period, with documentation, by email to hello@mortgagefreemovement.com or live chat on this site; approved refunds return to the original payment method within 10 business days. The guarantee is that conditional refund only — never a guarantee of income, sales, enrollments, or payoff timelines."
+    "point": "Complete all modules and the completion checklist, actively apply the training for 90 days with documented activity, and if you earned no income from applying it, request the $100 enrollment refund within 90 days of completing the course, with documentation, by email to hello@mortgagefreemovement.com or live chat on this site; approved refunds return to the original payment method within 10 business days. The guarantee is that conditional refund only — never a guarantee of income, sales, enrollments, or payoff timelines."
    },
    {
     "title": "9.4 Ongoing training and community rhythm",
