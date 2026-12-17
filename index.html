@@ -112,19 +112,6 @@
   .grid3 .card .icon{width:48px;height:48px;margin:0 auto 16px;background:#f3ead6;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#c47f00}
   .grid3 .card .icon svg{width:24px;height:24px}
 
-  .calc{max-width:880px;margin:44px auto 0;background:var(--navy);color:#eef3fa;border-radius:16px;padding:34px}
-  .calc h3{color:#fff;font-size:26px;font-weight:600;text-align:center}
-  .calc .sub{text-align:center;color:#b9c7da;margin:10px auto 26px;max-width:620px;font-size:15.5px}
-  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .calc label{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#aebfd6;margin:18px 0 8px}
-  .calc label:first-child{margin-top:0}
-  .calc label output{color:var(--gold2);float:right;font-size:16px;letter-spacing:0}
-  .calc input[type=range]{width:100%;accent-color:var(--gold);height:36px;margin:0}
-  .calc-out{background:var(--navy2);border:1px solid #27405f;border-radius:12px;padding:22px}
-  .calc-out .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #27405f;font-size:15px;color:#c3d0e2}
-  .calc-out .row:last-child{border-bottom:0}
-  .calc-out .row b{color:#fff;font-variant-numeric:tabular-nums;text-align:right}
-  .calc-out .row b.goldb{color:var(--gold2)}
 
   .stepnum{font-family:Oswald,sans-serif;font-weight:700;font-size:40px;color:var(--gold);line-height:1}
   .card .stepnum+h3{margin-top:12px;color:var(--ink)}
@@ -176,11 +163,10 @@
     .statbar-in{grid-template-columns:1fr 1fr}
     .statbar .cell{border-top:1px solid #27405f}
     .statbar .cell:nth-child(odd){border-left:0}
-    .grid3,.grid2,.life,.calc-grid{grid-template-columns:1fr}
+    .grid3,.grid2,.life{grid-template-columns:1fr}
     .grid4{grid-template-columns:1fr 1fr}
     .life img{min-height:260px}
     .panel-body{padding:26px 22px 28px}
-    .calc{padding:28px 22px}
     .toc .pg{flex-basis:86px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -271,7 +257,7 @@
       <div class="panel-body">
         <p>Almost every family you know is dealing with this — and almost none of them have ever had it explained. In Step One, you will see <strong>the numbers families never see</strong>, why the balance barely seems to move no matter how faithfully they pay, and why that moment of realization changes everything.</p>
         <p>When people see it clearly for the first time, the conversation changes. <strong>That is the moment you will be trained to create.</strong></p>
-        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-v6-7f3a9c.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-v6-7f3a9c.mp4" data-title="Step One"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step One</a>
+        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-v6-7f3a9c.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-v6-7f3a9c.mp4" data-title="Step One" data-video-id="step-one"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step One</a>
       </div>
     </div>
 
@@ -294,7 +280,7 @@
           <li><span class="pg">Module 5</span><span>Answering the tough questions — calmly, honestly, and without hype.</span></li>
           <li><span class="pg">Module 6</span><span>Building your practice — your daily activity, follow-up, and growing at a pace that fits your life.</span></li>
         </ul>
-        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-v6-7f3a9c.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-v6-7f3a9c.mp4" data-title="Step Two" style="margin-top:26px"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step Two</a>
+        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-v6-7f3a9c.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-v6-7f3a9c.mp4" data-title="Step Two" data-video-id="step-two" style="margin-top:26px"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step Two</a>
       </div>
     </div>
   </div>
@@ -323,25 +309,6 @@
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Words that work</h3><p>Conversation guides show you what to say, what to ask, and how to follow up — in plain, honest language, without being pushy.</p></div>
     </div>
 
-    <div class="calc" id="planner">
-      <h3>See how it fits your week</h3>
-      <p class="sub">No quitting your job. No rearranging your life. Move the sliders and see how much focused time you could actually give this — starting exactly where you are.</p>
-      <div class="calc-grid">
-        <div>
-          <label for="hrs">Hours a day you can give it <output id="hrsOut">1 hour</output></label>
-          <input type="range" id="hrs" min="0.5" max="6" step="0.5" value="1">
-          <label for="days">Days a week <output id="daysOut">5 days</output></label>
-          <input type="range" id="days" min="1" max="7" step="1" value="5">
-        </div>
-        <div class="calc-out" aria-live="polite">
-          <div class="row"><span>Focused time each week</span><b class="goldb" id="oWeek">—</b></div>
-          <div class="row"><span>Focused time each month</span><b id="oMonth">—</b></div>
-          <div class="row"><span>Focused time in 90 days</span><b id="oQuarter">—</b></div>
-          <div class="row"><span>What that time is for</span><b>Training, conversations, follow-up</b></div>
-        </div>
-      </div>
-      <p class="fineprint">Time is the one input you control. What you earn depends on how you use it — no income is promised or guaranteed.</p>
-    </div>
   </div>
 </section>
 
@@ -428,7 +395,6 @@
       Daily Front-End Sales Possible &middot; $1,000 Per Enrolled Homeowner
     </a>
     <p class="ps"><strong>P.S.</strong> A year from now, you will either still be trading hours for the same paycheck — or you will have a year of building something of your own behind you. The families are already out there. The question is whether you will be the one who helps them. Your results will depend on your effort and are not guaranteed — many participants may earn little or nothing — but the first step is simply to start.</p>
-    <a class="outlinebtn" href="#planner">See how it fits your week first</a>
   </div>
 </section>
 
@@ -480,18 +446,6 @@
 
 <script>
 (function(){
-  var hrs=document.getElementById('hrs'),days=document.getElementById('days');
-  function fmt(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,'');}
-  function calc(){
-    var h=+hrs.value,d=+days.value,week=h*d;
-    document.getElementById('hrsOut').textContent=fmt(h)+(h===1?' hour':' hours');
-    document.getElementById('daysOut').textContent=d+(d===1?' day':' days');
-    document.getElementById('oWeek').textContent=fmt(week)+' hours';
-    document.getElementById('oMonth').textContent=fmt(week*4.33)+' hours';
-    document.getElementById('oQuarter').textContent=fmt(week*13)+' hours';
-  }
-  [hrs,days].forEach(function(el){el.addEventListener('input',calc);});
-  calc();
   var items=document.querySelectorAll('.faq details');
   items.forEach(function(d){d.addEventListener('toggle',function(){
     if(d.open){items.forEach(function(o){if(o!==d)o.open=false;});}
@@ -504,15 +458,8 @@
 <div style="width:min(960px,100%);background:#0a1a2f;border-radius:14px;overflow:hidden">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#f7f3e8;font-weight:700"><span id="videoTitle">Watch</span><button id="videoClose" style="background:none;border:0;color:#fff;font-size:26px;cursor:pointer" aria-label="Close">&times;</button></div>
 <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;display:block;background:#000"></video>
-<div style="padding:12px 16px;color:#b9c7da;font-size:14px">Watched both in full? Open the live chat and send <strong style="color:#fff">Ready To Go</strong> — Debra will walk you through the next step.</div>
+<div style="padding:12px 16px 4px"><div style="height:8px;background:#22344f;border-radius:99px;overflow:hidden"><div id="videoProgressBar" style="height:100%;width:0;background:#c49a2c;transition:width .4s"></div></div><div id="videoProgressLabel" style="color:#b9c7da;font-size:13px;margin-top:7px">Watch in full — your progress is tracked</div></div><div style="padding:8px 16px 12px;color:#b9c7da;font-size:14px">Watched both in full? Open the live chat and send <strong style="color:#fff">Ready To Go</strong> — Debra will walk you through the next step.</div>
 </div></div>
-<script>
-(function(){var m=document.getElementById('videoModal'),v=document.getElementById('videoPlayer'),ti=document.getElementById('videoTitle');
-document.querySelectorAll('[data-video]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();ti.textContent=a.getAttribute('data-title');v.src=a.getAttribute('data-video');m.style.display='flex';v.play().catch(function(){});});});
-function close(){v.pause();v.removeAttribute('src');v.load();m.style.display='none';}
-document.getElementById('videoClose').addEventListener('click',close);
-m.addEventListener('click',function(e){if(e.target===m)close();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
-</script>
+<script src="/assets/video-tracker.js?v=1" defer></script>
 </body>
 </html>
