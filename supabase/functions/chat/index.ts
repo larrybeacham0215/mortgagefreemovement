@@ -382,7 +382,7 @@ const QA_BANK: QA[] = [
   id: 39,
   patterns: [/watch the videos/i, /skip the videos/i, /how long are (the )?videos/i, /videos? how long/i, /where are (the )?(step|videos)/i, /video length/i, /why watch/i, /send (me )?(the )?videos/i],
   replies: [
-   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full — they reveal the full picture so your decision is informed. Then click the button on the page to get started, or ask me your questions here first. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v12-4932df.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v11-7eecde.mp4",
+   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full — they reveal the full picture so your decision is informed. Then click the button on the page to get started, or ask me your questions here first. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v13-cc.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v12-cc.mp4",
    "Questions while you watch? I'm right here."
   ],
   noFollow: false

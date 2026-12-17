@@ -29,6 +29,13 @@
      ti.textContent=a.getAttribute("data-title");
      percent=0;maxContiguous=0;completed=false;render();
      v.src=a.getAttribute("data-video");m.style.display="flex";
+     // Toggleable captions (WebVTT sidecar, on by default, CC button / native controls to switch off)
+     Array.prototype.slice.call(v.querySelectorAll("track")).forEach(function(t){t.remove();});
+     var cap=a.getAttribute("data-captions");
+     if(cap){var tr=document.createElement("track");tr.kind="captions";tr.label="English";tr.srclang="en";tr.src=cap;tr.default=true;v.appendChild(tr);
+       var applyCC=function(){try{if(v.textTracks[0])v.textTracks[0].mode=(localStorage.getItem("mfm_cc")==="off"?"hidden":"showing");}catch(_){} updateCCBtn();};
+       tr.addEventListener("load",applyCC); setTimeout(applyCC,300);}
+     updateCCBtn();
      post("status").then(function(j){
        // Resume only within genuinely watched contiguous range.
        if(j&&j.max_contiguous_seconds>5&&!j.completed){try{v.currentTime=Math.max(0,j.max_contiguous_seconds-2)}catch(_){}}
@@ -53,6 +60,10 @@
    if(now-lastSent>=5000){lastSent=now;post("heartbeat");}
  });
  ["pause","ended"].forEach(function(ev){v.addEventListener(ev,function(){post("heartbeat");});});
+ var ccBtn=document.getElementById("videoCC");
+ function updateCCBtn(){if(!ccBtn)return;var off=localStorage.getItem("mfm_cc")==="off";ccBtn.textContent=off?"CC: Off":"CC: On";ccBtn.setAttribute("aria-pressed",off?"false":"true");}
+ if(ccBtn)ccBtn.addEventListener("click",function(){var off=localStorage.getItem("mfm_cc")==="off";localStorage.setItem("mfm_cc",off?"on":"off");try{if(v.textTracks[0])v.textTracks[0].mode=off?"showing":"hidden";}catch(_){}updateCCBtn();});
+ updateCCBtn();
  function close(){post("heartbeat");v.pause();v.removeAttribute("src");v.load();m.style.display="none";current=null;}
  document.getElementById("videoClose").addEventListener("click",close);
  m.addEventListener("click",function(e){if(e.target===m)close();});
