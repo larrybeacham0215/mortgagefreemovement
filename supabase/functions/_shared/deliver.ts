@@ -81,7 +81,7 @@ export function sendCourse(to: string, firstName: string, token: string) {
   return sendEmail(to, "Your FLIP Method Companion Course is open", courseEmail(firstName, token));
 }
 
-export function remoteMpaCourseEmail(firstName: string, setPasswordUrl?: string) {
+export function remoteMpsCourseEmail(firstName: string, setPasswordUrl?: string) {
   const courseUrl = "https://join.mortgagefreemovement.com/course/";
   const action = setPasswordUrl
     ? `<p>Your course account is ready. Set your password using the button below (the link expires, so use it soon), then sign in any time at <a href="${courseUrl}">${courseUrl}</a> with the email you used at checkout.</p>${button("Set your password & start", setPasswordUrl)}`
@@ -98,6 +98,6 @@ export function remoteMpaCourseEmail(firstName: string, setPasswordUrl?: string)
   `);
 }
 
-export function sendRemoteMpaCourse(to: string, firstName: string, setPasswordUrl?: string) {
-  return sendEmail(to, "Welcome to Remote MPS Certification Training + Launch Kit — your course is open", remoteMpaCourseEmail(firstName, setPasswordUrl));
+export function sendRemoteMpsCourse(to: string, firstName: string, setPasswordUrl?: string) {
+  return sendEmail(to, "Welcome to Remote MPS Certification Training + Launch Kit — your course is open", remoteMpsCourseEmail(firstName, setPasswordUrl));
 }

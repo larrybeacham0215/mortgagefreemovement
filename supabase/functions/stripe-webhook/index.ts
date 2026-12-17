@@ -4,7 +4,7 @@
 // Event: checkout.session.completed
 // The Stripe account is shared with other businesses, so only sessions with
 // metadata.app = "mfm" are handled. Everything else is acknowledged and ignored.
-import { sendAudiobook, sendCourse, sendEbook, sendRemoteMpaCourse } from "../_shared/deliver.ts";
+import { sendAudiobook, sendCourse, sendEbook, sendRemoteMpsCourse } from "../_shared/deliver.ts";
 import { db, refreshSiteUrl } from "../_shared/http.ts";
 import { cfg } from "../_shared/config.ts";
 import { buyerToken } from "../_shared/buyers.ts";
@@ -84,7 +84,7 @@ Deno.serve(async (req) => {
         if (grantError) failures.push("course grant failed");
       }
       const setPasswordUrl = await ensureCourseAccount(email, first);
-      const r = await sendRemoteMpaCourse(email, first, setPasswordUrl || undefined);
+      const r = await sendRemoteMpsCourse(email, first, setPasswordUrl || undefined);
       if (!r.ok) failures.push("remote mpa course: " + (r.error || "send failed"));
     } else if (kind === "course") {
       const r = await sendCourse(email, first, token);
@@ -134,7 +134,15 @@ async function ensureCourseAccount(email: string, firstName: string): Promise<st
     });
     if (!res.ok) return "";
     const data = await res.json().catch(() => ({}));
-    return String(data?.action_link || data?.properties?.action_link || "");
+    const link = String(data?.action_link || data?.properties?.action_link || "");
+    // Never email a link that redirects anywhere but the live course page
+    // (e.g. localhost if Auth site_url/allowlist is ever misconfigured);
+    // the welcome email then falls back to create-account steps.
+    try {
+      const redirect = new URL(link).searchParams.get("redirect_to") || "";
+      if (!redirect.startsWith("https://join.mortgagefreemovement.com/course")) return "";
+    } catch { return ""; }
+    return link;
   } catch {
     return "";
   }
