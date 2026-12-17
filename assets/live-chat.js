@@ -1,6 +1,6 @@
 (function(){
  if(window.__mfmChat)return; window.__mfmChat=true;
- var VERSION="3";
+ var VERSION="4";
  var SUPA="https://myanlehtftniumeemlhr.supabase.co";
  var ANON="sb_publishable_j8B1tHtioL7o3Xrv3AYsdw_KFp3y8Qb";
  var vid=localStorage.getItem("mfm_chat_visitor");
@@ -26,10 +26,10 @@
  var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  var btn=document.createElement("button");btn.id="mfm-chat-btn";btn.textContent="💬 Live Chat";document.body.appendChild(btn);
  var teaser=document.createElement("div");teaser.id="mfm-teaser";teaser.setAttribute("role","button");teaser.setAttribute("aria-label","Open live chat");
- teaser.innerHTML='<button id="mfm-teaser-x" aria-label="Dismiss">✕</button><b>Hi, I\'m Ace 👋</b><span>Questions about getting started?</span>';
+ teaser.innerHTML='<button id="mfm-teaser-x" aria-label="Dismiss">✕</button><b>Hi, I\'m Ace, Larry\'s assistant 👋</b><span>Questions about getting started?</span>';
  document.body.appendChild(teaser);
  var box=document.createElement("div");box.id="mfm-chat";box.setAttribute("role","dialog");box.setAttribute("aria-label","Mortgage Free Movement live chat");
- box.innerHTML='<div class="mfm-h"><div class="mfm-av">L</div><div><b>Larry — Mortgage Free Movement</b><span>● Online · replies right away</span></div><button id="mfm-restart" title="Restart chat" aria-label="Restart chat">↺</button><button id="mfm-close" aria-label="Close chat">✕</button></div>'
+ box.innerHTML='<div class="mfm-h"><div class="mfm-av">A</div><div><b>Ace — Larry\'s assistant</b><span>● Online · replies right away</span></div><button id="mfm-restart" title="Restart chat" aria-label="Restart chat">↺</button><button id="mfm-close" aria-label="Close chat">✕</button></div>'
  +'<div id="mfm-msgs"></div><div id="mfm-btns"></div>'
  +'<form class="mfm-f"><input id="mfm-in" maxlength="500" placeholder="Type a message…" autocomplete="off"><input id="mfm-hp" tabindex="-1" autocomplete="off" style="display:none"><button type="submit" id="mfm-send">Send</button></form>'
  +'<div class="mfm-priv">Chat is logged to help you. Don’t share card details here. <a href="/privacy.html">Privacy</a> · Education only; no income guaranteed.</div>';
@@ -87,7 +87,7 @@
  async function start(reset){
    if(busy)return;busy=true;started=true;
    try{await deliver(await post({action:"start",reset:!!reset}));}
-   catch(e){add("Hey 👋 I'm Larry, the owner. Have you watched Step One and Step Two in full?",false);
+   catch(e){add("Hey 👋 I'm Ace, Larry's assistant. Have you watched Step One and Step Two in full?",false);
      setButtons([{label:"✅ Yes, watched both",value:"Yes, I watched both in full"},{label:"▶️ Not yet",value:"Not yet"},{label:"❓ I have questions",value:"I have questions"}]);}
    busy=false;
  }

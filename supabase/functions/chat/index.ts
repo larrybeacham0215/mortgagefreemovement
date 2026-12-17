@@ -64,7 +64,7 @@ function topicAnswer(m: string): string[] | null {
     "Your schedule — part time or full time, from a phone or laptop. You can start training as soon as you enroll.",
     "How fast anything comes in depends on consistent daily activity; no timeline is guaranteed."];
   if (has("done for you", "dfy", "build it for me", "not technical", "agency", "set it up for me")) return [
-    "Yes — Module 0, Lesson 1 is our Done-For-You agency option if you'd rather not do the technical setup. We build your book site, checkout, upsell, email, and chat flow connected to your own Stripe, one-time fee (price is in that first lesson).",
+    "Yes — Module 0, Lesson 1 is our Done-For-You agency option if you'd rather not do the technical setup. Larry's agency builds your book site, checkout, upsell, email, and chat flow connected to your own Stripe, one-time fee (price is in that first lesson).",
     "You still own every account. You'd enroll first, then decide in Lesson 1."];
   if (has(" book", "books", "flip", "audiobook", "ebook")) return [
     "The FLIP Method book is your front-end door: homeowners buy it ($4.99, optional $12 audiobook, $37 companion course upsell on Larry's site).",
@@ -72,10 +72,10 @@ function topicAnswer(m: string): string[] | null {
   if (has("support", "community", "mentor", "coaching", "alone", "help me")) return [
     "You're not on your own — step-by-step training, launch-kit checklists, community support, and this chat. Anything I can't answer gets flagged for Larry personally."];
   if (has("who is larry", "who are you", "owner", "beacham", "legit", "real company", "trust")) return [
-    "I'm Larry Beacham, the owner. Mortgage Free Movement is operated by Beacham Enterprises in Odessa, Florida. I wrote The FLIP Method book and built this training.",
-    "Want me to answer anything personally? Tap Talk to Larry and leave your email."];
+    "I'm Ace, Larry's assistant. Larry Beacham is the owner — Mortgage Free Movement is operated by Beacham Enterprises in Odessa, Florida. Larry wrote The FLIP Method book and built this training.",
+    "Want Larry to answer anything personally? Tap Talk to Larry and leave your email, and I'll flag it for him."];
   if (has("remote", "work from home", "location", "where are", "state", "country", "outside")) return [
-    "Fully remote — phone or laptop, your schedule, helping homeowners online. Outside the US or a state-specific question? Leave your city/state and email and I'll confirm personally."];
+    "Fully remote — phone or laptop, your schedule, helping homeowners online. Outside the US or a state-specific question? Leave your city/state and email and I'll flag it for Larry to confirm personally."];
   if (has("homeowner", "mortgage", "pay off", "payoff", "interest", "heloc")) return [
     "For homeowners, the approach helps families see their true interest cost and build a payoff plan using cash flow more efficiently — education, not lending, and no payoff timeline is guaranteed.",
     "You learn to start those conversations and connect qualified homeowners into the back-end process ($1,000 per enrolled homeowner, paid weekly)."];
@@ -233,7 +233,7 @@ function flow(msg: string, conv: any): Out {
   // Greetings / small talk
   if (/^(hi|hey|hello|yo|good morning|good afternoon|good evening)\b/.test(m) && msg.length < 30) {
     if (watched) return menu(`Hey${first}! 👋 What can I do for you?`);
-    return watchedGate(`Hey${first}! 👋 I'm Larry, the owner — thanks for checking us out.`);
+    return watchedGate(`Hey${first}! 👋 I'm Ace, Larry's assistant — thanks for checking us out.`);
   }
   if (has("thank")) {
     return { stage, replies: ["You're welcome! Anything else — another question, or ready for your checkout link?"],
@@ -258,7 +258,7 @@ function flow(msg: string, conv: any): Out {
 
 function greeting(reset: boolean, conv: any): Out {
   return { stage: "welcome", watched: reset ? null : (conv.watched ?? null),
-    replies: ["Hey 👋 I'm Larry, the owner of Mortgage Free Movement. Thanks for checking us out.",
+    replies: ["Hey 👋 I'm Ace, Larry's assistant here at Mortgage Free Movement. Thanks for checking us out.",
       "Quick question so I point you right: have you watched Step One and Step Two in full?"],
     buttons: [B.watchedYes, B.notYet, B.questions] };
 }
