@@ -67,8 +67,8 @@ Deno.serve(async (req) => {
     duration_seconds: dur, watched_seconds: Math.round(st.watched * 10) / 10,
     max_contiguous_seconds: Math.round(st.contiguous * 10) / 10,
     percent: st.percent, completed: st.completed, segments: st.merged,
-    last_position: action === "status" ? (Number(row?.last_position) || 0) : position,
-    last_heartbeat_at: action === "status" ? row?.last_heartbeat_at ?? null : now.toISOString(),
+    last_position: position,
+    last_heartbeat_at: now.toISOString(),
     seek_blocked_count: seekBlocked, updated_at: now.toISOString(),
   };
   if (email && EMAIL_RE.test(email)) rec.email = email;

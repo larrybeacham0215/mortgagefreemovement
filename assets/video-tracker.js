@@ -32,7 +32,7 @@
      post("status").then(function(j){
        // Resume only within genuinely watched contiguous range.
        if(j&&j.max_contiguous_seconds>5&&!j.completed){try{v.currentTime=Math.max(0,j.max_contiguous_seconds-2)}catch(_){}}
-       v.play().catch(function(){});
+       post("baseline");v.play().catch(function(){});
      });
    });
  });
