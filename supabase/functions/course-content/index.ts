@@ -476,24 +476,80 @@ Deno.serve(async (req) => {
   // Link the auth user id on first successful entry.
   await client.from("course_access").update({ user_id: user.id, updated_at: new Date().toISOString() }).eq("email", email);
 
+  // Lesson completions live in course_progress alongside module completions:
+  // module rows use "module-N", lesson rows use "lesson-N-M" (same id as the
+  // lesson video). Module completion rolls up from its lessons both ways.
+  const lessonIdOf = (title: string) => {
+    const m = /^(\d+)\.(\d+)/.exec(title || "");
+    return m ? `lesson-${m[1]}-${m[2]}` : "";
+  };
+  const moduleLessons = new Map<string, string[]>();
+  const lessonModule = new Map<string, string>();
+  for (const mod of MODULES as { id: string; lessons: { title: string }[] }[]) {
+    const ids = mod.lessons.map((l) => lessonIdOf(l.title)).filter(Boolean);
+    moduleLessons.set(mod.id, ids);
+    ids.forEach((id) => lessonModule.set(id, mod.id));
+  }
+  const nowIso = () => new Date().toISOString();
+  const markRows = async (ids: string[]) => {
+    if (!ids.length) return;
+    await client.from("course_progress").upsert(
+      ids.map((id) => ({ email, user_id: user.id, module_id: id, completed_at: nowIso() })),
+      { onConflict: "email,module_id" },
+    );
+  };
+  const clearRows = async (ids: string[]) => {
+    if (!ids.length) return;
+    await client.from("course_progress").delete().eq("email", email).in("module_id", ids);
+  };
+
   if (req.method === "POST") {
     let body: Record<string, unknown> = {};
     try { body = await req.json(); } catch { /* fall through to read */ }
     const moduleId = clean(body.module_id, 40);
-    if (body.action === "complete" && MODULES.some((m: { id: string }) => m.id === moduleId)) {
-      await client.from("course_progress").upsert(
-        { email, user_id: user.id, module_id: moduleId, completed_at: new Date().toISOString() },
-        { onConflict: "email,module_id" },
-      );
-    } else if (body.action === "uncomplete" && moduleId) {
-      await client.from("course_progress").delete().eq("email", email).eq("module_id", moduleId);
+    const lessonId = clean(body.lesson_id, 40);
+    if (body.action === "complete_lesson" && lessonModule.has(lessonId)) {
+      await markRows([lessonId]);
+      // Roll up: module completes when every lesson in it is complete.
+      const modId = lessonModule.get(lessonId) as string;
+      const siblings = moduleLessons.get(modId) ?? [];
+      const { data: rows } = await client.from("course_progress")
+        .select("module_id").eq("email", email).in("module_id", siblings);
+      if ((rows ?? []).length >= siblings.length) await markRows([modId]);
+    } else if (body.action === "uncomplete_lesson" && lessonModule.has(lessonId)) {
+      await clearRows([lessonId, lessonModule.get(lessonId) as string]);
+    } else if (body.action === "complete" && moduleLessons.has(moduleId)) {
+      // Manual module check also marks its lessons, so progress stays in sync.
+      await markRows([moduleId, ...(moduleLessons.get(moduleId) ?? [])]);
+    } else if (body.action === "uncomplete" && moduleLessons.has(moduleId)) {
+      await clearRows([moduleId, ...(moduleLessons.get(moduleId) ?? [])]);
     }
   }
+
+  // Retroactive credit: lessons whose video the tracker already recorded as
+  // fully watched count as complete, even if finished before this shipped.
+  const { data: watched } = await client.from("video_progress")
+    .select("video_id").eq("email", email).eq("completed", true).like("video_id", "lesson-%");
+  const watchedIds = (watched ?? [])
+    .map((r: { video_id: string }) => r.video_id)
+    .filter((id: string) => lessonModule.has(id));
+  if (watchedIds.length) {
+    await markRows(watchedIds);
+    for (const modId of new Set(watchedIds.map((id) => lessonModule.get(id) as string))) {
+      const siblings = moduleLessons.get(modId) ?? [];
+      const { data: rows } = await client.from("course_progress")
+        .select("module_id").eq("email", email).in("module_id", siblings);
+      if ((rows ?? []).length >= siblings.length) await markRows([modId]);
+    }
+  }
+
   const { data: progress } = await client.from("course_progress").select("module_id, completed_at").eq("email", email);
+  const doneIds = (progress ?? []).map((p: { module_id: string }) => p.module_id);
   return json({
     ok: true, email, access_status: access.status,
     course: "Remote MPS Certification Training + Launch Kit",
     modules: MODULES,
-    completed: (progress ?? []).map((p: { module_id: string }) => p.module_id),
+    completed: doneIds.filter((id: string) => moduleLessons.has(id)),
+    completed_lessons: doneIds.filter((id: string) => lessonModule.has(id)),
   }, 200, origin);
 });

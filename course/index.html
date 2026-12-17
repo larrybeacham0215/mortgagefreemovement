@@ -27,7 +27,11 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 .lessons{display:none;padding:0 8px 10px}.mod.open .lessons{display:block}
 .les-btn{width:100%;text-align:left;background:none;color:#33465e;padding:8px 10px 8px 34px;font-weight:600;font-size:13.5px;border-radius:8px;position:relative;line-height:1.4}
 .les-btn:hover{background:#eef3fa}.les-btn.active{background:#fff3d6;color:#0d1b2e}
-.les-btn .tick{position:absolute;left:10px;color:#2e9e5b;font-weight:800}.les-btn .circ{position:absolute;left:9px;top:9px;width:15px;height:15px;border:2px solid #b9c7d8;border-radius:50%}.les-btn.active .circ{border-color:#f5a300;background:#f5a300}.mod-meta{font-size:12px;color:#5a6b7f;font-weight:600}
+.les-btn .tick{position:absolute;left:10px;color:#2e9e5b;font-weight:800}.les-btn .circ{position:absolute;left:9px;top:9px;width:15px;height:15px;border:2px solid #b9c7d8;border-radius:50%;font-size:10px;line-height:12px;text-align:center;color:#fff}.les-btn.active .circ{border-color:#f5a300;background:#f5a300}.les-btn.done .circ{border-color:#2e9e5b;background:#2e9e5b}.les-btn.done{color:#5a6b7f}.mod-meta{font-size:12px;color:#5a6b7f;font-weight:600}
+.mark-row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.mark-btn{background:#2e9e5b;color:#fff;padding:12px 22px;border-radius:99px}
+.mark-btn.done{background:#e7f4ec;color:#1e7a45;border:2px solid #2e9e5b}
+.mark-note{font-size:13px;color:#5a6b7f}
 .main{flex:1;min-width:0;padding:26px clamp(16px,4vw,44px) 60px}
 .main-inner{max-width:900px;margin:0 auto;background:#fff;border:1px solid #dde5ef;border-radius:16px;padding:clamp(18px,3vw,34px);box-shadow:0 8px 26px rgba(13,27,46,.07)}
 .crumb{font-size:13px;color:#5a6b7f;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
@@ -109,19 +113,63 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    return {ok:r.ok,data:d};
  }
  /* ---- video tracker (unchanged rules) ---- */
- function initVideo(v,email){
+ function initVideo(v,email,onAutoComplete){
    var id=v.getAttribute('data-lesson'),bar=document.querySelector('.cv-bar'),label=document.querySelector('.cv-label');
-   var maxContig=0,percent=0,completed=false,lastSent=0,guard=false;
-   function post(action){return fetch(SB+'/functions/v1/video-progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({visitor_id:email,email:email,video_id:id,action:action,duration:v.duration||0,position:v.currentTime||0})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){percent=j.percent;maxContig=j.max_contiguous_seconds;completed=j.completed;render();}return j;}).catch(function(){return null});}
+   var maxContig=0,percent=0,completed=false,lastSent=0,guard=false,autoFired=false;
+   function autoComplete(){if(autoFired)return;autoFired=true;if(onAutoComplete)onAutoComplete(id);}
+   function post(action){return fetch(SB+'/functions/v1/video-progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({visitor_id:email,email:email,video_id:id,action:action,duration:v.duration||0,position:v.currentTime||0})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){percent=j.percent;maxContig=j.max_contiguous_seconds;completed=j.completed;render();if(completed)autoComplete();}return j;}).catch(function(){return null});}
    function render(){if(bar)bar.style.width=Math.min(100,percent)+'%';if(label)label.textContent=completed?('✓ Completed — '+percent+'% watched'):(percent>0?percent+'% watched — watch in full to complete':'Watch in full — progress tracked for your completion record');}
    v.addEventListener('play',function(){post('status').then(function(j){if(j&&j.max_contiguous_seconds>5&&!j.completed&&v.currentTime<1){try{v.currentTime=Math.max(0,j.max_contiguous_seconds-2)}catch(e){}}post('baseline');});});
    v.addEventListener('seeking',function(){if(guard||completed)return;var limit=maxContig+5;if(v.currentTime>limit&&v.duration&&limit<v.duration-2){guard=true;v.currentTime=Math.max(0,maxContig);if(label)label.textContent='Please watch in order — skipping ahead does not count toward completion.';setTimeout(function(){guard=false},300);}});
    v.addEventListener('timeupdate',function(){if(v.currentTime>maxContig&&v.currentTime<=maxContig+6)maxContig=v.currentTime;var now=Date.now();if(now-lastSent>=5000){lastSent=now;post('heartbeat');}});
-   ['pause','ended'].forEach(function(ev){v.addEventListener(ev,function(){post('heartbeat');});});
+   v.addEventListener('pause',function(){post('heartbeat');});
+   v.addEventListener('ended',function(){post('heartbeat');autoComplete();});
    post('status');
  }
  /* ---- back office ---- */
  var DATA=null, FLAT=[], CUR=0;
+ function lessonIdOf(title){var m=/^(\d+)\.(\d+)/.exec(title||'');return m?'lesson-'+m[1]+'-'+m[2]:'';}
+ function doneLessons(){var s={};(DATA.completed_lessons||[]).forEach(function(id){s[id]=true;});return s;}
+ function totalLessons(){return FLAT.length;}
+ function refreshProgress(){
+   var done=doneLessons(),n=Object.keys(done).length,total=totalLessons()||1;
+   var pct=Math.round(100*n/total);
+   var txt=document.getElementById('prog-text'),bar=document.getElementById('prog-bar');
+   if(txt)txt.textContent=n+' of '+total+' lessons complete · '+pct+'%';
+   if(bar)bar.style.width=pct+'%';
+   document.querySelectorAll('.les-btn').forEach(function(b){
+     var isDone=!!done[b.dataset.lesson];
+     b.classList.toggle('done',isDone);
+     var circ=b.querySelector('.circ'); if(circ)circ.textContent=isDone?'✓':'';
+   });
+   document.querySelectorAll('.mod').forEach(function(mod,mi){
+     var m=DATA.modules[mi]; if(!m)return;
+     var ids=m.lessons.map(function(l){return lessonIdOf(l.title);});
+     var dn=ids.filter(function(id){return done[id];}).length;
+     var meta=mod.querySelector('.mod-meta');
+     if(meta)meta.textContent=dn+' of '+ids.length+' lessons'+(dn===ids.length?' · complete':'');
+     var ic=mod.querySelector('.done-ic'); if(ic)ic.style.display=(dn===ids.length)?'':'none';
+   });
+   var mb=document.getElementById('mark-complete');
+   if(mb&&FLAT[CUR]){
+     var curDone=!!done[lessonIdOf(FLAT[CUR].l.title)];
+     mb.classList.toggle('done',curDone);
+     mb.textContent=curDone?'✓ Lesson complete — tap to undo':'Mark lesson complete';
+   }
+ }
+ async function setLessonComplete(lessonId,complete){
+   if(!DATA.completed_lessons)DATA.completed_lessons=[];
+   var has=DATA.completed_lessons.indexOf(lessonId)>-1;
+   if(complete&&!has)DATA.completed_lessons.push(lessonId);
+   if(!complete)DATA.completed_lessons=DATA.completed_lessons.filter(function(x){return x!==lessonId;});
+   refreshProgress();
+   var s=session(); if(!s)return;
+   try{
+     var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify({action:complete?'complete_lesson':'uncomplete_lesson',lesson_id:lessonId})});
+     var d=await r.json().catch(function(){return{};});
+     if(d&&d.ok){DATA.completed=d.completed||DATA.completed;DATA.completed_lessons=d.completed_lessons||DATA.completed_lessons;refreshProgress();}
+   }catch(e){/* optimistic UI already updated; server syncs next load */}
+ }
  function paragraphs(text){
    var t=String(text||'').trim(); if(!t)return '';
    // Break long lesson text into readable paragraphs at sentence groups.
@@ -140,16 +188,20 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    document.getElementById('who').textContent=d.email;
    document.getElementById('signout').classList.remove('hidden');
    document.getElementById('menu-btn').classList.remove('hidden');
-   var pct=d.modules.length?Math.round(100*d.completed.length/d.modules.length):0;
+   var dl=doneLessons(),doneCount=Object.keys(dl).length;
+   var pct=FLAT.length?Math.round(100*doneCount/FLAT.length):0;
    var side='<aside class="side" id="side"><div class="side-head"><h2>Remote MPS Certification Training + Launch Kit</h2>'
-     +'<div class="fine">'+d.completed.length+' of '+d.modules.length+' modules complete · '+pct+'%</div>'
-     +'<div class="pbar"><i style="width:'+pct+'%"></i></div>'
+     +'<div class="fine" id="prog-text">'+doneCount+' of '+FLAT.length+' lessons complete · '+pct+'%</div>'
+     +'<div class="pbar"><i id="prog-bar" style="width:'+pct+'%"></i></div>'
      +'<input class="search" id="search" type="search" placeholder="Search lessons…" aria-label="Search lessons"></div>';
    var idx=0;
    d.modules.forEach(function(m,mi){
-     side+='<div class="mod" data-mod="'+mi+'"><button type="button" class="mod-btn" data-toggle="'+mi+'"><span class="chev">▸</span><span class="mt">'+esc(m.title)+'<br><span class="mod-meta">'+m.lessons.length+' lessons'+(done[m.id]?' · complete':'')+'</span></span>'+(done[m.id]?'<span class="done-ic">✓</span>':'')+'</button><div class="lessons">';
+     var mIds=m.lessons.map(function(l){return lessonIdOf(l.title);});
+     var mDone=mIds.filter(function(id){return dl[id];}).length;
+     side+='<div class="mod" data-mod="'+mi+'"><button type="button" class="mod-btn" data-toggle="'+mi+'"><span class="chev">▸</span><span class="mt">'+esc(m.title)+'<br><span class="mod-meta">'+mDone+' of '+m.lessons.length+' lessons'+(mDone===m.lessons.length?' · complete':'')+'</span></span><span class="done-ic" style="display:'+(mDone===m.lessons.length?'':'none')+'">✓</span></button><div class="lessons">';
      m.lessons.forEach(function(l){
-       side+='<button type="button" class="les-btn" data-idx="'+idx+'" data-title="'+esc(l.title.toLowerCase())+'"><span class="circ"></span>'+esc(l.title)+'</button>'; idx++;
+       var lid=lessonIdOf(l.title),isDone=!!dl[lid];
+       side+='<button type="button" class="les-btn'+(isDone?' done':'')+'" data-idx="'+idx+'" data-lesson="'+lid+'" data-title="'+esc(l.title.toLowerCase())+'"><span class="circ">'+(isDone?'✓':'')+'</span>'+esc(l.title)+'</button>'; idx++;
      });
      side+='</div></div>';
    });
@@ -186,6 +238,8 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var html='<div class="crumb">'+esc(item.m.title)+' · Lesson '+(item.li+1)+' of '+item.m.lessons.length+'</div>'
      +'<h1>'+esc(item.l.title)+'</h1>';
    if(lv)html+='<div class="player"><video data-lesson="'+lv.id+'" controls preload="metadata" playsinline src="'+lv.url+'"></video><div class="cv-track"><div class="cv-bar"></div></div></div><p class="cv-label">Watch in full — progress tracked for your completion record</p>';
+   var curLid=lessonIdOf(item.l.title),curDone=!!doneLessons()[curLid];
+   html+='<div class="mark-row"><button type="button" class="mark-btn'+(curDone?' done':'')+'" id="mark-complete">'+(curDone?'✓ Lesson complete — tap to undo':'Mark lesson complete')+'</button><span class="mark-note">Finishing the video marks it complete automatically.</span></div>';
    html+='<div class="notes">'+paragraphs(item.l.point)+'</div>';
    if(isLastOfModule){
      html+='<div class="check"><h3>'+esc(item.m.title.split('—')[0].trim())+' checklist</h3><ul>'
@@ -196,16 +250,19 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      +(i<FLAT.length-1?'<button type="button" id="next">Next lesson →</button>':'<button type="button" id="next" disabled>Final lesson ✓</button>')+'</div>';
    var pane=document.getElementById('lesson-pane'); pane.innerHTML=html;
    window.scrollTo(0,0);
-   var v=pane.querySelector('video[data-lesson]'); if(v)initVideo(v,d.email);
+   var v=pane.querySelector('video[data-lesson]');
+   if(v)initVideo(v,d.email,function(id){setLessonComplete(id,true);});
+   var mb=document.getElementById('mark-complete');
+   if(mb)mb.onclick=function(){setLessonComplete(curLid,!doneLessons()[curLid]);};
    var prev=document.getElementById('prev'),next=document.getElementById('next');
    if(prev)prev.onclick=function(){go(CUR-1);};
    if(next&&i<FLAT.length-1)next.onclick=function(){go(CUR+1);};
    var box=document.getElementById('mod-complete');
    if(box)box.onchange=async function(){
      var s2=session();
-     await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s2.access_token},body:JSON.stringify({action:box.checked?'complete':'uncomplete',module_id:item.m.id})});
-     if(box.checked&&!d.completed.includes(item.m.id))d.completed.push(item.m.id);
-     if(!box.checked)d.completed=d.completed.filter(function(x){return x!==item.m.id;});
+     var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s2.access_token},body:JSON.stringify({action:box.checked?'complete':'uncomplete',module_id:item.m.id})});
+     var resp=await r.json().catch(function(){return{};});
+     if(resp&&resp.ok){d.completed=resp.completed||[];d.completed_lessons=resp.completed_lessons||[];}
      renderAppKeep();
    };
  }
