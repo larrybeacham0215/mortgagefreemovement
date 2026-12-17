@@ -31,6 +31,7 @@ const TOPIC_BTNS: Btn[] = [
   { label: "🛡️ Guarantee?", value: "Is there a guarantee?" },
   { label: "🎓 Experience needed?", value: "Do I need experience?" },
   { label: "⏰ Time needed?", value: "How much time does it take?" },
+  { label: "🛠️ Agency setup $67?", value: "What is the agency setup?" },
   B.talkLarry,
 ];
 const SOURCE_BTNS: Btn[] = [
@@ -47,7 +48,7 @@ type QA = { id: number; patterns: RegExp[]; replies: string[]; noFollow?: boolea
 const QA_BANK: QA[] = [
  {
   id: 5,
-  patterns: [/\btoday\b/i, /same[- ]day/i, /right away/i, /\bimmediately\b/i, /how soon can i earn/i, /first (sale|dollar)/i, /make money fast/i],
+  patterns: [/(make|earn|get paid|paid|money|income|sales?|commission).{0,40}\b(today|same[- ]day|right away|immediately)\b/i, /\b(today|same[- ]day)\b.{0,40}(make|earn|paid|money|income|sales?)/i, /how soon can i (earn|make|get paid)/i, /first (sale|dollar)/i, /make money fast/i],
   replies: [
    "It is possible to make money the same day — depending on how fast you get set up, what time of day you start your marketing, and a few other details you'll learn in the training.",
    "It's really up to you, your effort, and how well you follow the instructions in your training. Isn't that exciting? 😊",
@@ -57,7 +58,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 8,
-  patterns: [/\$?1,?000/i, /back[- ]end (pay|money|commission)/i, /per homeowner/i],
+  patterns: [/\$1,?000\b/i, /\b1,?000 (dollars|per|a week)\b/i, /back[- ]end (pay|money|commission)/i, /per homeowner/i],
   replies: [
    "When a homeowner you connected actually enrolls through our back-end partner, you earn $1,000 for that enrollment, paid weekly.",
    "Your role is educator/connector: start the conversation, qualify interest, and hand off with consent. Enrollment isn't guaranteed, so that $1,000 is earned per enrolled homeowner — not per lead."
@@ -84,7 +85,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 14,
-  patterns: [/\bguarantee\b/i, /money[- ]back/i, /am i protected/i],
+  patterns: [/\bguarantee\b/i, /\bgaurantee\b/i, /\bguarentee\b/i, /money[- ]back/i, /am i protected/i],
   replies: [
    "Complete all modules and the completion checklist, actively apply the training for 90 days with documented activity, and if you've earned no income from applying it, you can request a full refund of your $100 within 12 months of completing the course.",
    "It's a conditional refund of the fee — not a guarantee of income. Email hello@mortgagefreemovement.com with your documentation; approved refunds return to your original payment method within 10 business days."
@@ -120,7 +121,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 12,
-  patterns: [/monthly/i, /subscription/i, /\brenew/i, /membership fee/i, /annual fee/i, /every month/i],
+  patterns: [/monthly (fee|payment|charge|cost)/i, /is (it|there) (a )?monthly/i, /pay monthly/i, /subscription/i, /\brenew(al|s)?\b/i, /membership fee/i, /annual fee/i, /every month/i],
   replies: [
    "No subscription, no monthly fee, no renewal on the training. $100 one-time, and the course is yours to work through. Even the system setup is free unless you choose the optional $67 agency setup — so you'll have a free site in place."
   ],
@@ -215,7 +216,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 10,
-  patterns: [/how much (is it|does it cost|do i pay)/i, /what('s| is) the (price|cost)/i, /\bcost\b/i, /\bprice\b/i, /\$100/i, /what do i pay/i],
+  patterns: [/how much (is it|does it cost|do i pay)/i, /what('s| is) the (price|cost)/i, /(what|how much|total|training|course|program|it|this).{0,20}\b(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /^\s*(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /\$100\b/i, /what do i pay/i],
   replies: [
    "Remote MPA Certification Training + Launch Kit is $100, one-time. That's the training price to get started. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place — unless you choose the optional $67 agency setup where we build everything for you.",
    "Checkout is through Stripe, so your card details go to Stripe — never to us or this chat."
@@ -224,7 +225,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 1,
-  patterns: [/\bscam\b/i, /\blegit(imate)?\b/i, /is (this|it) real\b/i, /real (company|business|training)/i, /\btrust(worthy)?\b/i],
+  patterns: [/\bscam\b/i, /\blegit(imate)?\b/i, /is (this|it) real\b/i, /real (company|business|training)/i, /\btrust (you|this|it|larry|the company)\b/i, /can i trust/i, /\btrustworthy\b/i],
   replies: [
    "No — and I'm glad you asked straight out. 😊 This is Mortgage Free Movement, run by Larry Beacham through Beacham Enterprises here in Odessa, Florida. What you're buying is real training: the Remote MPA Certification Training + Launch Kit for $100 one-time, with a written guarantee — complete the training, put it to work for 90 days with documented effort, and if you haven't earned income from it, you can request a full refund within 12 months. What I won't do is promise you'll make money, because nobody honest can. Your results depend on your effort and how well you follow the training. That's exactly why the guarantee is there — so you're not taking Larry's word for it, you're protected while you prove it to yourself. Sound fair?"
   ],
@@ -232,7 +233,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 3,
-  patterns: [/\breviews?\b/i, /\btestimonials?\b/i, /success stor/i, /show me (proof|results)/i, /anyone (actually )?(made|making) money/i, /\bproof\b/i],
+  patterns: [/\breviews?\b/i, /\btestimonials?\b/i, /success stor/i, /show me (proof|results)/i, /anyone (actually )?(made|making) money/i, /(any|have|got) proof/i, /proof (it|this) works/i],
   replies: [
    "Fair question. I won't point you to cherry-picked income screenshots — those don't prove what YOU would do, and results vary with effort. Some people may earn little or nothing.",
    "What protects you is the written guarantee: complete the training, apply it 90 days with documented activity, and if you've earned no income from it, request your $100 back within 12 months of completing. Judge it by doing it, protected."
@@ -293,7 +294,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 19,
-  patterns: [/\bremote\b/i, /work from home/i, /outside the (us|usa|united states)/i, /my state/i, /be local/i, /where can i do/i],
+  patterns: [/is (it|this) remote/i, /\bremote (work|job)\b/i, /work remotely/i, /fully remote/i, /work from home/i, /outside the (us|usa|united states)/i, /my state/i, /be local/i, /where can i do/i],
   replies: [
    "Fully remote — phone or laptop, your schedule, helping homeowners online. You don't need to be local to them.",
    "If you're outside the US or have a state-specific question, leave your location and email and I'll have Larry confirm personally rather than guess."
@@ -354,7 +355,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 30,
-  patterns: [/\bsupport\b/i, /\bcoaching\b/i, /\bmentor/i, /on my own/i, /\bcommunity\b/i, /who helps/i],
+  patterns: [/(what|any|get|have|is there) support/i, /support (included|available)/i, /^\s*support\b/i, /\bcoaching\b/i, /\bmentor/i, /on my own/i, /\bcommunity\b/i, /who helps/i],
   replies: [
    "You're not on your own: step-by-step modules, Launch Kit checklists, community support, and me here in chat. Anything I can't answer, I flag for Larry personally."
   ],
@@ -380,7 +381,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 39,
-  patterns: [/watch the videos/i, /skip the videos/i, /how long are (the )?videos/i, /where are step/i, /video length/i, /why watch/i],
+  patterns: [/watch the videos/i, /skip the videos/i, /how long are (the )?videos/i, /videos? how long/i, /where are (the )?(step|videos)/i, /video length/i, /why watch/i, /send (me )?(the )?videos/i],
   replies: [
    "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full before enrolling. They reveal the full picture so your decision is informed, and Larry asks everyone to confirm they've watched before checkout. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-v6-7f3a9c.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-v6-7f3a9c.mp4",
    "Questions while you watch? I'm right here."
@@ -432,6 +433,53 @@ const QA_BANK: QA[] = [
   noFollow: false
  },
  {
+  id: 52,
+  patterns: [/how do i earn/i, /how (do|can|will) i (make|earn) (money|income)?/i, /how does (the )?(money|pay|compensation|earning) work/i, /where does the money come from/i, /how do i get paid/i, /when do i get paid/i, /income streams/i, /how am i compensated/i, /explain (the )?(compensation|pay|earnings)/i, /^\s*(earn|earnings?|money|pay|compensation)\s*\??\s*$/i, /what do i sell/i, /how do you make money/i, /tell me how i earn/i, /weekly pay/i, /front[- ]end.*back[- ]end/i, /two ways.*earn/i],
+  replies: [
+   "Great question — there are two ways you can earn, and I'll walk you through both. 💰",
+   "1) Front end, daily: you share the book/education front end through your own site and checkout. On add-on and upsell sales you keep 100% of the sale price — we show you how to set all of this up in your training, and the system setup itself is free.",
+   "2) Back end, weekly: when a homeowner you connected actually enrolls through our back-end partner, you earn $1,000 for that enrollment, paid weekly.",
+   "Straight with you: neither is guaranteed. What you earn depends on your daily activity and how well you follow the training, and many participants may earn little or nothing. That's exactly why the $100 training carries the written conditional guarantee."
+  ],
+  noFollow: false
+ },
+ {
+  id: 53,
+  patterns: [/agency setup/i, /done[- ]for[- ]you/i, /build (it|everything|the site|my site) for me/i, /can you build/i, /setup (cost|price|fee)/i, /\$67\b/i, /build everything/i],
+  replies: [
+   "Yes — that's our agency setup: $67 one-time, and we build everything for you. It's the option about 20–30% of people choose because they'd rather not do setup themselves. You'll find it in Module 0 Lesson 1, right after you enroll.",
+   "And just so you know, it's completely optional: we show you how to set all of this up in your training, and the system setup is free — so you'll have a free site in place either way. You own your accounts in both cases."
+  ],
+  noFollow: false
+ },
+ {
+  id: 54,
+  patterns: [/free site/i, /free setup/i, /is (the )?setup free/i, /website (included|cost)/i, /need a website/i],
+  replies: [
+   "Yes — even the system setup is free. We show you how to set all of this up in your training, so you'll have a free site in place, in your own accounts.",
+   "The only optional setup charge is the $67 one-time agency setup if you'd rather we build everything for you."
+  ],
+  noFollow: false
+ },
+ {
+  id: 55,
+  patterns: [/is it worth/i, /worth (it|the money|\$100)/i, /good investment/i],
+  replies: [
+   "Only you can decide that — and I won't hype you. For $100 one-time you get the full training, Launch Kit, free system setup, and a written conditional guarantee: complete it, apply it 90 days with documented effort, earn no income, and you can request your $100 back within 12 months.",
+   "If you'll actually do the daily work, that's a protected way to find out. If you won't, save your money — no training works sitting unopened. Sound fair?"
+  ],
+  noFollow: false
+ },
+ {
+  id: 56,
+  patterns: [/certificate/i, /certified/i, /certification/i],
+  replies: [
+   "The training is Remote MPA Certification Training + Launch Kit — you work through Modules 0–9 with completion checklists as you go, and the final module covers your completion record, which is also what you'd use for the guarantee documentation.",
+   "Your role after training is educator/connector — no license is required for that role, and the training covers the boundaries clearly."
+  ],
+  noFollow: false
+ },
+ {
   id: 0,
   patterns: [/how does it work/i, /how it works/i, /what is this/i, /\bexplain\b/i],
   replies: [
@@ -442,7 +490,7 @@ const QA_BANK: QA[] = [
  },
  {
   id: 0,
-  patterns: [/what do i get/i, /what'?s included/i, /course include/i, /\bmodules\b/i, /training include/i],
+  patterns: [/what do i get/i, /what'?s included/i, /what is included/i, /whats included/i, /^\s*included\s*\??\s*$/i, /course include/i, /\bmodules\b/i, /training include/i, /what (do i|will i) learn/i],
   replies: [
    "You get Remote MPA Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus conversation guides, checklists, and community support. If you'd rather we build everything for you, the optional agency setup is $67 one-time.",
    "One-time $100, with the conditional guarantee I can walk you through."
@@ -466,7 +514,7 @@ function topicAnswer(m: string): { replies: string[]; noFollow?: boolean } | nul
 }
 function isScamQuestion(m: string): boolean {
   if (m.includes("real person")) return false;
-  return /\bscam\b|\blegit(imate)?\b|is (this|it) real|real (company|business|training)|\btrust(worthy)?\b/.test(m);
+  return /\bscam\b|\blegit(imate)?\b|is (this|it) real|real (company|business|training)|\btrust (you|this|it|larry|the company)\b|can i trust|\btrustworthy\b/.test(m);
 }
 
 function flow(msg: string, conv: any): Out {
@@ -505,13 +553,13 @@ function flow(msg: string, conv: any): Out {
   });
   const askName = (lead: string): Out => conv.name
     ? askCity(lead)
-    : { stage: "ask_name", replies: [lead, "What's your first name?"], buttons: [B.questions] };
+    : { stage: "ask_name", replies: [lead, "What's your first name?"], buttons: [B.skip, B.questions] };
   const askCity = (lead?: string): Out => conv.city
     ? askSource(lead)
     : { stage: "ask_city", replies: [...(lead ? [lead] : []), "What city are you in?"], buttons: [B.skip, B.questions] };
   const askSource = (lead?: string): Out => conv.source_section
     ? preCheckout(lead)
-    : { stage: "ask_source", replies: [...(lead ? [lead] : []), "And where did you find us?"], buttons: SOURCE_BTNS };
+    : { stage: "ask_source", replies: [...(lead ? [lead] : []), "And where did you find us?"], buttons: [...SOURCE_BTNS, B.skip, B.questions] };
   const preCheckout = (lead?: string): Out => ({
     stage: "pre_checkout",
     replies: [...(lead ? [lead] : []), `Thanks${first} — you're all confirmed. Any questions before moving forward to get your training kit?`],
@@ -543,22 +591,87 @@ function flow(msg: string, conv: any): Out {
   })() : "";
   const watchedYesOut = (): Out => ({ ...askName(`Perfect${first} — thanks for watching both in full. 🙌${vpNote}`), watched: true });
 
+
+  // ---- Personality / small-talk layer (intuitive, human-feeling) ----
+  const chips = watched ? [TOPIC_BTNS[0], TOPIC_BTNS[2], B.another, B.ready]
+    : [B.watchedYes, B.notYet, TOPIC_BTNS[0], B.questions];
+  // Honest identity — never pretend to be a human; Larry escalation offered.
+  if (/\bare you (a )?(real|human|ai|a\.?i\.?|bot|robot|person|virtual|automated)\b/.test(m) || has("are you debra real", "is debra real")) {
+    return { stage: "questions",
+      replies: ["Good question, and I'll be straight with you: I'm Debra, Larry's automated assistant here in chat — a persona Larry set up so you get answers right away, day or night. I'm not a human, and I won't pretend to be.",
+        "Everything I tell you comes from Larry's training, pricing, and guarantee. Anything I can't answer — or anything you'd rather hear from Larry himself — I flag for him personally. Sound fair?"],
+      buttons: [B.talkLarry, ...chips.slice(0, 3)] };
+  }
+  // Name exchange anywhere ("call me John" is a name, not a phone request).
+  const nameMatch = msg.match(/^(?:hi|hey|hello)?[,.!]?\s*(?:my name is|call me|i'?m|i am|this is)\s+([A-Za-z][A-Za-z'-]{1,20})\b/i);
+  const nameStop = ["ready","nervous","scared","afraid","worried","frustrated","tired","broke","interested","curious","here","just","not","so","very","really","looking","trying","going","in","a","the","debra","larry","fine","good","great","ok","okay","happy","new","back","please","later","asap","now","today","when","if","about"];
+  if (nameMatch && !nameStop.includes(nameMatch[1].toLowerCase())
+      && !["ask_city","ask_source","ask_source_other","ask_email"].includes(stage)) {
+    const nm = nameMatch[1][0].toUpperCase() + nameMatch[1].slice(1);
+    if (stage === "ask_name") return { ...askCity(`Nice to meet you, ${nm}! 😊`), name: nm };
+    return { stage: watched ? "questions" : "welcome", name: nm,
+      replies: [`Nice to meet you, ${nm}! 😊 I'm Debra, Larry's assistant.`,
+        watched ? "What would you like to know — or are you ready for your checkout link?"
+                : "Have you had a chance to watch Step One and Step Two in full yet?"],
+      buttons: chips };
+  }
+  if (/\b(bye|goodbye|see you|gotta go|have to go|talk later|good ?night)\b/.test(m) && msg.length < 60) {
+    return { stage, replies: [pick([`Thanks for stopping by${first}! 😊 I'll be right here whenever you're ready — no pressure, ever.`,
+      `Take care${first}! The videos and I will be here when you come back. 👋`,
+      `Bye for now${first} — come back anytime, I'm always here.`])],
+      buttons: chips };
+  }
+  if (has("tell me a joke", "make me laugh", "joke?", "any jokes", "say something funny")) {
+    return { stage: "questions",
+      replies: [pick(["Okay, one from my desk: Why did the homeowner bring a ladder to the bank? To check on their interest rates. 😄",
+        "Why don't mortgages ever get lost? They always follow the principal. 😄",
+        "I told Larry a joke about a 30-year mortgage… he's still paying attention to it. 😄"]),
+        "Alright, back to business — what can I answer for you?"],
+      buttons: chips };
+  }
+  if (/\byou('?re| are) (so )?(nice|sweet|pretty|beautiful|smart|helpful|great|awesome|amazing|kind|funny|wonderful)\b/.test(m) || has("i like you", "love your", "you're the best", "youre the best")) {
+    return { stage: "questions",
+      replies: [pick([`Well thank you${first}, that made my day! 😊 Now let me earn it — what can I help you with?`,
+        `You're sweet to say so${first}! 😊 What would you like to know?`])],
+      buttons: chips };
+  }
+  if (/\b(nervous|scared|afraid|worried|frustrated|overwhelmed|struggling|broke|lost my job|behind on|stressed|anxious)\b/.test(m)) {
+    return { stage: "questions",
+      replies: [`I hear you${first} — and thank you for saying it straight. A lot of people who land here feel exactly that way.`,
+        "No pressure from me, ever. Watch the two videos, ask me anything, and know the $100 training carries a written conditional guarantee: do the work for 90 days, and if you earn no income from it, you can request it back. You decide at your pace. Sound fair?"],
+      buttons: [B.notYet, TOPIC_BTNS[3], B.questions, ...(watched ? [B.ready] : [])] };
+  }
+  if (/^(thanks|thank you|thx|appreciate it|appreciate you)\b/.test(m) && msg.length < 60) {
+    return { stage: "questions",
+      replies: [pick([`You're so welcome${first}! 😊 Another question, or ready for your checkout link?`,
+        `Anytime${first}! What else can I do for you?`,
+        `Of course${first}! Want to keep chatting, or shall I send the checkout link?`])],
+      buttons: chips };
+  }
+  if ((/^(tell me more|go on|really\??|interesting|cool|wow|awesome|nice|ok and|and then|how so)\b/.test(m) && msg.length < 40) || /^why\s*\??$/.test(m)) {
+    return { stage: "questions",
+      replies: [pick(["Happy to go deeper — which part: how it works, how you earn, the cost, or the guarantee?",
+        "Glad that landed! Want the how-it-works version, the earnings version, or the guarantee version?",
+        "There's more where that came from. Tap a topic and I'll walk you through it."])],
+      buttons: [...TOPIC_BTNS.slice(0, 4), ...(watched ? [B.ready] : [B.watchedYes])] };
+  }
+
   // Escalations first (payment/complaint/legal/access) — never lose these in the flow.
   if (has("chargeback", "lawyer", "attorney", "complaint", "payment failed", "card declined", "declined", "dispute", "sue", "charged me", "refund my", "i want a refund", "cancel my enrollment")) {
     return { stage: "ask_email", escalate: "payment/complaint/legal: " + msg.slice(0, 200),
       replies: ["I'm flagging this for Larry personally — he reviews flagged chats himself. What's the best email for him to reach you?",
         "You can also email hello@mortgagefreemovement.com anytime."],
-      buttons: [B.skip] };
+      buttons: [B.skip, B.questions] };
   }
-  if (has("can't get in", "cant get in", "can't log in", "cant log in", "locked out", "already paid", "already bought", "already enrolled", "paid but", "no welcome email", "didn't get the email", "didnt get the email", "password reset", "forgot my password")) {
+  if (has("just enrolled", "need help getting into", "help getting into my course", "can't get in", "cant get in", "can't log in", "cant log in", "locked out", "already paid", "already bought", "already enrolled", "paid but", "no welcome email", "didn't get the email", "didnt get the email", "password reset", "forgot my password")) {
     return { stage: "ask_email", escalate: "access/login help: " + msg.slice(0, 200),
       replies: ["Let's get you in: (1) check inbox/spam for the welcome email from hello@mortgagefreemovement.com with your set-password link; (2) or open https://join.mortgagefreemovement.com/course/ and sign in / create your account with the same email you used at checkout.",
         "I'm also flagging Larry — drop your checkout email here so he can verify your access personally."],
-      buttons: [B.skip] };
+      buttons: [B.skip, B.questions] };
   }
   if (has("talk to larry", "speak to larry", "talk to a human", "real person", "call me", "larry to answer", "want larry")) {
     return { stage: "ask_email", escalate: "asked for Larry: " + msg.slice(0, 200),
-      replies: ["You got it — I'll flag this for Larry personally. What's the best email for him to reply to?"], buttons: [B.skip] };
+      replies: ["You got it — I'll flag this for Larry personally. What's the best email for him to reply to?"], buttons: [B.skip, B.questions] };
   }
 
   // Email capture context
@@ -568,7 +681,7 @@ function flow(msg: string, conv: any): Out {
       buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
     if (has("skip", "no thanks", "never mind")) return menu("No problem. What else can I answer for you?");
     return { stage: "ask_email", replies: ["Just drop your email here (like name@example.com) and Larry will reply personally — or tap Skip."],
-      buttons: [B.skip] };
+      buttons: [B.skip, B.questions] };
   }
 
   // Optional-email escalation: only escalates when visitor insists/provides email.
@@ -586,41 +699,90 @@ function flow(msg: string, conv: any): Out {
   }
 
   // Ready / checkout intent — gated on watched confirmation only.
-  const readyIntent = has("ready to go", "i'm ready", "im ready", "send checkout", "checkout link", "no questions", "enroll", "sign up", "i'm in", "im in", "let's go", "lets go", "get started", "start now") || m === "ready";
+  const readyIntent = has("ready to go", "i'm ready", "im ready", "send checkout", "checkout link", "send the link", "link please", "no questions", "enroll", "sign up", "sign me up", "i'm in", "im in", "let's go", "lets go", "get started", "start now") || m === "ready" || m === "checkout" || m === "checkout please";
   if (readyIntent) {
     if (!watched) return watchedGate("Love it — let's get you set up.");
     if (stage === "pre_checkout" || stage === "checkout_sent" || conv.source_section) return checkout();
     return askName("Love it — let's get you set up.");
   }
 
+  if (has("not interested", "no thanks, not for me", "leave me alone") || m === "stop" || m === "unsubscribe") {
+    return { stage, replies: [`No problem at all${first} — thanks for looking, and no pressure ever. If you change your mind, the videos and I will be right here. 👋`],
+      buttons: [B.notYet, B.questions] };
+  }
+  if (m === "help" || m === "help me" || m === "menu" || m === "options") return menu("Of course — here's what I can help with. Tap a topic or type your question:");
+  const partialWatched = /(watched|seen|finished) (only )?(step one|step 1|the first|one video|1 video)/.test(m)
+    || /(watched|seen|finished) (only )?(step two|step 2|the second)/.test(m)
+    || has("watched one", "seen one", "only watched one", "watched the first one");
+  if (partialWatched && !has("both")) {
+    return { stage: "not_watched", watched: false,
+      replies: ["Great start! 🙌 Just one more to go — Larry asks everyone to watch both Step One and Step Two in full before enrolling, so your decision is fully informed.",
+        "Finish the other video right here on this page, then tap below and we'll pick right back up."],
+      buttons: [B.showVideos, B.watchedNow, B.questions] };
+  }
+
   // Watched answers (buttons or typed), in any stage where it matters.
-  const saysWatched = has("watched both", "watched them", "watched in full", "watched step", "i've watched", "ive watched", "watched it", "watched the videos", "finished watching", "done watching")
+  const saysWatched = has("watched both", "watched them", "watched in full", "watched both steps", "i've watched", "ive watched", "watched it", "watched the videos", "finished watching", "done watching")
     && !has("haven't", "havent", "not yet", "didn't", "didnt");
   const saysNotYet = has("not yet", "haven't watched", "havent watched", "didn't watch", "didnt watch", "haven't seen", "not watched", "show me the videos", "where are the videos");
   if (saysWatched) return watchedYesOut();
   if (saysNotYet) return notYetOut();
 
+  // Greetings / small talk FIRST — "hey Debra, how are you today?" must never
+  // fall into a topic intent (e.g. money-today on the word "today").
+  const smallTalk = /\bhow are you\b|\bhow'?s it going\b|\bhow are things\b|\bwhat'?s up\b|\bhow do you feel\b|\bhope you'?re (well|good|doing)\b/.test(m);
+  const pureGreeting = /^(hi|hey|hello|yo|hiya|good morning|good afternoon|good evening)\b[^?]*$/.test(m) && msg.length < 40
+    && !has("cost", "price", "earn", "money", "guarantee", "checkout", "ready", "watched", "videos", "larry");
+  if (smallTalk || pureGreeting) {
+    const hello = smallTalk
+      ? pick([`I'm doing great${first}, thanks for asking! 😊 How about you — what can I help you with?`,
+              `Wonderful, thank you${first}! 😊 Ready to help you look this over — what would you like to know?`,
+              `Doing really well${first}, appreciate you asking! What can I do for you today?`])
+      : `Hey${first}! 👋 I'm Debra, Larry's assistant — thanks for checking us out.`;
+    if (stage === "ask_email" || stage === "ask_email_optional") return { stage, replies: [hello, "What's the best email for Larry to reply to?"], buttons: [B.skip, B.questions] };
+    if (stage === "ask_name") return { stage, replies: [hello, "What's your first name?"], buttons: [B.skip, B.questions] };
+    if (stage === "ask_city") return { stage, replies: [hello, "What city are you in?"], buttons: [B.skip, B.questions] };
+    if (stage === "ask_source" || stage === "ask_source_other") return { stage, replies: [hello, "Where did you find us?"], buttons: SOURCE_BTNS };
+    if (watched) return { stage: "questions", replies: [hello],
+      buttons: [TOPIC_BTNS[0], TOPIC_BTNS[2], B.another, B.ready] };
+    return { stage: "welcome", replies: [hello, "Quick question so I point you right: have you watched Step One and Step Two in full?"],
+      buttons: [B.watchedYes, B.notYet, TOPIC_BTNS[0], B.questions] };
+  }
+
   // Topic questions anywhere (typed free text or topic buttons) — but never
   // hijack a capture answer (e.g. source "Facebook" contains "book").
   const capturing = ["ask_name","ask_city","ask_source","ask_source_other"].includes(stage);
-  const topic = capturing ? null : topicAnswer(m);
-  if (topic && topic.noFollow) return { stage: "questions", replies: topic.replies,
+  const topic = topicAnswer(m);
+  if (capturing && topic && (msg.includes("?") || /^(how|what|why|when|where|who|can|do|does|is|are)\b/.test(m))) {
+    const reAsk = stage === "ask_name" ? "Now — what's your first name?"
+      : stage === "ask_city" ? "Now — what city are you in?"
+      : "Now — where did you find us?";
+    const btns = stage === "ask_name" ? [B.skip, B.questions]
+      : stage === "ask_city" ? [B.skip, B.questions]
+      : [...SOURCE_BTNS, B.skip, B.questions];
+    return { stage, replies: [...topic.replies, reAsk], buttons: btns };
+  }
+  if (!capturing && topic && topic.noFollow) return { stage: "questions", replies: topic.replies,
     buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet, B.ready])] };
-  if (topic) return afterAnswer(topic.replies, m);
+  if (!capturing && topic) return afterAnswer(topic.replies, m);
 
   // Contextual yes/no — meaning depends on where we are.
-  const yes = /^(yes|yeah|yep|yup|sure|ok|okay|correct|i did|i have|done|👍)\b/.test(m);
+  const yes = /^(yes|yeah|yep|yup|sure|ok|okay|correct|i did|i have|👍)\b/.test(m) || m === 'done' || m === 'done watching';
   const no = /^(no|nope|not really|i haven't|havent|haven't)\b/.test(m);
   if (stage === "welcome" || stage === "not_watched" || stage === "start" || stage === "greeted" || stage === "qualifying") {
     if (yes) return watchedYesOut();
     if (no) return notYetOut();
   }
   if (stage === "pre_checkout") {
-    if (yes || no) return checkout(); // "any questions?" — no = ready; yes handled by questions intent above
+    if (yes) return menu("Of course — what would you like to know before we get your training kit?");
+    if (no) return checkout();
   }
-  if (stage === "questions" && (yes || no)) {
+  if (stage === "questions" && yes) {
     return { stage: "questions", replies: [pick(["Glad that helps! Another question, or are you ready for the checkout link?","Perfect. Want to ask anything else, or shall I drop the checkout link?","Love it. Anything else first, or ready to get your training kit?"])],
       buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
+  }
+  if (stage === "questions" && no) {
+    return menu("No worries — let me do better. Which part should I clarify: how it works, how you earn, cost, or the guarantee? Or type it your way.");
   }
 
   // Capture steps: typed answers advance the flow.
@@ -637,12 +799,13 @@ function flow(msg: string, conv: any): Out {
     return { stage: "ask_city", replies: ["What city are you in?"], buttons: [B.skip, B.questions] };
   }
   if (stage === "ask_source") {
+    if (has("skip")) return { ...preCheckout("All good."), source: "-" };
     if (has("somewhere else", "other")) return { stage: "ask_source_other",
-      replies: ["Where'd you find us? Just type it — Facebook, Google, a friend, wherever."], buttons: [B.skip] };
+      replies: ["Where'd you find us? Just type it — Facebook, Google, a friend, wherever."], buttons: [B.skip, B.questions] };
     const src = ["Jobs/Sales", "Gigs/computer", "domestic", "labor"].find((s) => m.includes(s.toLowerCase()));
     if (src) return { ...preCheckout(), source: "Craigslist " + src };
     if (msg.length >= 2) return { ...preCheckout(), source: msg.slice(0, 60) };
-    return { stage: "ask_source", replies: ["Where did you find us? Tap one, or type it."], buttons: SOURCE_BTNS };
+    return { stage: "ask_source", replies: ["Where did you find us? Tap one, or type it."], buttons: [...SOURCE_BTNS, B.skip, B.questions] };
   }
   if (stage === "ask_source_other") {
     if (has("skip")) return preCheckout("All good.");
@@ -676,7 +839,7 @@ function flow(msg: string, conv: any): Out {
   // Fallback: re-offer the current step's choices, never a dead loop.
   if (stage === "ask_name") return { stage, replies: ["What's your first name? (Or tap a button.)"], buttons: [B.skip, B.questions] };
   if (stage === "ask_city") return { stage, replies: ["What city are you in?"], buttons: [B.skip, B.questions] };
-  if (stage === "ask_source") return { stage, replies: ["Where did you find us?"], buttons: SOURCE_BTNS };
+  if (stage === "ask_source") return { stage, replies: ["Where did you find us?"], buttons: [...SOURCE_BTNS, B.skip, B.questions] };
   if (watched) return menu("Got it. What would you like to do next?");
   return watchedGate("Got it — thanks for that.");
 }
