@@ -271,7 +271,7 @@
       <div class="panel-body">
         <p>Almost every family you know is dealing with this — and almost none of them have ever had it explained. In Step One, you will see <strong>the numbers families never see</strong>, why the balance barely seems to move no matter how faithfully they pay, and why that moment of realization changes everything.</p>
         <p>When people see it clearly for the first time, the conversation changes. <strong>That is the moment you will be trained to create.</strong></p>
-        <a class="playbtn" href="https://mortgagefreemovement.com"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step One</a>
+        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-v6-7f3a9c.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-v6-7f3a9c.mp4" data-title="Step One"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step One</a>
       </div>
     </div>
 
@@ -294,7 +294,7 @@
           <li><span class="pg">Module 5</span><span>Answering the tough questions — calmly, honestly, and without hype.</span></li>
           <li><span class="pg">Module 6</span><span>Building your practice — your daily activity, follow-up, and growing at a pace that fits your life.</span></li>
         </ul>
-        <a class="playbtn" href="https://mortgagefreemovement.com" style="margin-top:26px"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step Two</a>
+        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-v6-7f3a9c.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-v6-7f3a9c.mp4" data-title="Step Two" style="margin-top:26px"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step Two</a>
       </div>
     </div>
   </div>
@@ -500,5 +500,19 @@
 </script>
 <script src="assets/config.js"></script>
 <script src="assets/lead-capture.js"></script>
-<script src="/assets/live-chat.js?v=6" defer></script></body>
+<script src="/assets/live-chat.js?v=6" defer></script><div id="videoModal" style="display:none;position:fixed;inset:0;background:rgba(5,12,24,.92);z-index:9998;align-items:center;justify-content:center;padding:20px">
+<div style="width:min(960px,100%);background:#0a1a2f;border-radius:14px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#f7f3e8;font-weight:700"><span id="videoTitle">Watch</span><button id="videoClose" style="background:none;border:0;color:#fff;font-size:26px;cursor:pointer" aria-label="Close">&times;</button></div>
+<video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;display:block;background:#000"></video>
+<div style="padding:12px 16px;color:#b9c7da;font-size:14px">Watched both in full? Open the live chat and send <strong style="color:#fff">Ready To Go</strong> — Debra will walk you through the next step.</div>
+</div></div>
+<script>
+(function(){var m=document.getElementById('videoModal'),v=document.getElementById('videoPlayer'),ti=document.getElementById('videoTitle');
+document.querySelectorAll('[data-video]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();ti.textContent=a.getAttribute('data-title');v.src=a.getAttribute('data-video');m.style.display='flex';v.play().catch(function(){});});});
+function close(){v.pause();v.removeAttribute('src');v.load();m.style.display='none';}
+document.getElementById('videoClose').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
+</script>
+</body>
 </html>
