@@ -51,10 +51,10 @@
   .playbtn{display:inline-flex;align-items:center;gap:12px;margin-top:28px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:14px 28px 14px 18px;min-height:56px}
   .playbtn .tri{width:34px;height:34px;border-radius:50%;background:#231600;color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:14px;padding-left:3px}
   .playbtn:hover{filter:brightness(1.04)}
-  .hero-video{max-width:760px;margin:26px auto 0;text-align:left}
-  .hero-video video{width:100%;aspect-ratio:16/9;display:block;background:#000;border:1px solid #3a587d;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.34)}
-  .hero-video-meta{display:flex;align-items:center;gap:14px;margin-top:12px;color:#b9c7da;font-size:13px}
-  .hero-video-track{flex:1;height:8px;background:#22344f;border-radius:99px;overflow:hidden}
+  .hero-video,.inline-video{max-width:760px;margin:26px auto 0;text-align:left}
+  .hero-video video,.inline-video video{width:100%;aspect-ratio:16/9;display:block;background:#000;border:1px solid #3a587d;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.34)}
+  .hero-video-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:12px;color:#b9c7da;font-size:13px}
+  .hero-video-track{flex:1 1 160px;height:8px;background:#22344f;border-radius:99px;overflow:hidden}
   .hero-video-track span{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
   .ccbtn{background:#22344f;border:1px solid var(--gold);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:700;font:inherit}
   .bookcap{padding:20px 22px 26px;text-align:center}
@@ -198,9 +198,9 @@
             Your browser does not support embedded video. <a href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v13-cc.mp4">Watch Step One</a>.
           </video>
           <div class="hero-video-meta">
-            <div class="hero-video-track" aria-hidden="true"><span id="heroVideoProgressBar"></span></div>
-            <span id="heroVideoProgressLabel">Step One — watch in full; progress is tracked</span>
-            <button class="ccbtn" id="heroVideoCC" type="button" aria-pressed="true">CC: On</button>
+            <div class="hero-video-track" aria-hidden="true"><span id="heroVideoProgressBar" data-progress-bar></span></div>
+            <span id="heroVideoProgressLabel" data-progress-label data-default-label="Step One — watch in full; progress is tracked">Step One — watch in full; progress is tracked</span>
+            <button class="ccbtn" id="heroVideoCC" data-cc-toggle type="button" aria-pressed="true">CC: On</button>
           </div>
         </div>
       </div>
@@ -273,7 +273,17 @@
       <div class="panel-body">
         <p>Almost every family you know is dealing with this — and almost none of them have ever had it explained. In Step One, you will see <strong>the numbers families never see</strong>, why the balance barely seems to move no matter how faithfully they pay, and why that moment of realization changes everything.</p>
         <p>When people see it clearly for the first time, the conversation changes. <strong>That is the moment you will be trained to create.</strong></p>
-        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v13-cc.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v13-cc.mp4" data-title="Step One" data-video-id="step-one" data-captions="/assets/step-one.vtt"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step One</a>
+        <div class="inline-video">
+          <video controls playsinline preload="metadata" aria-label="Step One video" data-inline-video-id="step-one" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v13-cc.mp4">
+            <track kind="captions" label="English" srclang="en" src="/assets/step-one.vtt" default>
+            Your browser does not support embedded video. <a href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v13-cc.mp4">Watch Step One</a>.
+          </video>
+          <div class="hero-video-meta">
+            <div class="hero-video-track" aria-hidden="true"><span data-progress-bar></span></div>
+            <span data-progress-label data-default-label="Step One — watch in full; progress is tracked">Step One — watch in full; progress is tracked</span>
+            <button class="ccbtn" data-cc-toggle type="button" aria-pressed="true">CC: On</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -296,7 +306,17 @@
           <li><span class="pg">Module 5</span><span>Answering the tough questions — calmly, honestly, and without hype.</span></li>
           <li><span class="pg">Module 6</span><span>Building your practice — your daily activity, follow-up, and growing at a pace that fits your life.</span></li>
         </ul>
-        <a class="playbtn" href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v12-cc.mp4" data-video="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v12-cc.mp4" data-title="Step Two" data-video-id="step-two" data-captions="/assets/step-two.vtt" style="margin-top:26px"><span class="tri" aria-hidden="true">&#9654;</span> Watch Step Two</a>
+        <div class="inline-video">
+          <video controls playsinline preload="metadata" aria-label="Step Two video" data-inline-video-id="step-two" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v12-cc.mp4">
+            <track kind="captions" label="English" srclang="en" src="/assets/step-two.vtt" default>
+            Your browser does not support embedded video. <a href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v12-cc.mp4">Watch Step Two</a>.
+          </video>
+          <div class="hero-video-meta">
+            <div class="hero-video-track" aria-hidden="true"><span data-progress-bar></span></div>
+            <span data-progress-label data-default-label="Step Two — watch in full; progress is tracked">Step Two — watch in full; progress is tracked</span>
+            <button class="ccbtn" data-cc-toggle type="button" aria-pressed="true">CC: On</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -473,12 +493,6 @@
 </script>
 <script src="assets/config.js"></script>
 <script src="assets/lead-capture.js"></script>
-<script src="/assets/live-chat.js?v=13" defer></script><div id="videoModal" style="display:none;position:fixed;inset:0;background:rgba(5,12,24,.92);z-index:9998;align-items:center;justify-content:center;padding:20px">
-<div style="width:min(960px,100%);background:#0a1a2f;border-radius:14px;overflow:hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#f7f3e8;font-weight:700"><span id="videoTitle">Watch</span><button id="videoCC" style="background:#22344f;border:1px solid #c49a2c;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:700;margin-left:auto;margin-right:12px" aria-pressed="true">CC: On</button><button id="videoClose" style="background:none;border:0;color:#fff;font-size:26px;cursor:pointer" aria-label="Close">&times;</button></div>
-<video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;display:block;background:#000"></video>
-<div style="padding:12px 16px 4px"><div style="height:8px;background:#22344f;border-radius:99px;overflow:hidden"><div id="videoProgressBar" style="height:100%;width:0;background:#c49a2c;transition:width .4s"></div></div><div id="videoProgressLabel" style="color:#b9c7da;font-size:13px;margin-top:7px">Watch in full — your progress is tracked</div></div><div style="padding:8px 16px 12px;color:#b9c7da;font-size:14px">Watched both in full? <a href="/checkout.html" style="color:#fff;font-weight:800">Click here to get started</a> — or open the live chat and ask Debra your questions, then decide.</div>
-</div></div>
-<script src="/assets/video-tracker.js?v=3" defer></script>
+<script src="/assets/live-chat.js?v=13" defer></script><script src="/assets/video-tracker.js?v=4" defer></script>
 </body>
 </html>

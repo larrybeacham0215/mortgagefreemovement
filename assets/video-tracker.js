@@ -7,28 +7,38 @@
  var modal=document.getElementById("videoModal");
  var modalVideo=document.getElementById("videoPlayer");
  var modalTitle=document.getElementById("videoTitle");
- var heroVideo=document.getElementById("heroVideoPlayer");
  var states=[];
 
- function makeState(video,bar,label){
+ function makeState(video,bar,label,id){
    if(!video)return null;
-   var state={video:video,bar:bar||null,label:label||null,id:null,percent:0,
+   var state={video:video,bar:bar||null,label:label||null,id:id||null,percent:0,
      maxContiguous:0,completed:false,lastSent:0,seekGuard:false,baselineDone:false,resumeDone:false};
    states.push(state);
    return state;
  }
+ // Embedded inline players (hero Step One, lower Step One, Step Two).
+ var inlineStates=[];
+ document.querySelectorAll("video[data-inline-video-id]").forEach(function(video){
+   var wrap=video.closest(".inline-video,.hero-video")||video.parentElement;
+   var state=makeState(video,
+     wrap?wrap.querySelector("[data-progress-bar]"):null,
+     wrap?wrap.querySelector("[data-progress-label]"):null,
+     video.getAttribute("data-inline-video-id"));
+   if(state)inlineStates.push(state);
+ });
+ // Modal player remains only where a page still provides one (gamified preview).
  var modalState=makeState(modalVideo,document.getElementById("videoProgressBar"),
    document.getElementById("videoProgressLabel"));
- var heroState=makeState(heroVideo,document.getElementById("heroVideoProgressBar"),
-   document.getElementById("heroVideoProgressLabel"));
- if(heroState)heroState.id=heroVideo.getAttribute("data-inline-video-id")||"step-one";
 
  function render(state){
    if(!state)return;
    if(state.bar)state.bar.style.width=Math.min(100,state.percent)+"%";
-   if(state.label)state.label.textContent=state.completed?("✓ Completed — "+state.percent+"% watched")
-     :(state.percent>0?state.percent+"% watched — watch in full to complete"
-       :(state===heroState?"Step One — watch in full; progress is tracked":"Watch in full — your progress is tracked"));
+   if(state.label){
+     var fallback=state.label.getAttribute("data-default-label")||
+       "Watch in full — your progress is tracked";
+     state.label.textContent=state.completed?("✓ Completed — "+state.percent+"% watched")
+       :(state.percent>0?state.percent+"% watched — watch in full to complete":fallback);
+   }
  }
  function applyResult(state,j){
    if(state&&j&&j.ok){
@@ -36,7 +46,7 @@
      state.maxContiguous=j.max_contiguous_seconds||0;
      state.completed=!!j.completed;
      render(state);
-     // Keep the inline Step One and modal Step One displays in sync.
+     // Duplicate inline Step One players (hero + lower section) stay in sync.
      states.forEach(function(other){
        if(other!==state&&other.id&&other.id===state.id){
          other.percent=state.percent;other.maxContiguous=state.maxContiguous;
@@ -65,6 +75,12 @@
    if(!state)return;
    var v=state.video;
    v.addEventListener("play",function(){
+     // Only one embedded player sounds at a time.
+     states.forEach(function(other){
+       if(other!==state&&!other.video.paused){
+         other.video.pause();post(other,"heartbeat");
+       }
+     });
      if(!state.baselineDone){
        state.baselineDone=true;
        post(state,"status").then(function(j){resume(state,j);post(state,"baseline");});
@@ -90,12 +106,12 @@
      v.addEventListener(ev,function(){post(state,"heartbeat");});
    });
  }
- attach(modalState);
- attach(heroState);
+ states.forEach(attach);
 
- // Toggleable captions, shared preference across inline + modal players.
- var ccButtons=[document.getElementById("videoCC"),document.getElementById("heroVideoCC")]
-   .filter(Boolean);
+ // Toggleable captions, shared preference across every player.
+ var ccButtons=Array.prototype.slice.call(document.querySelectorAll("[data-cc-toggle]"));
+ var modalCC=document.getElementById("videoCC");
+ if(modalCC&&ccButtons.indexOf(modalCC)===-1)ccButtons.push(modalCC);
  function ccOff(){return localStorage.getItem("mfm_cc")==="off";}
  function applyCC(){
    states.forEach(function(state){
@@ -112,25 +128,27 @@
      applyCC();
    });
  });
- if(heroVideo){
-   var heroTrack=heroVideo.querySelector("track");
-   if(heroTrack)heroTrack.addEventListener("load",applyCC);
-   setTimeout(applyCC,300);
-   // Show existing Step One progress/resume point at the top without autoplay or scrolling.
-   post(heroState,"status").then(function(j){
-     if(heroVideo.readyState>=1)resume(heroState,j);
-     else heroVideo.addEventListener("loadedmetadata",function(){resume(heroState,j);},{once:true});
+ inlineStates.forEach(function(state){
+   var track=state.video.querySelector("track");
+   if(track)track.addEventListener("load",applyCC);
+   render(state);
+   // Existing progress/resume point, without autoplay or scrolling.
+   post(state,"status").then(function(j){
+     if(state.video.readyState>=1)resume(state,j);
+     else state.video.addEventListener("loadedmetadata",function(){resume(state,j);},{once:true});
    });
- }
+ });
+ setTimeout(applyCC,300);
  applyCC();
 
- // Modal triggers play in place over the current page; they never follow an
- // in-page anchor or scroll the visitor down to the two-step section.
+ // Legacy modal triggers (gamified preview only; main page is fully inline).
  if(modal&&modalVideo&&modalState){
    document.querySelectorAll("[data-video]").forEach(function(a){
      a.addEventListener("click",function(e){
        e.preventDefault();
-       if(heroVideo&&!heroVideo.paused){heroVideo.pause();post(heroState,"heartbeat");}
+       inlineStates.forEach(function(state){
+         if(!state.video.paused){state.video.pause();post(state,"heartbeat");}
+       });
        modalState.id=a.getAttribute("data-video-id")||
          (a.getAttribute("data-title")==="Step Two"?"step-two":"step-one");
        modalState.percent=0;modalState.maxContiguous=0;modalState.completed=false;
@@ -173,7 +191,7 @@
  }
 
  window.MFMVideoProgress={status:function(id){
-   var state=states.filter(function(s){return s.id===id;})[0]||modalState||heroState;
+   var state=states.filter(function(s){return s.id===id;})[0]||inlineStates[0]||modalState;
    if(state&&id)state.id=id;
    return post(state,"status");
  }};
