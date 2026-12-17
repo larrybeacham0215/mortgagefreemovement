@@ -513,10 +513,8 @@ Deno.serve(async (req) => {
   };
 
   // A lesson can only be marked complete once the tracker confirms this
-  // member actually watched its video in full (>=95%). The agency lesson
-  // is exempt only until its video is mapped in the player; the client
-  // still locks its button whenever a video exists.
-  const NO_VIDEO_LESSONS = new Set(["lesson-orientation-agency"]);
+  // member actually watched its video in full (>=95%).
+  const NO_VIDEO_LESSONS = new Set<string>([]);
   const watchedComplete = async (ids: string[]) => {
     const need = ids.filter((id) => !NO_VIDEO_LESSONS.has(id));
     if (!need.length) return true;
