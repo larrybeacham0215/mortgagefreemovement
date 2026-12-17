@@ -1,4 +1,4 @@
-// Creates a Stripe Checkout session for Remote MPA Certification Training + Launch Kit ($100 one-time).
+// Creates a Stripe Checkout session for Remote MPS Certification Training + Launch Kit ($100 one-time).
 // Uses the existing app_config Stripe plumbing (STRIPE_SECRET_KEY / STRIPE_ENABLED).
 // If STRIPE_TEST_SECRET_KEY is later added to app_config, {mode:"test"} creates a
 // test-mode session instead; without it, test mode is refused (no live charge is
@@ -9,7 +9,7 @@ import { cfg } from "../_shared/config.ts";
 
 const JOIN = "https://join.mortgagefreemovement.com";
 const PRICE_CENTS = 10000;
-const PRODUCT = "Remote MPA Certification Training + Launch Kit";
+const PRODUCT = "Remote MPS Certification Training + Launch Kit";
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");

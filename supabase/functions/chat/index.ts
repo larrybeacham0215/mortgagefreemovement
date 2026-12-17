@@ -218,7 +218,7 @@ const QA_BANK: QA[] = [
   id: 10,
   patterns: [/how much (is it|does it cost|do i pay)/i, /what('s| is) the (price|cost)/i, /(what|how much|total|training|course|program|it|this).{0,20}\b(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /^\s*(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /\$100\b/i, /what do i pay/i],
   replies: [
-   "Remote MPA Certification Training + Launch Kit is $100, one-time. That's the training price to get started. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place — unless you choose the optional $67 agency setup where we build everything for you.",
+   "Remote MPS Certification Training + Launch Kit is $100, one-time. That's the training price to get started. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place — unless you choose the optional $67 agency setup where we build everything for you.",
    "Checkout is through Stripe, so your card details go to Stripe — never to us or this chat."
   ],
   noFollow: false
@@ -227,7 +227,7 @@ const QA_BANK: QA[] = [
   id: 1,
   patterns: [/\bscam\b/i, /\blegit(imate)?\b/i, /is (this|it) real\b/i, /real (company|business|training)/i, /\btrust (you|this|it|larry|the company)\b/i, /can i trust/i, /\btrustworthy\b/i],
   replies: [
-   "No — and I'm glad you asked straight out. 😊 This is Mortgage Free Movement, run by Larry Beacham through Beacham Enterprises here in Odessa, Florida. What you're buying is real training: the Remote MPA Certification Training + Launch Kit for $100 one-time, with a written guarantee — complete the training, put it to work for 90 days with documented effort, and if you haven't earned income from it, you can request a full refund within 12 months. What I won't do is promise you'll make money, because nobody honest can. Your results depend on your effort and how well you follow the training. That's exactly why the guarantee is there — so you're not taking Larry's word for it, you're protected while you prove it to yourself. Sound fair?"
+   "No — and I'm glad you asked straight out. 😊 This is Mortgage Free Movement, run by Larry Beacham through Beacham Enterprises here in Odessa, Florida. What you're buying is real training: the Remote MPS Certification Training + Launch Kit for $100 one-time, with a written guarantee — complete the training, put it to work for 90 days with documented effort, and if you haven't earned income from it, you can request a full refund within 12 months. What I won't do is promise you'll make money, because nobody honest can. Your results depend on your effort and how well you follow the training. That's exactly why the guarantee is there — so you're not taking Larry's word for it, you're protected while you prove it to yourself. Sound fair?"
   ],
   noFollow: true
  },
@@ -474,7 +474,7 @@ const QA_BANK: QA[] = [
   id: 56,
   patterns: [/certificate/i, /certified/i, /certification/i],
   replies: [
-   "The training is Remote MPA Certification Training + Launch Kit — you work through Modules 0–9 with completion checklists as you go, and the final module covers your completion record, which is also what you'd use for the guarantee documentation.",
+   "The training is Remote MPS Certification Training + Launch Kit — you work through Modules 0–9 with completion checklists as you go, and the final module covers your completion record, which is also what you'd use for the guarantee documentation.",
    "Your role after training is educator/connector — no license is required for that role, and the training covers the boundaries clearly."
   ],
   noFollow: false
@@ -492,7 +492,7 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/what do i get/i, /what'?s included/i, /what is included/i, /whats included/i, /^\s*included\s*\??\s*$/i, /course include/i, /\bmodules\b/i, /training include/i, /what (do i|will i) learn/i],
   replies: [
-   "You get Remote MPA Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus conversation guides, checklists, and community support. If you'd rather we build everything for you, the optional agency setup is $67 one-time.",
+   "You get Remote MPS Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus conversation guides, checklists, and community support. If you'd rather we build everything for you, the optional agency setup is $67 one-time.",
    "One-time $100, with the conditional guarantee I can walk you through."
   ],
   noFollow: false
@@ -567,7 +567,7 @@ function flow(msg: string, conv: any): Out {
   });
   const checkout = (): Out => ({
     stage: "checkout_sent",
-    replies: [`Here's your enrollment link${first} — Remote MPA Certification Training + Launch Kit, $100 one-time:`, CHECKOUT,
+    replies: [`Here's your enrollment link${first} — Remote MPS Certification Training + Launch Kit, $100 one-time:`, CHECKOUT,
       "After checkout you'll land on a congratulations page with your login steps, and a welcome email with set-password access. I'll be with you every step of the way — and once you get to that congratulations page, I'll be right there to assist if you have any issues. 😊"],
     buttons: [{ label: "🔗 Open checkout", value: "Open checkout", action: "url", url: CHECKOUT }, B.questions],
   });
@@ -880,7 +880,7 @@ const MODULES: Record<string, string> = {
 function memberGreeting(pageKind: string, conv: any): Out {
   const first = conv.name && conv.name !== "-" ? " " + String(conv.name).split(" ")[0] : "";
   if (pageKind === "success") return { stage: "member_home",
-    replies: [`🎉 Congratulations${first} — you're in! I'm Debra. Welcome to Remote MPA Certification Training + Launch Kit — I'll be with you every step of the way. 😊`,
+    replies: [`🎉 Congratulations${first} — you're in! I'm Debra. Welcome to Remote MPS Certification Training + Launch Kit — I'll be with you every step of the way. 😊`,
       "Here's your path: 1️⃣ check your email for the set-password link, 2️⃣ set your password, 3️⃣ open your course, 4️⃣ start Module 0, Lesson 1. Tap a button and I'll walk you through any step."],
     buttons: MEMBER_BTNS };
   return { stage: "member_home",
@@ -1127,7 +1127,7 @@ Deno.serve(async (req) => {
   }
   const finalEmail = (updates.email as string) || conv.email || "";
   if (finalEmail && email) {
-    const tags = member ? ["mfm-chat", "mfm-member"] : ["mfm-chat", "remote-mpa-prospect"];
+    const tags = member ? ["mfm-chat", "mfm-member"] : ["mfm-chat", "remote-mps-prospect"];
     const { data: existing } = await client.from("leads").select("*").eq("email", finalEmail).maybeSingle();
     const rec = { email: finalEmail, first_name: (updates.name as string) || conv.name || existing?.first_name || null,
       source: existing?.source || "chat", page: page || SITE, tags: Array.from(new Set([...(existing?.tags ?? []), ...tags])),

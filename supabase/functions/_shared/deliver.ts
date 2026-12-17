@@ -88,7 +88,7 @@ export function remoteMpaCourseEmail(firstName: string, setPasswordUrl?: string)
     : `<p>To open your course, go to <a href="${courseUrl}">${courseUrl}</a> and create your account (or sign in if you already have one) using <strong>the same email address you used at checkout</strong>. Your access is tied to that email.</p>${button("Open your course", courseUrl)}`;
   return shell(`
     <p>Hi ${hi(firstName)},</p>
-    <p>Welcome to <strong>Remote MPA Certification Training + Launch Kit</strong>. Your enrollment is confirmed and your course access is active.</p>
+    <p>Welcome to <strong>Remote MPS Certification Training + Launch Kit</strong>. Your enrollment is confirmed and your course access is active.</p>
     <p><strong>4 simple steps:</strong> (1) You're reading the welcome email — keep it. (2) Set your password with the link below (or create your account at the course login with the same email you used at checkout). (3) Log in to your course, Modules 0–9. (4) Start Module 0, Lesson 1 — the Done For You offer — before any setup lesson. Need help? Use live chat on join.mortgagefreemovement.com or reply to this email.</p>
     ${action}
     <p>Start with Module 0, work in order, and check off each module as you finish it — your completion checklist is how we track your progress for the guarantee below.</p>
@@ -99,5 +99,5 @@ export function remoteMpaCourseEmail(firstName: string, setPasswordUrl?: string)
 }
 
 export function sendRemoteMpaCourse(to: string, firstName: string, setPasswordUrl?: string) {
-  return sendEmail(to, "Welcome to Remote MPA Certification Training + Launch Kit — your course is open", remoteMpaCourseEmail(firstName, setPasswordUrl));
+  return sendEmail(to, "Welcome to Remote MPS Certification Training + Launch Kit — your course is open", remoteMpaCourseEmail(firstName, setPasswordUrl));
 }

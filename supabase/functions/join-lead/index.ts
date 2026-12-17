@@ -1,11 +1,11 @@
-// Form intake for join.mortgagefreemovement.com (Remote MPA prospect funnel).
+// Form intake for join.mortgagefreemovement.com (Remote MPS prospect funnel).
 // Mirrors the calculator `lead` function pattern: rate limit, upsert into
 // public.leads, add Brevo contact to the Mortgage Free Movement Leads list.
 // Deploy: supabase functions deploy join-lead --no-verify-jwt
 import { addBrevoContact, sendEmail } from "../_shared/brevo.ts";
 import { clean, cors, db, EMAIL_RE, esc, hashIp, json, POSTAL_ADDRESS } from "../_shared/http.ts";
 
-const TAGS = ["mfm-join", "remote-mpa-prospect"];
+const TAGS = ["mfm-join", "remote-mps-prospect"];
 const BREVO_LIST_ID = 6; // "Mortgage Free Movement Leads"
 
 Deno.serve(async (req) => {
