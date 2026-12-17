@@ -165,7 +165,7 @@ const QA_BANK: QA[] = [
   patterns: [/\bmlm\b/i, /pyramid/i, /\brecruit/i, /\bdownline\b/i, /network marketing/i],
   replies: [
    "No — there's no downline and your income isn't built on recruiting. You earn from your own front-end sales (keep 100% of add-on/upsell sale prices) and $1,000 per homeowner who enrolls through the back-end partner, paid weekly.",
-   "If you later share the training, that's your choice under the resell terms — not a recruiting structure."
+   "The MPS training itself is not yours to resell or share; your resell rights cover the book, add-on, and homeowner companion-course upsell."
   ],
   noFollow: false
  },
@@ -1053,7 +1053,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.progress, MB.openCourse]);
   }
   if (has("resell", "rights", "sell the course", "sell the book")) {
-    return home(["Your resell rights are spelled out in Lesson 0.8: you may resell the book, add-on, and course through your own Stripe and keep 100% of front-end sale prices, with the required disclaimers, no endorsement or income-guarantee claims, and no sublicensing or free giveaways. The final legal terms in the lesson govern.",
+    return home(["Your resell rights are spelled out in Lesson 0.8: you may resell the book, add-on, and homeowner companion-course upsell through your own Stripe — not the Remote MPS training course and keep 100% of front-end sale prices, with the required disclaimers, no endorsement or income-guarantee claims, and no sublicensing or free giveaways. The final legal terms in the lesson govern.",
       "Want me to point you to the setup module next?"], [MB.openCourse]);
   }
   if (has("homeowner", "handoff", "hand off", "enroll a homeowner", "qualify")) {
