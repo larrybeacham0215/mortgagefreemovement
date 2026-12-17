@@ -103,7 +103,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  document.getElementById('signup').onclick=async function(){
    var email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
    if(!email||pw.length<8)return show('Enter your checkout email and a password of at least 8 characters, then tap Create account.');
-   var r=await auth('/auth/v1/signup',{email:email,password:pw});
+   var r=await auth('/auth/v1/signup',{email:email,password:pw,options:{email_redirect_to:'https://join.mortgagefreemovement.com/course/'}});
    if(r.ok&&r.data.access_token){saveSession(r.data);show('Account created. Loading your course…');loadCourse();}
    else if(r.ok)show('Account created. Check your inbox to confirm your email, then sign in here.');
    else show(r.data.error_description||r.data.msg||'Could not create your account. If you already have one, sign in instead.');
@@ -111,7 +111,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  document.getElementById('forgot').onclick=async function(){
    var email=document.getElementById('email').value.trim();
    if(!email)return show('Enter your email above first, then tap Forgot password.');
-   await auth('/auth/v1/recover',{email:email});
+   await auth('/auth/v1/recover?redirect_to='+encodeURIComponent('https://join.mortgagefreemovement.com/course/'),{email:email});
    show('If an account exists for that email, a password-reset link is on its way.');
  };
  document.getElementById('savepw').onclick=async function(){
