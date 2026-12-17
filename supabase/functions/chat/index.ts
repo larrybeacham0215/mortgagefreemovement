@@ -868,7 +868,7 @@ const MODULES: Record<string, string> = {
   "4": "Module 4 — Lead Generation I: sphere and social content.",
   "5": "Module 5 — Lead Generation II: partners and outreach.",
   "6": "Module 6 — Capture and nurture: the follow-up machine, including the email sequence.",
-  "7": "Module 7 — Conversations: discovery, objections, and the homeowner handoff (with consent and compensation disclosure).",
+  "7": "Module 7 — Your RYU Partner Back Office (Trackdesk): Dashboard, Affiliates, Offers, Reports, Tools, Marketplace, Integrations, Walkthrough Steps 1–2, and Settings — including which sections are unused.",
   "8": "Module 8 — The operating system: numbers and weekly rhythm, including tracking sales and enrollments.",
   "9": "Module 9 — Completion: checklist, certification steps, and documenting your 90 days of activity for the guarantee.",
 };
@@ -1057,8 +1057,8 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       "Want me to point you to the setup module next?"], [MB.openCourse]);
   }
   if (has("homeowner", "handoff", "hand off", "enroll a homeowner", "qualify")) {
-    return home(["That's Module 7: discovery conversations, qualifying with consent, disclosing compensation, and handing qualified homeowners into our partner's enrollment process — you're the educator/connector, never the lender or advisor.",
-      "Work Modules 4–6 first so you have conversations to hand off. Where are you in the training?"], [MB.openCourse, MB.progress]);
+    return home(["That's Module 7, your RYU partner back office in Trackdesk: Dashboard for alerts and pending setup, Offers for your exact tracking link, Reports for clicks/conversions/reconciliation, and Settings for billing, payment, alerts, and security. Marketplace and Integrations are unused, Tools is mostly unused, and Affiliates is only for sub-affiliates if enabled.",
+      "You stay faceless — homeowners go through your link and the partner's specialists handle every conversation. Where are you in the training?"], [MB.openCourse, MB.progress]);
   }
   const yes = /^(yes|yeah|yep|sure|ok|okay|correct|👍)\b/.test(m);
   const no = /^(no|nope|not really)\b/.test(m);
