@@ -880,7 +880,7 @@ const MODULES: Record<string, string> = {
 function memberGreeting(pageKind: string, conv: any): Out {
   const first = conv.name && conv.name !== "-" ? " " + String(conv.name).split(" ")[0] : "";
   if (pageKind === "success") return { stage: "member_home",
-    replies: [`🎉 Congratulations${first} — you're in! I'm Debra. Welcome to Remote MPS Certification Training + Launch Kit — I'll be with you every step of the way. 😊`,
+    replies: [`🎉 Congratulations${first} — you're in! Welcome to Remote MPS Certification Training + Launch Kit — I'll be with you every step of the way. 😊`,
       "Here's your path: 1️⃣ check your email for the set-password link, 2️⃣ set your password, 3️⃣ open your course, 4️⃣ start Module 0, Lesson 1. Tap a button and I'll walk you through any step."],
     buttons: MEMBER_BTNS };
   return { stage: "member_home",

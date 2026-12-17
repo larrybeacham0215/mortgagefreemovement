@@ -1,6 +1,6 @@
 (function(){
  if(window.__mfmChat)return; window.__mfmChat=true;
- var VERSION="11";
+ var VERSION="12";
  var PAGEKIND=/checkout-success/.test(location.pathname)?"success":(/^\/course(\/|$)/.test(location.pathname)?"course":"");
  var MEMBER=PAGEKIND!==""||window.MFM_CHAT_MODE==="member";
  var HK=HK+(MEMBER?"_member":""),BK=BK+(MEMBER?"_member":"");
@@ -31,7 +31,7 @@
  var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  var btn=document.createElement("button");btn.id="mfm-chat-btn";btn.innerHTML='<img src="'+AVATAR+'" alt="'+(MEMBER?'Debra':'Debra, Larry\'s assistant')+'"> Live Chat';document.body.appendChild(btn);
  var teaser=document.createElement("div");teaser.id="mfm-teaser";teaser.setAttribute("role","button");teaser.setAttribute("aria-label","Open live chat");
- teaser.innerHTML='<button id="mfm-teaser-x" aria-label="Dismiss">✕</button><img src="'+AVATAR+'" alt="Debra"><div>'+(PAGEKIND==='success'?'<b>🎉 Congratulations — you\'re in!</b><span>I\'m Debra. Welcome! Tap me and I\'ll walk you through your first steps.</span>':MEMBER?'<b>Hi, I\'m Debra 👋</b><span>Member support — need help with your training?</span>':'<b>Hi, I\'m Debra 👋</b><span>Larry\'s assistant — questions about getting started?</span>')+'</div>';
+ teaser.innerHTML='<button id="mfm-teaser-x" aria-label="Dismiss">✕</button><img src="'+AVATAR+'" alt="Debra"><div>'+(PAGEKIND==='success'?'<b>🎉 Congratulations — you\'re in!</b><span>Welcome! Tap me and I\'ll walk you through your first steps.</span>':MEMBER?'<b>Hi, I\'m Debra 👋</b><span>Member support — need help with your training?</span>':'<b>Hi, I\'m Debra 👋</b><span>Larry\'s assistant — questions about getting started?</span>')+'</div>';
  if(PAGEKIND==='success'){teaser.style.maxWidth='min(340px,calc(100vw - 40px))';teaser.style.border='2px solid #c49a2c';teaser.style.padding='16px 38px 16px 16px';}
  document.body.appendChild(teaser);
  var box=document.createElement("div");box.id="mfm-chat";box.setAttribute("role","dialog");box.setAttribute("aria-label","Mortgage Free Movement live chat");
@@ -96,7 +96,7 @@
  async function start(reset){
    if(busy)return;busy=true;started=true;
    try{await deliver(await post({action:"start",reset:!!reset}));}
-   catch(e){if(MEMBER){add(PAGEKIND==='success'?"🎉 Congratulations — you're in! I'm Debra. Welcome! Check your email for the set-password link, then open your course and start Module 0, Lesson 1.":"Welcome 👋 I'm Debra — member support here. What do you need help with?",false);
+   catch(e){if(MEMBER){add(PAGEKIND==='success'?"🎉 Congratulations — you're in! Welcome! Check your email for the set-password link, then open your course and start Module 0, Lesson 1.":"Welcome 👋 I'm Debra — member support here. What do you need help with?",false);
      setButtons([{label:"🔑 Set my password",value:"How do I set my password?"},{label:"🎓 Open my course",value:"Open my course",action:"url",url:"https://join.mortgagefreemovement.com/course/"},{label:"🚀 Start Module 0",value:"Where do I start? Module 0"},{label:"🆘 Tech help",value:"I need tech help"}]);}
      else{add("Hey 👋 I'm Debra, Larry's assistant. Have you watched Step One and Step Two in full?",false);
      setButtons([{label:"✅ Yes, watched both",value:"Yes, I watched both in full"},{label:"▶️ Not yet",value:"Not yet"},{label:"❓ I have questions",value:"I have questions"}]);}}
