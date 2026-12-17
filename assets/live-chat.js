@@ -96,8 +96,8 @@
  async function start(reset){
    if(busy)return;busy=true;started=true;
    try{await deliver(await post({action:"start",reset:!!reset}));}
-   catch(e){if(MEMBER){add(PAGEKIND==='success'?"🎉 Congratulations — you're in! Welcome! Check your email for the set-password link, then open your course and start Module 0, Lesson 1.":"Welcome 👋 I'm Debra — member support here. What do you need help with?",false);
-     setButtons([{label:"🔑 Set my password",value:"How do I set my password?"},{label:"🎓 Open my course",value:"Open my course",action:"url",url:"https://join.mortgagefreemovement.com/course/"},{label:"🚀 Start Module 0",value:"Where do I start? Module 0"},{label:"🆘 Tech help",value:"I need tech help"}]);}
+   catch(e){if(MEMBER){add(PAGEKIND==='success'?"🎉 Congratulations — you're in! Welcome! Check your email for the set-password link, then open your course and start Orientation.":"Welcome 👋 I'm Debra — member support here. What do you need help with?",false);
+     setButtons([{label:"🔑 Set my password",value:"How do I set my password?"},{label:"🎓 Open my course",value:"Open my course",action:"url",url:"https://join.mortgagefreemovement.com/course/"},{label:"🚀 Start Orientation",value:"Where do I start? Orientation"},{label:"🆘 Tech help",value:"I need tech help"}]);}
      else{add("Hey 👋 I'm Debra, Larry's assistant. Questions before you decide — or ready to get started?",false);
      setButtons([{label:"❓ I have questions",value:"I have questions"},{label:"💡 How does it work?",value:"How does it work?"},{label:"✅ I'm ready — checkout",value:"I'm ready, send checkout"}]);}}
    busy=false;

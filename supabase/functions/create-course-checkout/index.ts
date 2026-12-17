@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
     "line_items[0][price_data][unit_amount]": String(amountCents),
     ...(discount ? { "metadata[coupon]": coupon, "metadata[discount_cents]": String(discount) } : {}),
     "line_items[0][price_data][product_data][name]": PRODUCT,
-    "line_items[0][price_data][product_data][description]": "One-time enrollment. Modules 0-9, completion checklist, and course login by email.",
+    "line_items[0][price_data][product_data][description]": "One-time enrollment. Orientation + Modules 1-9, completion checklist, and course login by email.",
   };
 
   if (body.dry_run === true) {
