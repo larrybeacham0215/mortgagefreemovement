@@ -155,7 +155,7 @@ const QA_BANK: QA[] = [
   id: 33,
   patterns: [/after i pay/i, /get access/i, /get my login/i, /course live/i, /how fast can i start/i, /what happens.*checkout/i],
   replies: [
-   "Right after checkout you land on a congratulations page with your login steps, and a welcome email arrives with set-password access to the course. You can start Module 0 immediately.",
+   "Right after checkout you land on a congratulations page with your login steps, and a welcome email arrives with set-password access to the course. You can start with Orientation immediately.",
    "I'll be with you every step of the way — and once you get to that congratulations page, I'll be right there to assist if you have any issues. 😊"
   ],
   noFollow: false
@@ -382,7 +382,7 @@ const QA_BANK: QA[] = [
   id: 39,
   patterns: [/watch the videos/i, /skip the videos/i, /how long are (the )?videos/i, /videos? how long/i, /where are (the )?(step|videos)/i, /video length/i, /why watch/i, /send (me )?(the )?videos/i],
   replies: [
-   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full — they reveal the full picture so your decision is informed. Then click the button on the page to get started, or ask me your questions here first. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v10-da0525.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v10-a6e2dd.mp4",
+   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full — they reveal the full picture so your decision is informed. Then click the button on the page to get started, or ask me your questions here first. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v11-c7b961.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v10-a6e2dd.mp4",
    "Questions while you watch? I'm right here."
   ],
   noFollow: false
@@ -446,7 +446,7 @@ const QA_BANK: QA[] = [
   id: 53,
   patterns: [/agency setup/i, /done[- ]for[- ]you/i, /build (it|everything|the site|my site) for me/i, /can you build/i, /setup (cost|price|fee)/i, /\$67\b/i, /build everything/i],
   replies: [
-   "That's covered inside the training in Module 0, Lesson 1, right after you enroll.",
+   "That's covered inside the training in Orientation, right after you enroll.",
    "We show you how to set all of this up in your training, and the system setup is free — so you'll have a free site in place. You own your accounts."
   ],
   noFollow: false
@@ -473,7 +473,7 @@ const QA_BANK: QA[] = [
   id: 56,
   patterns: [/certificate/i, /certified/i, /certification/i],
   replies: [
-   "The training is Remote MPS Certification Training + Launch Kit — you work through Modules 0–9 with completion checklists as you go, and the final module covers your completion record, which is also what you'd use for the guarantee documentation.",
+   "The training is Remote MPS Certification Training + Launch Kit — you work through Orientation + Modules 1–9 with completion checklists as you go, and the final module covers your completion record, which is also what you'd use for the guarantee documentation.",
    "Your role after training is educator/connector — no license is required for that role, and the training covers the boundaries clearly."
   ],
   noFollow: false
@@ -491,7 +491,7 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/what do i get/i, /what'?s included/i, /what is included/i, /whats included/i, /^\s*included\s*\??\s*$/i, /course include/i, /\bmodules\b/i, /training include/i, /what (do i|will i) learn/i],
   replies: [
-   "You get Remote MPS Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus positioning guides, checklists, and community support.",
+   "You get Remote MPS Certification Training + Launch Kit: Orientation + Modules 1–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus positioning guides, checklists, and community support.",
    "One-time $100, with the conditional guarantee I can walk you through."
   ],
   noFollow: false
@@ -844,7 +844,7 @@ const COURSE = "https://join.mortgagefreemovement.com/course/";
 const MB = {
   setPassword: { label: "🔑 Set my password", value: "How do I set my password?" },
   openCourse: { label: "🎓 Open my course", value: "Open my course", action: "url", url: COURSE },
-  module0: { label: "🚀 Start Module 0", value: "Where do I start? Module 0" },
+  module0: { label: "🚀 Start Orientation", value: "Where do I start? Orientation" },
   progress: { label: "🧭 My progress / next step", value: "What's my next step and how is progress tracked?" },
   tech: { label: "🆘 Tech help", value: "I need tech help" },
   another: { label: "❓ Another question", value: "Another question" },
@@ -861,7 +861,7 @@ const MB = {
 };
 const MEMBER_BTNS: Btn[] = [MB.setPassword, MB.openCourse, MB.module0, MB.progress, MB.tech];
 const MODULES: Record<string, string> = {
-  "0": "Module 0 — Orientation: You Are Opening a Business. Start with Lesson 1 before any setup lesson.",
+  "0": "Orientation — You Are Opening a Business. Start with the Welcome tour, then the Done For You decision, before any setup lesson.",
   "1": "Module 1 — Foundations: the homeowner problem and your lane as an educator/connector (not a lender or advisor).",
   "2": "Module 2 — Positioning: niche, avatar, and personal brand.",
   "3": "Module 3 — Build your book site with Muse/Ace: the offer, front-end funnel, and Launch Kit setup step by step. Setup is free.",
@@ -877,11 +877,11 @@ function memberGreeting(pageKind: string, conv: any): Out {
   const first = conv.name && conv.name !== "-" ? " " + String(conv.name).split(" ")[0] : "";
   if (pageKind === "success") return { stage: "member_home",
     replies: [`🎉 Congratulations${first} — you're in! Welcome to Remote MPS Certification Training + Launch Kit — I'll be with you every step of the way. 😊`,
-      "Here's your path: 1️⃣ check your email for the set-password link, 2️⃣ set your password, 3️⃣ open your course, 4️⃣ start Module 0, Lesson 1. Tap a button and I'll walk you through any step."],
+      "Here's your path: 1️⃣ check your email for the set-password link, 2️⃣ set your password, 3️⃣ open your course, 4️⃣ start Orientation with the Welcome tour. Tap a button and I'll walk you through any step."],
     buttons: MEMBER_BTNS };
   return { stage: "member_home",
     replies: [`Welcome${first} 👋 I'm Debra — you're in member mode now, so no sales pitch from me, just help with your training.`,
-      "What do you need: your next step, Module 0, login help, or tech help?"],
+      "What do you need: your next step, Orientation, login help, or tech help?"],
     buttons: MEMBER_BTNS };
 }
 
@@ -977,7 +977,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   if (/^(thanks|thank you|thx|appreciate)/.test(m) && msg.length < 60)
     return home([`You're so welcome${first}! 😊 That's what I'm here for. Anything else in your training I can help with?`]);
   if (/\b(bye|goodbye|see you|gotta go|talk later|good ?night)\b/.test(m) && msg.length < 60)
-    return home([`Take care${first}! 👋 Your course and I will be right here when you come back. Module 0 is a great next stop.`], [MB.openCourse]);
+    return home([`Take care${first}! 👋 Your course and I will be right here when you come back. Orientation is a great next stop.`], [MB.openCourse]);
   if (has("tell me a joke", "make me laugh", "any jokes"))
     return home(["One from my desk: Why did the homeowner bring a ladder to the bank? To check on their interest rates. 😄", "Alright — back to your training. What can I help with?"]);
   const nameMatch = msg.match(/^(?:hi|hey|hello)?[,.!]?\s*(?:my name is|call me|i'?m|i am|this is)\s+([A-Za-z][A-Za-z'-]{1,20})\b/i);
@@ -985,7 +985,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   if (nameMatch && !nameStop.includes(nameMatch[1].toLowerCase())) {
     const nm = nameMatch[1][0].toUpperCase() + nameMatch[1].slice(1);
     return { stage: "member_home", name: nm,
-      replies: [`Nice to meet you, ${nm}! 😊 Welcome aboard. Shall we get your login set up, or open Module 0?`],
+      replies: [`Nice to meet you, ${nm}! 😊 Welcome aboard. Shall we get your login set up, or open Orientation?`],
       buttons: MEMBER_BTNS };
   }
 
@@ -999,26 +999,26 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
     return home(["Here's exactly how to get in:",
       "1️⃣ Check your inbox (and spam/promotions) for the welcome email from hello@mortgagefreemovement.com — it has your set-password link.",
       "2️⃣ No email yet, or the link expired? Open " + COURSE + " and create your account / use Forgot password with the SAME email you used at checkout — access is tied to that email.",
-      "3️⃣ Once you're in, start Module 0, Lesson 1 before any setup lesson.",
+      "3️⃣ Once you're in, start Orientation with the Welcome tour before any setup lesson.",
       "Try that and tell me how it goes — if you're still locked out, tap below and I'll flag Larry personally."],
       [MB.openCourse, MB.module0, MB.stillLocked]);
   }
   if (has("open my course", "open course", "course link", "where is the course", "where's the course", "link to the course", "go to course")) {
-    return home(["Your course lives here: " + COURSE + " — sign in with your checkout email and password, work Modules 0–9 in order, and check off each module as you complete it."],
+    return home(["Your course lives here: " + COURSE + " — sign in with your checkout email and password, work Orientation + Modules 1–9 in order, and check off each module as you complete it."],
       [MB.openCourse, MB.module0]);
   }
-  if (has("module 0", "where do i start", "where to start", "first lesson", "lesson 1", "get started", "start training", "begin")) {
-    return home(["Start at Module 0, Lesson 1 before any setup lesson — it orients you first, and the system setup itself is free.",
+  if (has("module 0", "orientation", "where do i start", "where to start", "first lesson", "lesson 1", "get started", "start training", "begin")) {
+    return home(["Start with Orientation, Lesson 1 — the Welcome tour — before any setup lesson; it orients you first, and the system setup itself is free.",
       "Then work in order: Module 1 foundations, Module 2 positioning, Module 3 building your site and Launch Kit, and so on. One module at a time — check each off as you finish."],
       [MB.openCourse, MB.progress]);
   }
   if (has("agency", "done for you", "done-for-you", "dfy", "$67", "67", "build it for me", "build everything", "build for me", "not technical", "tech challenged")) {
-    return home(["That's covered inside the training in Module 0, Lesson 1 — start there and it will walk you through your options.",
+    return home(["That's covered inside the training in Orientation — start there and it will walk you through your options.",
       "The training shows every setup step and the system setup itself is free."],
       [MB.openCourse, MB.module0, MB.tech]);
   }
   if (has("progress", "next step", "checklist", "certificate", "certification", "completed", "completion", "how far", "track", "document", "90 days", "guarantee claim")) {
-    return home(["Your progress lives in the course: work Modules 0–9 in order and check off each module/lesson as you complete it — that completion record is your proof of finishing.",
+    return home(["Your progress lives in the course: work Orientation + Modules 1–9 in order and check off each module/lesson as you complete it — that completion record is your proof of finishing.",
       "For the guarantee, keep documenting your activity as you go: complete all modules and the completion checklist, apply the training for 90 days with a documented activity log, and if you've earned no income from it, you may request your $100 back at the end of that 90-day period. Email hello@mortgagefreemovement.com with your documentation to claim.",
       "Next step right now: finish the module you're on, check it off, and move to the next. Want me to point you to a specific module?"],
       [MB.openCourse, MB.module0]);
@@ -1028,7 +1028,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
     return home([MODULES[modMatch[1]], "Open your course and pick it up right there — and ask me anything as you work through it."], [MB.openCourse]);
   }
   if (has("what's in the course", "whats in the course", "curriculum", "modules", "what will i learn", "course content", "lessons")) {
-    return home(["Here's your map: Module 0 orientation · 1 foundations · 2 positioning · 3 build your site & Launch Kit · 4–5 lead generation · 6 capture & nurture · 7 conversations & handoff · 8 numbers & weekly rhythm · 9 completion & certification.",
+    return home(["Here's your map: Orientation · 1 foundations · 2 positioning · 3 build your site & Launch Kit · 4–5 lead generation · 6 capture & nurture · 7 conversations & handoff · 8 numbers & weekly rhythm · 9 completion & certification.",
       "Work them in order and check each off. Which module are you on?"], [MB.openCourse, MB.progress]);
   }
   if (has("tech help", "not working", "won't play", "wont play", "video", "blank page", "error", "broken", "glitch", "stuck", "confused", "don't understand", "dont understand")) {
@@ -1062,7 +1062,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   }
   const yes = /^(yes|yeah|yep|sure|ok|okay|correct|👍)\b/.test(m);
   const no = /^(no|nope|not really)\b/.test(m);
-  if (yes) return { stage: "member_home", replies: [`Perfect${first}! What next — open your course, Module 0, or another question?`], buttons: MEMBER_BTNS };
+  if (yes) return { stage: "member_home", replies: [`Perfect${first}! What next — open your course, Orientation, or another question?`], buttons: MEMBER_BTNS };
   if (no) return { stage: "member_home", replies: ["No worries — tell me what part isn't working or what you'd like explained differently, and I'll walk it through with you."], buttons: [...MEMBER_BTNS, MB.talkLarry] };
   if (msg.includes("?") && msg.length > 12) {
     if (stage === "member_unknown" || has("still need", "you didn't answer", "didnt answer", "answer my question")) {
@@ -1071,7 +1071,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
         buttons: [MB.skip, MB.menu] };
     }
     return { stage: "member_unknown",
-      replies: ["Good question — I don't want to guess at that one. I can help right here with: getting logged in, Module 0 and every module, your progress/next step, and tech troubleshooting. Tap one or rephrase it for me?",
+      replies: ["Good question — I don't want to guess at that one. I can help right here with: getting logged in, Orientation and every module, your progress/next step, and tech troubleshooting. Tap one or rephrase it for me?",
         "If you'd rather Larry answer personally, tap Talk to Larry."],
       buttons: [...MEMBER_BTNS, MB.talkLarry] };
   }
