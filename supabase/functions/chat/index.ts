@@ -60,8 +60,8 @@ const QA_BANK: QA[] = [
   id: 8,
   patterns: [/\$1,?000\b/i, /\b1,?000 (dollars|per|a week)\b/i, /back[- ]end (pay|money|commission)/i, /per homeowner/i],
   replies: [
-   "When a homeowner you connected actually enrolls through our back-end partner, you earn $1,000 for that enrollment, paid weekly.",
-   "Your role is educator/connector: start the conversation, qualify interest, and hand off with consent. Enrollment isn't guaranteed, so that $1,000 is earned per enrolled homeowner — not per lead."
+   "When a homeowner reads the book and wants the next step, they're led right from the book to our preferred partner — tracked back to you. You don't participate in that process. You watch the journey: homeowner says yes, onboarding, enrollment — and each enrolled homeowner is $1,000 to you, paid weekly.",
+   "Our preferred partner has helped over 2,000 homeowners this year alone and has been in business nearly 15 years. Enrollment isn't guaranteed, so that $1,000 is per enrolled homeowner — not per lead."
   ],
   noFollow: false
  },
@@ -218,7 +218,7 @@ const QA_BANK: QA[] = [
   id: 10,
   patterns: [/how much (is it|does it cost|do i pay)/i, /what('s| is) the (price|cost)/i, /(what|how much|total|training|course|program|it|this).{0,20}\b(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /^\s*(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /\$100\b/i, /what do i pay/i],
   replies: [
-   "Remote MPS Certification Training + Launch Kit is $100, one-time. That's the training price to get started. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place — unless you choose the optional $67 agency setup where we build everything for you.",
+   "Here's the distinction: setting up your business doesn't cost you — system setup is free and you'll have a free site in place. What costs is the professional training and real human support: Remote MPS Certification Training + Launch Kit, $100 one-time. You're not paying for a website; you're paying to be trained properly and supported. Optional agency setup where we build everything: $67.",
    "Checkout is through Stripe, so your card details go to Stripe — never to us or this chat."
   ],
   noFollow: false
@@ -305,7 +305,7 @@ const QA_BANK: QA[] = [
   id: 20,
   patterns: [/how much time/i, /hours (a|per) (day|week)/i, /hour a day/i, /time commitment/i, /how much work/i],
   replies: [
-   "You set the pace. Many people start part-time around a job — what matters is consistent daily activity: learning, posting, and starting conversations.",
+   "You set the pace. Many people start part-time around a job — what matters is consistent daily activity: learning, posting, and positioning the bait.",
    "More focused time generally means faster setup and more conversations, but no hours-to-income formula is guaranteed."
   ],
   noFollow: false
@@ -339,17 +339,17 @@ const QA_BANK: QA[] = [
   id: 26,
   patterns: [/what exactly (will|do) i/i, /actual work/i, /day in the life/i, /daily tasks/i, /walk me through the job/i],
   replies: [
-   "Daily, it's three things: (1) marketing activity that starts conversations with homeowners, (2) sharing the book/education front end through your own site, and (3) connecting qualified, interested homeowners into the back-end process with their consent.",
-   "The Launch Kit gives you the checklists, words, and setup so you're following a system, not improvising."
+   "Daily, it's simple: put the FLIP Method book in front of motivated homeowners. We call it bait for hungry fish — homeowners already seeking payoff without extra payments. The book gives them clarity on what their mortgage really costs and a path designed to accelerate payoff without extra payments or a lifestyle change.",
+   "The book, site, and chat do the talking. Homeowners who want more are led to our preferred partner, tracked back to you, while you watch the journey."
   ],
   noFollow: false
  },
  {
   id: 28,
-  patterns: [/cold call/i, /knock on doors/i, /face to face/i, /telemarketing/i, /talk to homeowners/i, /phone sales/i],
+  patterns: [/friends and family/i, /friends \/ family/i, /cold call/i, /knock on doors/i, /face to face/i, /telemarketing/i, /talk to homeowners/i, /phone sales/i],
   replies: [
-   "No door-knocking and no cold-call script mill. You market online, people raise their hand, and you have real conversations — chat, message, or call — with homeowners who showed interest.",
-   "You do talk with people; that's the human part. The training gives you the words so you're educating, not pressuring."
+   "No chasing friends and family, no bothering strangers, no cold calling, no door-knocking. The training teaches you to find motivated homeowners who are already looking — and let the book, site, and chat position the bait.",
+   "That's the beauty of the system: you may never have to speak to anyone at all. No awkward holidays, no burned relationships."
   ],
   noFollow: false
  },
@@ -383,7 +383,7 @@ const QA_BANK: QA[] = [
   id: 39,
   patterns: [/watch the videos/i, /skip the videos/i, /how long are (the )?videos/i, /videos? how long/i, /where are (the )?(step|videos)/i, /video length/i, /why watch/i, /send (me )?(the )?videos/i],
   replies: [
-   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full before enrolling. They reveal the full picture so your decision is informed, and Larry asks everyone to confirm they've watched before checkout. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v9-272011.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v9-272011.mp4",
+   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full before enrolling. They reveal the full picture so your decision is informed, and Larry asks everyone to confirm they've watched before checkout. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v10-da0525.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v10-a6e2dd.mp4",
    "Questions while you watch? I'm right here."
   ],
   noFollow: false
@@ -393,7 +393,7 @@ const QA_BANK: QA[] = [
   patterns: [/where do i get (leads|customers)/i, /find homeowners/i, /\bcraigslist\b/i, /lead generation/i, /customers come from/i],
   replies: [
    "The training teaches lead generation step by step — including the same channels that likely brought you here, like Craigslist sections, social posts, and your book site as the front door.",
-   "You're learning to start conversations daily, not buying mystery lead lists. Results depend on your activity."
+   "You're learning to position the bait daily, not buying mystery lead lists. Results depend on your activity."
   ],
   noFollow: false
  },
@@ -483,8 +483,8 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/how does it work/i, /how it works/i, /what is this/i, /\bexplain\b/i],
   replies: [
-   "Here's the short version: you learn to help everyday homeowners understand what their mortgage is really costing them — and earn two ways doing it.",
-   "Front-end daily book/add-on/upsell sales through your own checkout (keep 100% of add-on/upsell sale prices), plus $1,000 per homeowner who enrolls through our back-end partner, paid weekly. The training walks you through positioning, conversations, setup, and handoff step by step."
+   "Here's exactly how it works, step by step: (1) You enroll and we show you how to set everything up — business setup is free, free site in place, real human support behind you. (2) You put the FLIP Method book in front of motivated homeowners — no chasing friends and family, no cold calling. (3) The book, your site, and the chat do the educating; front-end book/add-on/upsell sales through your own checkout are yours, keep 100% of add-on/upsell sale prices. (4) Homeowners who want the next step are led right from the book to our preferred partner, tracked back to you — you don't participate in that process. (5) You watch the journey: yes, onboarding, enrollment — $1,000 per enrolled homeowner, paid weekly.",
+   "Simple, honest, and built for ordinary people. No sale or enrollment is guaranteed — that's why there's a written guarantee while you prove it to yourself."
   ],
   noFollow: false
  },
@@ -492,7 +492,7 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/what do i get/i, /what'?s included/i, /what is included/i, /whats included/i, /^\s*included\s*\??\s*$/i, /course include/i, /\bmodules\b/i, /training include/i, /what (do i|will i) learn/i],
   replies: [
-   "You get Remote MPS Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus conversation guides, checklists, and community support. If you'd rather we build everything for you, the optional agency setup is $67 one-time.",
+   "You get Remote MPS Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus positioning guides, checklists, and community support. If you'd rather we build everything for you, the optional agency setup is $67 one-time.",
    "One-time $100, with the conditional guarantee I can walk you through."
   ],
   noFollow: false
