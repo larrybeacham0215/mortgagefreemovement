@@ -27,9 +27,9 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 .lessons{display:none;padding:0 8px 10px}.mod.open .lessons{display:block}
 .les-btn{width:100%;text-align:left;background:none;color:#33465e;padding:8px 10px 8px 34px;font-weight:600;font-size:13.5px;border-radius:8px;position:relative;line-height:1.4}
 .les-btn:hover{background:#eef3fa}.les-btn.active{background:#fff3d6;color:#0d1b2e}
-.les-btn .tick{position:absolute;left:10px;color:#2e9e5b;font-weight:800}
+.les-btn .tick{position:absolute;left:10px;color:#2e9e5b;font-weight:800}.les-btn .circ{position:absolute;left:9px;top:9px;width:15px;height:15px;border:2px solid #b9c7d8;border-radius:50%}.les-btn.active .circ{border-color:#f5a300;background:#f5a300}.mod-meta{font-size:12px;color:#5a6b7f;font-weight:600}
 .main{flex:1;min-width:0;padding:26px clamp(16px,4vw,44px) 60px}
-.main-inner{max-width:900px;margin:0 auto}
+.main-inner{max-width:900px;margin:0 auto;background:#fff;border:1px solid #dde5ef;border-radius:16px;padding:clamp(18px,3vw,34px);box-shadow:0 8px 26px rgba(13,27,46,.07)}
 .crumb{font-size:13px;color:#5a6b7f;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .main h1{font-size:clamp(22px,3.4vw,32px);margin:6px 0 16px}
 .player{background:#0d1b2e;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(13,27,46,.25)}
@@ -147,9 +147,9 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      +'<input class="search" id="search" type="search" placeholder="Search lessons…" aria-label="Search lessons"></div>';
    var idx=0;
    d.modules.forEach(function(m,mi){
-     side+='<div class="mod" data-mod="'+mi+'"><button type="button" class="mod-btn" data-toggle="'+mi+'"><span class="chev">▸</span><span class="mt">'+esc(m.title)+'</span>'+(done[m.id]?'<span class="done-ic">✓</span>':'')+'</button><div class="lessons">';
+     side+='<div class="mod" data-mod="'+mi+'"><button type="button" class="mod-btn" data-toggle="'+mi+'"><span class="chev">▸</span><span class="mt">'+esc(m.title)+'<br><span class="mod-meta">'+m.lessons.length+' lessons'+(done[m.id]?' · complete':'')+'</span></span>'+(done[m.id]?'<span class="done-ic">✓</span>':'')+'</button><div class="lessons">';
      m.lessons.forEach(function(l){
-       side+='<button type="button" class="les-btn" data-idx="'+idx+'" data-title="'+esc(l.title.toLowerCase())+'">'+esc(l.title)+'</button>'; idx++;
+       side+='<button type="button" class="les-btn" data-idx="'+idx+'" data-title="'+esc(l.title.toLowerCase())+'"><span class="circ"></span>'+esc(l.title)+'</button>'; idx++;
      });
      side+='</div></div>';
    });
