@@ -1,117 +1,135 @@
-# Done-For-You Agency Setup — Fulfillment SOP
+# Done-For-You Agency Setup — Replicated-Site Fulfillment SOP
 
 **Offer:** Optional one-time **$67** agency setup inside Orientation, Lesson 2.
-The training videos walk the DIY build step by step — agency setup is **not required**.
-It exists for MPSs who are scared of the tech, are non-technical, or want to leverage
-their time selling instead of configuring accounts. It includes end-to-end testing so
-the site goes live working.
+Training walks the DIY build step by step — agency setup is **not required**.
+It is for MPSs who are scared of the tech, non-technical, or leveraging time.
 
-**Flow:** Lesson 2 video → checkout button below the video → Stripe payment ($67) →
-thank-you page (`/agency-intake.html`) requesting full details → order lands in the
-queue (`/agency-admin.html`, Larry only) → Larry gets an email on payment and again on
-intake submission → build → test → customer approval → go-live → handover.
+**Model:** duplicate Larry's proven book-site setup and edit only the client's
+details. This is **not** a custom website: no custom design, colors, copy,
+pricing, offers, or features. Standard stack: GitHub Pages site, Supabase
+leads/orders/functions/storage, Brevo email, client's Stripe, Debra live chat,
+privacy/terms, delivery/access pages, and end-to-end testing before handover.
 
-**Order statuses:** `paid_awaiting_intake` → `intake_submitted` → `in_progress` →
-`awaiting_customer` (blocked on invites/approvals/verification) → `in_review`
-(draft ready for approval) → `delivered` / `cancelled`.
+**Flow:** Lesson 2 → checkout below video → Stripe payment ($67) → thank-you
+intake (`/agency-intake.html`) → order queue (`/agency-admin.html`, Larry only)
+→ invite requests → duplicate/edit/test → client approval → go-live/handover.
 
----
+**Statuses:** `paid_awaiting_intake` → `intake_submitted` → `in_progress` →
+`awaiting_customer` → `in_review` → `delivered` / `cancelled`.
 
-## 1. When an order arrives
+## 1. What the client supplies (short intake)
 
-1. Payment creates the order automatically (Stripe webhook; the intake page also
-   verifies the session server-side if the webhook lags). Larry is emailed.
-2. Intake submission emails Larry the full details and the buyer a confirmation.
-3. Open the queue: https://join.mortgagefreemovement.com/agency-admin.html
-   (sign in with Larry's course account). Work oldest first.
-4. Check intake completeness against §2. Anything missing → email the buyer one
-   consolidated list, set status `awaiting_customer`, note what is outstanding.
-5. **Timeline clock starts only when intake is complete and account access is in.**
-   Confirm the timeline to the buyer in writing at that point.
+- Full name; business name shown on site/legal pages; legal entity if different.
+- Contact email, phone, buyer support email, business mailing address.
+- Domain choice: own domain, register one in their name, or free GitHub Pages
+  address for now; domain + registrar/DNS host when applicable.
+- **RYU appointment link** (full https URL). This is placed behind the QR code
+  in their personalized book and in checkout/access/course next-step links.
+- Account status + account email/username only for **Stripe, GitHub, Supabase,
+  Brevo**. Never logins, passwords, secret keys, recovery codes, or seed phrases.
+- Acknowledgments: invite-only access; owns accounts/fees; standard replicated
+  setup, not customization; approval before go-live/DNS; no results guarantee.
 
-## 2. Intake — everything needed to replicate the book-site setup
+Not collected because the clone is standard: brand colors, logo, bio, market,
+socials, site headline, book/audio/upsell prices, refund-policy drafting, course
+resell price. Standard prices replicate Larry's setup: book **$4.99**, audiobook
+add-on **$12**, companion-course upsell **$37**. Any change is a separate written
+decision by Larry, not an intake customization.
 
-Collected by the form (no passwords, ever — credential-named fields are stripped
-server-side):
+Muse and Telegram are training/setup tools for the MPS; the agency does **not**
+need access to either to fulfill this build.
 
-- **Identity/business:** full name, business name, legal entity, contact email,
-  phone, city/state, time zone, best contact, postal address for footer/legal pages.
-- **Domain/brand:** domain status (owned / register in their name at their cost /
-  help choosing), domain, registrar, site name, brand colors, logo/headshot link,
-  bio, market served, social links.
-- **Offers/pricing:** FLIP book price ($4.99), audiobook add-on ($12),
-  companion-course/upsell name + price, course resell price (only if Larry has set
-  it — never invent), refund policy, buyer support email, preferred-partner intake
-  link/tracking ID if issued.
-- **Accounts (status + account email/username only):** Stripe (activated /
-  verification pending / not created), GitHub, Supabase, Brevo, Muse, sender
-  from-name/email.
-- **Approvals:** who approves copy/prices/go-live, target launch date, notes.
-- **Acknowledgments:** no passwords; owns accounts + third-party fees; nothing live
-  / no DNS without approval; setup guarantees no sales/income/enrollments.
+## 2. Missing pieces Larry's setup requires (audit)
 
-## 3. Account access — invites only, customer owns everything
+Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
 
-Never ask for or accept passwords, secret keys, recovery codes, or seed phrases.
-Email the buyer exact steps; they invite, we accept, they can revoke any time.
+1. **Stripe** — client's activated account (identity/bank/tax/payouts completed
+   by owner), team/developer invite if available, products/prices, statement
+   descriptor, checkout + one-click upsell, webhook endpoint/signing secret
+   stored server-side in their Supabase config, test/live verification, refund
+   path. The agency never receives the client's Stripe login or secret key in
+   chat/email/form; keys are created/configured inside the client's accounts.
+2. **Legal/support identity** — legal/business name, mailing address, support
+   email, privacy/terms/refund/contact details edited into every footer/page
+   and buyer email. Standard refund wording replicates Larry's approved terms;
+   client approves it before go-live.
+3. **Email sender + domain authentication** — Brevo sender name/email, reply-to
+   support email, contact list/tags, SPF/DKIM/DMARC DNS records for a custom
+   domain, welcome/lead/delivery emails, unsubscribe handling. Without a custom
+   domain, email cannot be authenticated to `github.io`; use a verified sender
+   and recommend a custom domain for trust/deliverability.
+4. **Supabase backend clone** — project, tables/RLS, Edge Functions, private
+   `app_config`, storage/access delivery, lead/order/chat/video functions as
+   applicable, publishable key in site config only; service/secret keys stay
+   server-side.
+5. **Delivery assets** — personalized FLIP Method book PDF with QR code to the
+   client's RYU appointment link, audiobook files/access, companion-course
+   access/delivery with the same RYU next-step link, checkout/access/thank-you
+   next steps. Audiobook/course content itself needs no client customization.
+6. **Debra live chat clone** — widget/function configured to the client's
+   checkout/support/escalation email; button-or-chat close; no phone-number flow.
+7. **Domain/DNS/HTTPS** — GitHub Pages custom-domain verification, root/www,
+   HTTPS enforcement, and Brevo DNS records. Preserve existing MX records;
+   screenshot/export DNS before changes; no DNS change without written approval.
+8. **Testing/approval** — test lead, checkout combinations, webhook, delivery,
+   access, upsell, chat, QR/RYU link, mobile/desktop, refund, privacy/terms,
+   no placeholders/secrets. Client approves the replicated site and go-live.
 
-| Service | Access to request | Notes |
+## 3. Domain options
+
+- **Own domain (recommended):** client keeps ownership. Request registrar/DNS
+  delegate access where supported (for example GoDaddy delegate access or
+  Cloudflare member access), or send exact DNS records for the owner to add.
+  Never ask for the GoDaddy/registrar login.
+- **Free launch address:** GitHub Pages `username.github.io` (or project path).
+  It is free and works for launch, but the client does not own the domain and
+  branded email authentication is not possible on it. Add a custom domain later
+  without rebuilding the site.
+- **Register later/in their name:** client registers and pays; agency supplies
+  exact DNS records after approval. There is no truly free owned domain.
+
+## 4. Account access — invites only
+
+| Service | Access | Notes |
 |---|---|---|
-| GitHub | Collaborator on their book-site repo | They create the repo (or we create under their account via invite flow); Pages enabled by owner if prompted |
-| Supabase | Invite to their project/organization | Leads/orders tables, Edge Functions, storage; secrets stay in their project config |
-| Brevo | Invite / sub-account access as available | Sender domain authentication (SPF/DKIM records they approve at registrar) |
-| Stripe | Team member invite (developer-level) | Identity/bank/tax verification only the owner can complete; products/prices/webhook wired to **their** Stripe |
-| Domain registrar | Delegate/DNS access if supported, else send exact records for owner to add | No DNS change without written approval |
-| Muse | No access needed | Their own account; training covers it |
+| GitHub | Collaborator on replicated repo | Owner enables Pages/custom domain if prompted |
+| Supabase | Organization/project invite | Backend clone; secrets remain in client project |
+| Brevo | Invite/sub-account access as available | Sender/list/templates; DNS auth for custom domain |
+| Stripe | Team/developer invite if available | Owner completes identity/bank/tax; no login sharing |
+| Registrar/DNS | Delegate/member access or owner-entered records | Written approval before changes |
+| Muse / Telegram | No agency access | MPS training tools only |
 
-If a service cannot invite, do the step on a screen-share or send click-by-click
-instructions for the owner. Do not work around it with shared credentials.
+If invite access is unavailable, use click-by-click owner steps or screen-share.
+Do not work around it with shared credentials.
 
-## 4. Build checklist (replicate Larry's root book-site model)
+## 5. Build checklist
 
-- [ ] Book sales page (FLIP Method, buyer-facing, compliant disclaimers:
-      education only, not a lender/broker/bank, no guaranteed payoff or income)
-- [ ] Checkout (their Stripe): book $4.99, audio add-on $12 at checkout,
-      one-time companion-course/upsell after purchase at intake price
-- [ ] Delivery: ebook/audiobook/course access by email (Brevo), welcome + next-step
-      emails, preferred-partner next-step indicators/links tracked back to the MPS
-- [ ] Lead capture → their Supabase + Brevo list/tags, source tracking (`?src=`)
-- [ ] Debra live chat on site (sales mode; button-or-chat close, no phone numbers)
-- [ ] Privacy, terms, refund/contact pages with their business details
-- [ ] GitHub Pages publishing; custom domain + HTTPS once DNS approved
-- [ ] Resell-rights boundaries honored (no endorsement claims, no sublicensing,
-      no income/payoff guarantees anywhere in copy)
+- [ ] Duplicate master book-site repo; edit business/legal/support/domain/config
+- [ ] Duplicate Supabase schema/functions/storage/config structure
+- [ ] Personalized book PDF: QR code → client's RYU appointment link; test scan
+- [ ] Checkout/access/thank-you/course next steps → same RYU link, tracked
+- [ ] Stripe: $4.99 book, $12 audio add-on, $37 companion-course upsell, webhook
+- [ ] Brevo: list/tags, sender/reply-to, lead/welcome/delivery emails, auth DNS
+- [ ] Audiobook + companion-course delivery/access wired and tested
+- [ ] Debra chat cloned to client checkout/support/escalation
+- [ ] Privacy/terms/refund/contact with client legal/support details
+- [ ] GitHub Pages live on free address or approved custom domain + HTTPS
+- [ ] No custom copy/pricing/features, placeholders, guarantee claims, or secrets
 
-## 5. Test before handover — goes live working, no issues
+## 6. Test, approval, handover
 
-- [ ] Test purchase end to end (book + add-on + upsell) on their Stripe
-- [ ] Delivery/welcome emails received, links work, from-address correct
-- [ ] Lead form → Supabase row + Brevo contact + welcome email
-- [ ] Live chat opens, answers, drops checkout link
-- [ ] Mobile + desktop render; no placeholder text, prices match intake
-- [ ] Test refund processed; order/delivery records clean
-- [ ] Buyer approves draft, prices, and go-live in writing → DNS → verify live 200,
-      HTTPS, www/root behavior
+Test purchase/refund, declined card, webhook idempotency, lead capture, Brevo
+delivery/authentication, ebook/audio/course access, QR scan, RYU link, chat,
+root/www/HTTPS, mobile/desktop. Client approves in writing before DNS/go-live.
+Handover confirms client sign-in/ownership of GitHub, Supabase, Brevo, Stripe,
+and domain; remove agency access unless client approves keeping it. Mark
+`delivered` with live URLs and handover date.
 
-## 6. Handover
+Timeline starts only when intake is complete, RYU link is valid, invites are in,
+and Stripe is activated. Exclusions: daily activity, ads/content, lead gen,
+homeowner conversations, ongoing edits/management unless separately agreed,
+third-party fees, legal/tax advice, and any sales/income/enrollment/payoff
+guarantee. DFY refund terms remain as set by Larry in writing.
 
-1. Walkthrough: where everything lives (repo, Supabase, Brevo, Stripe, domain),
-   how a sale flows, where leads/orders appear, how to ask Debra/Larry for help.
-2. Confirm they can sign in to every account themselves; remove agency access if
-   they ask (default: keep only what they approve in writing).
-3. Set status `delivered`, note handover date + live URLs in admin notes.
-4. Remind: daily activity is theirs; Module 4–5 positioning training is next.
-
-## 7. Exclusions (say them plainly if asked)
-
-Daily sales activity, content, ads/ad spend, lead generation, homeowner
-conversations/handoffs, ongoing management/edits after handover (unless separately
-agreed in writing), third-party fees, legal/tax advice, and any guarantee of sales,
-income, enrollments, or payoff outcomes. DFY refund terms: as set by Larry in
-writing (flag — not yet finalized).
-
-## 8. Escalation
-
-Payment dispute/refund request, locked-out buyer, legal/compliance question, or
-anything the SOP does not cover → Larry directly. Everything else, Ace handles and
-keeps the queue status/notes current so Larry can see state at a glance.
+Escalate payment disputes, locked-out buyers, legal/compliance questions, RYU-link
+problems, or anything outside this SOP to Larry.

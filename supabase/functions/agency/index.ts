@@ -77,12 +77,15 @@ async function claimSession(client: ReturnType<typeof db>, user: { id: string; e
 const REQUIRED: [string, string][] = [
   ["full_name", "your full name"], ["business_name", "your business name"],
   ["contact_email", "a contact email"], ["phone", "a phone number"],
-  ["domain_status", "your domain status"], ["domain", "your domain (or the name you want)"],
+  ["support_email", "the support email shown to buyers"],
+  ["postal_address", "your business mailing address"],
+  ["domain_status", "your domain choice"],
+  ["ryu_appointment_link", "your RYU appointment link"],
   ["stripe_status", "your Stripe status"], ["github_status", "your GitHub status"],
   ["supabase_status", "your Supabase status"], ["brevo_status", "your Brevo status"],
-  ["book_price", "the book price"], ["audio_price", "the audiobook price"],
-  ["approver", "who approves go-live"], ["acknowledge_no_passwords", "the no-passwords acknowledgment"],
+  ["acknowledge_no_passwords", "the no-passwords acknowledgment"],
   ["acknowledge_own_accounts", "the own-accounts acknowledgment"],
+  ["acknowledge_replicated_setup", "the standard replicated-setup acknowledgment"],
 ];
 
 Deno.serve(async (req) => {
@@ -139,7 +142,7 @@ Deno.serve(async (req) => {
       "line_items[0][price_data][unit_amount]": String(PRICE_CENTS),
       "line_items[0][price_data][product_data][name]": PRODUCT,
       "line_items[0][price_data][product_data][description]":
-        "Optional one-time setup: we build your book-site funnel on your own accounts, tested end to end before handover. After payment you will complete an intake form. No income or sales are guaranteed.",
+        "Optional one-time setup: we duplicate Larry’s standard book-site setup on your own accounts and edit in your details, tested end to end before handover. After payment you will complete an intake form. No income or sales are guaranteed.",
     };
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
@@ -169,6 +172,15 @@ Deno.serve(async (req) => {
         return json({ ok: false, error: "Please provide " + label + ".", field }, 400, origin);
       }
     }
+    if (intake.domain_status !== "free_github" && !intake.domain) {
+      return json({ ok: false, error: "Please provide your domain, or choose the free GitHub Pages address.", field: "domain" }, 400, origin);
+    }
+    try {
+      const ryu = new URL(intake.ryu_appointment_link);
+      if (ryu.protocol !== "https:") throw new Error("not https");
+    } catch {
+      return json({ ok: false, error: "Please provide your full https RYU appointment link.", field: "ryu_appointment_link" }, 400, origin);
+    }
     const now = new Date().toISOString();
     const { data: updated, error } = await client.from("agency_orders").update({
       intake, intake_submitted_at: now,
@@ -188,7 +200,7 @@ Deno.serve(async (req) => {
     const buyerHtml = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">
       <p>Hi ${esc(intake.full_name.split(" ")[0] || "there")},</p>
       <p>Thank you — your Done For You agency setup order <strong>${esc(updated.order_number)}</strong> is in the queue and we have your details.</p>
-      <p>Next: watch for an email from us with the exact account invites we need (GitHub, Supabase, Brevo, Stripe, domain). <strong>Never send us your passwords</strong> — access is by invite only, and you keep ownership of every account.</p>
+      <p>Next: watch for an email from us with the exact account invites we need (GitHub, Supabase, Brevo, Stripe, and DNS/delegate access if you chose your own domain). <strong>Never send us your passwords</strong> — access is by invite only, and you keep ownership of every account.</p>
       <p>Your timeline is confirmed once your intake and account access are complete. Nothing goes live and no DNS changes without your approval.</p>
       <p>Larry Beacham<br>Mortgage Free Movement</p></div>`;
     const [a, b] = await Promise.all([

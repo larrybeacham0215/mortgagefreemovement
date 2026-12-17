@@ -25,8 +25,8 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  <div class="card">
   <span class="pill" id="order-pill">Done For You Agency Setup</span>
   <h1 id="headline">Thank you — you're in! 🎉</h1>
-  <p class="sub" id="intro">Your agency setup is paid. Now we need your full details so we can build everything for you, test it end to end, and hand it over live and working. Complete this form once — it becomes your order in our queue.</p>
-  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We will email you the exact invite/collaborator steps for GitHub, Supabase, Brevo, Stripe, and your domain — access is by invite only, and you can remove it any time.</div>
+  <p class="sub" id="intro">Your agency setup is paid. We duplicate Larry’s proven Mortgage Free Movement book-site setup and edit only your details — no custom redesign. Complete this short form once and your order enters our queue.</p>
+  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We will email you the exact invite/collaborator steps for GitHub, Supabase, Brevo, Stripe, and DNS if you use your own domain — access is by invite/delegate only, never by sharing a login, and you can remove it any time.</div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 
   <form id="signin-form" class="hidden">
@@ -47,53 +47,35 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
   </div>
 
   <form id="intake-form" class="hidden" novalidate>
-   <h2>1 · You and your business</h2>
+   <div class="warn"><strong>Standard replicated setup:</strong> same site, offers, prices, emails, delivery, and Debra chat as Larry’s setup, edited with your business details, accounts, domain, and RYU appointment link. No custom colors, copy, pricing, or features in this $67 setup.</div>
+
+   <h2>1 · Details we edit into your copy</h2>
    <div class="grid">
     <div><label>Full name *</label><input name="full_name" required autocomplete="name"></div>
-    <div><label>Business name (as it should appear on your site) *</label><input name="business_name" required></div>
+    <div><label>Business name shown on site/legal pages *</label><input name="business_name" required></div>
     <div><label>Legal entity name <span class="opt">(if different)</span></label><input name="legal_name"></div>
     <div><label>Contact email *</label><input name="contact_email" type="email" required autocomplete="email"></div>
     <div><label>Phone *</label><input name="phone" type="tel" required autocomplete="tel"></div>
-    <div><label>City &amp; state</label><input name="city_state"></div>
-    <div><label>Time zone</label><input name="timezone" placeholder="e.g. Eastern"></div>
-    <div><label>Best way / time to reach you</label><input name="best_contact" placeholder="e.g. Email, weekday mornings"></div>
+    <div><label>Support email shown to buyers *</label><input name="support_email" type="email" required></div>
    </div>
-   <label>Business mailing address for your site footer / privacy &amp; terms pages</label>
-   <input name="postal_address" placeholder="Street, city, state, ZIP (a business mailbox is fine)">
+   <label>Business mailing address for footer / privacy &amp; terms *</label>
+   <input name="postal_address" required placeholder="Street, city, state, ZIP (a business mailbox is fine)">
 
-   <h2>2 · Your domain &amp; brand</h2>
+   <h2>2 · Domain and RYU link</h2>
    <div class="grid">
-    <div><label>Domain status *</label><select name="domain_status" required>
-      <option value="">Choose…</option><option>I already own my domain</option>
-      <option>I need to register one (in my name, at my cost)</option>
-      <option>I need help choosing a name</option></select></div>
-    <div><label>Domain — or the name you want *</label><input name="domain" placeholder="e.g. yournamebooks.com" required></div>
-    <div><label>Registrar <span class="opt">(GoDaddy, Namecheap…)</span></label><input name="registrar"></div>
-    <div><label>Site name / headline name</label><input name="site_name" placeholder="If different from business name"></div>
-    <div><label>Brand colors <span class="opt">(or “match Mortgage Free Movement”)</span></label><input name="brand_colors"></div>
-    <div><label>Logo / headshot link <span class="opt">(Drive/Dropbox link, or “none yet”)</span></label><input name="logo_link"></div>
+    <div><label>Domain choice *</label><select name="domain_status" required>
+      <option value="">Choose…</option>
+      <option value="own_domain">I own a domain — I will grant DNS/delegate access</option>
+      <option value="free_github">Use the free GitHub Pages address for now</option>
+      <option value="register_domain">I will register a domain in my name</option></select></div>
+    <div><label>Domain <span class="opt">(required unless free GitHub address)</span></label><input name="domain" placeholder="e.g. yournamebooks.com"></div>
+    <div><label>Registrar / DNS host <span class="opt">(GoDaddy, Cloudflare…)</span></label><input name="registrar"></div>
+    <div><label>Your RYU appointment link *</label><input name="ryu_appointment_link" type="url" required placeholder="https://…"></div>
    </div>
-   <label>Short bio / about you for the site <span class="opt">(2–3 sentences, or “write it for me”)</span></label>
-   <textarea name="bio"></textarea>
-   <div class="grid">
-    <div><label>Market / area you serve</label><input name="market" placeholder="e.g. Tampa Bay homeowners"></div>
-    <div><label>Social profile links</label><input name="social_links" placeholder="Facebook, Instagram, YouTube…"></div>
-   </div>
+   <p class="fine">Free option: your site can launch on a free <strong>username.github.io</strong> address. That is not a domain you own, and buyer email cannot be authenticated to it, so a custom domain is recommended when you are ready. Your RYU link is placed behind the QR code in your personalized book and in checkout/access/course next steps.</p>
 
-   <h2>3 · Your offers &amp; pricing</h2>
-   <div class="grid">
-    <div><label>The FLIP Method book price *</label><input name="book_price" value="$4.99" required></div>
-    <div><label>Audiobook add-on price *</label><input name="audio_price" value="$12" required></div>
-    <div><label>Companion course / upsell name &amp; price</label><input name="upsell" placeholder="e.g. Companion Course — $37"></div>
-    <div><label>Course resell price <span class="opt">(if set)</span></label><input name="course_resell_price" placeholder="Leave blank if Larry has not set it yet"></div>
-    <div><label>Refund policy for your book sales</label><input name="refund_policy" placeholder="e.g. All sales final except non-delivery"></div>
-    <div><label>Support email shown to buyers</label><input name="support_email" type="email"></div>
-   </div>
-   <label>Preferred-partner intake link / tracking ID <span class="opt">(if issued to you; otherwise “not yet”)</span></label>
-   <input name="partner_link">
-
-   <h2>4 · Your accounts — status only, never passwords</h2>
-   <p class="fine">Everything is created and owned by you. Tell us where each account stands; we will email the exact invite steps. Stripe identity, bank, and tax verification can only be completed by you.</p>
+   <h2>3 · Your accounts — invites only, never logins/passwords</h2>
+   <p class="fine">Create and own each account. Give us only its status and account email/username; we email the exact invite steps. Stripe identity, bank, and tax verification can only be completed by you. Muse and Telegram are for your training, not needed for this agency build.</p>
    <div class="grid">
     <div><label>Stripe *</label><select name="stripe_status" required><option value="">Choose…</option>
       <option>Activated — can take payments</option><option>Started, verification pending</option><option>Not created yet</option></select></div>
@@ -107,28 +89,19 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <div><label>Brevo (email) *</label><select name="brevo_status" required><option value="">Choose…</option>
       <option>Account created</option><option>Not created yet</option></select></div>
     <div><label>Brevo account email</label><input name="brevo_email" type="email"></div>
-    <div><label>Muse account</label><select name="claude_status"><option value="">Choose…</option>
-      <option>Set up</option><option>Not yet</option></select></div>
-    <div><label>From name / email for buyer emails</label><input name="from_email" placeholder="e.g. Your Name &lt;hello@yourdomain.com&gt;"></div>
    </div>
-   <label class="check"><input type="checkbox" name="invites_ready" value="yes"> I am ready to send account invites/collaborator access when you email me the exact addresses.</label>
+   <label>Anything blocking setup? <span class="opt">(optional)</span></label>
+   <textarea name="notes" placeholder="Example: Stripe verification pending, domain not purchased yet"></textarea>
 
-   <h2>5 · Approvals &amp; launch</h2>
-   <div class="grid">
-    <div><label>Who approves copy, prices &amp; go-live? *</label><input name="approver" required placeholder="Usually: me"></div>
-    <div><label>Target launch date</label><input name="launch_target" type="date"></div>
-   </div>
-   <label>Anything else we should know? <span class="opt">(tech comfort level, questions, special requests)</span></label>
-   <textarea name="notes"></textarea>
-
-   <h2>6 · Acknowledgments</h2>
-   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> I will never send passwords, secret keys, or recovery codes. Access is by invite/collaborator only. *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> I own my domain and accounts and I am responsible for third-party fees (domain, email, Stripe/processor fees, taxes). *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> Nothing goes live and no DNS changes without my approval. My timeline is confirmed once intake and account access are complete.</label>
+   <h2>4 · Acknowledgments</h2>
+   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> I will never send logins, passwords, secret keys, or recovery codes. Access is by invite/delegate only. *</label>
+   <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> I own my accounts/domain and pay third-party costs (domain if chosen, email, Stripe/processor fees, taxes). *</label>
+   <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> This is Larry’s standard setup duplicated and edited with my details — not a custom website or custom pricing/features. *</label>
+   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> Nothing goes live and no DNS changes without my approval. Timeline starts when intake, RYU link, invites, and Stripe activation are complete.</label>
    <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> Setup removes the technical build; it does not guarantee sales, income, enrollments, or payoff results.</label>
 
    <p style="margin-top:26px"><button type="submit" id="submit-btn">Submit my intake — put my order in the queue</button></p>
-   <p class="fine">You can come back and update this form any time before handover. Questions: hello@mortgagefreemovement.com or live chat.</p>
+   <p class="fine">Standard offers/prices are replicated from Larry’s setup: book $4.99, audiobook add-on $12, companion-course upsell $37. Questions: hello@mortgagefreemovement.com or live chat.</p>
   </form>
 
   <div id="done" class="hidden">
@@ -248,7 +221,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      document.getElementById('order-pill').textContent='Order '+r.data.order.order_number+' · intake submitted';
      document.getElementById('done-text').textContent='Order '+r.data.order.order_number+' — intake received and emailed to Larry. A confirmation is on its way to your inbox.';
      document.getElementById('done').classList.remove('hidden');
-     show('Thank you — your full details are in.','ok');window.scrollTo(0,0);
+     show('Thank you — your setup details are in.','ok');window.scrollTo(0,0);
    }else{
      show(r.data.error||'Could not submit. Please check the form and try again.','err');
      if(r.data.field&&form.elements[r.data.field])form.elements[r.data.field].focus();
