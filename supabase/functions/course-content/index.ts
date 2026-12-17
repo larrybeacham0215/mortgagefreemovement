@@ -265,7 +265,8 @@ const MODULES = [
    "Run the sphere announcement sequence: 25 touches in week one",
    "Choose 3 content pillars and draft 12 post hooks",
    "Publish short phone-first videos and run a 20-minute daily engagement routine",
-   "Close each day with a book call to action (page link + 'Ready To Go' text option) and log touches \u2192 conversations \u2192 book sales"
+   "Close each day with a book call to action (page link + 'Ready To Go' text option) and log touches \u2192 conversations \u2192 book sales",
+   "Post the book as a product (never the opportunity) on classified sites with honest digital-ebook disclosure and per-site source tracking"
   ],
   "lessons": [
    {
@@ -291,6 +292,14 @@ const MODULES = [
    {
     "title": "4.6 Daily sales close-out",
     "point": "Before you log off: follow up every open conversation, send the book link to anyone who showed interest, and record touches, conversations, and sales. Front-end sales you keep at 100% before fees/taxes are built one day of activity at a time \u2014 no day, no sales."
+   },
+   {
+    "title": "4.7 The classifieds playbook: sell the book as a product",
+    "point": "THE DISTINCTION THAT KEEPS YOU POSTING: classified sites ban selling an opportunity, services, and business pitches \u2014 but selling a book is selling a product. On classifieds you are a bookseller, full stop. No income claims, no recruiting, no 'join my team', no opportunity language in the listing, title, photos, or first message. The opportunity conversation, if it ever happens, happens later on your own site through your own funnel \u2014 never in the classified ad. THE SITES, IN ORDER OF REAL TRAFFIC: (1) Facebook Marketplace + Facebook Groups \u2014 Marketplace is for products, so list the book honestly as a digital ebook; Groups (local, homeowner, community, book groups) follow each group's own rules \u2014 read them, ask an admin if unsure, and never spam. (2) Nextdoor \u2014 For Sale & Free plus a free business page; homeowner-heavy, high-trust, hyperlocal. (3) OfferUp \u2014 mobile-first product listings. (4) Craigslist \u2014 books/media and general for-sale categories in your city; follow its posting rules, one ad per category per city, no duplicate or keyword-stuffed ads. (5) ClassifiedAds.com \u2014 free general classifieds, long run times. (6) Geebo \u2014 human-moderated, scam-conscious. (7) Locanto, Oodle, Adlandpro \u2014 smaller/international reach; worth a listing for extra exposure, expect modest traffic. Start with Marketplace, Nextdoor, and Craigslist in your city; add the rest once your listing copy is proven. HONEST DIGITAL DISCLOSURE (non-negotiable): title and description must say ebook / digital download, delivered by email/link after checkout on your site \u2014 never imply a physical book ships, never use a photo that suggests otherwise, and state the real price ($4.99). If a site requires a physical item or bans digital goods in that category, do not list there \u2014 a removed listing or banned account costs more than one sale earns. RULES THAT PROTECT YOUR ACCOUNTS: one account, your real name/details; no duplicate ads across cities you don't serve; no bait pricing ($1 / free when it costs $4.99); no income, savings, payoff, or endorsement claims; answer messages like a bookseller ('Yes, it's a digital ebook, here's what it covers, checkout is on my site'); move buyers to your book site for checkout so delivery, add-ons, and follow-up happen in your system; honor every site's terms and remove/refresh listings per its rules instead of reposting around them."
+   },
+   {
+    "title": "4.8 Classified listing templates, lead flow, and source tracking",
+    "point": "TEMPLATE A \u2014 MARKETPLACE / OFFERUP / NEXTDOOR (product listing): Title: 'The FLIP Method \u2014 Ebook (Digital Download) \u2014 Mortgage Payoff Education'. Description: 'Digital ebook, delivered by email after checkout \u2014 no physical book ships. The FLIP Method explains, in plain language, how mortgage interest works and the questions to ask your lender about paying your home off sooner. 15 chapters plus worksheets and a loan calculator. $4.99, instant access. Message me and I'll send the checkout link on my site.' TEMPLATE B \u2014 CRAIGSLIST / CLASSIFIEDADS / GEEBO / LOCANTO / OODLE / ADLANDPRO: Title: 'Homeowner ebook: how mortgage interest really works (digital, $4.99)'. Body: 'I'm a local [city] homeowner educator. I sell a short ebook, The FLIP Method, that walks through how interest is calculated on a 30-year mortgage, why early payments are mostly interest, and eleven questions to ask your lender. It's a digital download (PDF by email), $4.99 on my website \u2014 reply and I'll send the link. Education only, not financial advice; no payoff is promised or guaranteed.' TEMPLATE C \u2014 FACEBOOK GROUP (only where group rules allow product posts): 'Neighbors \u2014 I put together access to an ebook I use with homeowners, The FLIP Method, on how mortgage interest works and paying a home off sooner. It's digital, $4.99, happy to send the link if useful. Admins, please remove if not allowed.' PHOTOS: real book cover image, one inside-page/worksheet screenshot, no stock lifestyle or money imagery, no before/after or income screenshots. LEAD FLOW: listing \u2192 message/reply \u2192 your reply sends your book-site link with a source tag \u2192 buyer checks out on your site (book, audio add-on, upsell) \u2192 delivery email + nurture (Module 6) \u2192 personal follow-up \u2192 qualified homeowner conversation and RYU handoff (Module 7). Never take payment inside a classified app for a digital good unless that platform explicitly supports it and you can still deliver and track the buyer. SOURCE TRACKING: one tagged link per site \u2014 yoursite.com/?src=marketplace, ?src=nextdoor, ?src=offerup, ?src=craigslist-[city], ?src=classifiedads, ?src=geebo, ?src=locanto, ?src=oodle, ?src=adlandpro, ?src=fbgroup-[name] \u2014 and a matching tag in Supabase/Brevo so every lead, sale, and handoff proves which site produced it. Log weekly by source: listings live, messages, link clicks if available, book sales, conversations. Keep posting where sales prove out; retire sites that only produce spam. Refresh cadence: follow each site's renewal rules (typically weekly), update the description seasonally, and never let a stale listing promise a price or format that changed. Watch the lesson videos above, then work from this text and the templates as your reference."
    }
   ],
   "checklist": [
@@ -299,9 +308,11 @@ const MODULES = [
    "Draft 3 pillars and 12 post hooks",
    "Publish 3 short videos and log the links",
    "Keep a 7-day engagement log",
-   "Log 7 straight days of touches, conversations, and book sales (zero is a valid entry \u2014 an unlogged day is not)"
+   "Log 7 straight days of touches, conversations, and book sales (zero is a valid entry \u2014 an unlogged day is not)",
+   "Publish classified book listings on Marketplace, Nextdoor, and Craigslist (then ClassifiedAds/Geebo/Locanto/Oodle/Adlandpro) using the Lesson 4.8 templates, each with its own ?src= tagged link",
+   "Verify a test click/message from each listing carries the right source tag into Supabase/Brevo"
   ],
-  "asset": "Sphere list + 30-day content calendar"
+  "asset": "Sphere list + 30-day content calendar + classifieds listing kit (templates + source-tag sheet)"
  },
  {
   "id": "module-5",
