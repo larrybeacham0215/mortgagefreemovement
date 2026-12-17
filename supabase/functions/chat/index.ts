@@ -31,7 +31,6 @@ const TOPIC_BTNS: Btn[] = [
   { label: "🛡️ Guarantee?", value: "Is there a guarantee?" },
   { label: "🎓 Experience needed?", value: "Do I need experience?" },
   { label: "⏰ Time needed?", value: "How much time does it take?" },
-  { label: "🛠️ Done-For-You?", value: "Tell me about Done For You" },
   B.talkLarry,
 ];
 const SOURCE_BTNS: Btn[] = [
@@ -42,7 +41,7 @@ const SOURCE_BTNS: Btn[] = [
   { label: "Somewhere else", value: "Somewhere else" },
 ];
 
-// ---- Debra Q&A bank: 50 prospect question groups + variations ----
+// ---- Debra Q&A bank: 44 prospect question groups + variations (Larry review v3) ----
 // Generated from the reviewed 50-question list; order = most specific first.
 type QA = { id: number; patterns: RegExp[]; replies: string[]; noFollow?: boolean };
 const QA_BANK: QA[] = [
@@ -69,26 +68,8 @@ const QA_BANK: QA[] = [
   id: 9,
   patterns: [/keep(ing)? 100/i, /100\s?%/i, /revenue split/i, /what cut/i, /your cut/i, /keep everything/i],
   replies: [
-   "On front-end add-on and upsell sales through your own checkout, you keep 100% of the sale price — before Stripe processing fees and your taxes. We don't take a cut of those sales.",
-   "You have resell rights to the book, add-on, and course connected to your own Stripe, exactly as the Launch Kit lays out."
-  ],
-  noFollow: false
- },
- {
-  id: 41,
-  patterns: [/dfy (price|cost|timeline)/i, /done[- ]for[- ]you (price|cost)/i, /how much is done/i, /site be ready/i, /setup cost/i],
-  replies: [
-   "The DFY price and timeline are laid out in Module 0 Lesson 1, and Larry confirms the details with you there before anything is charged — I don't want to quote you a number that isn't final.",
-   "You'd enroll in the $100 training first, watch Lesson 1, and then decide. No obligation to take DFY."
-  ],
-  noFollow: false
- },
- {
-  id: 40,
-  patterns: [/done[- ]for[- ]you/i, /\bdfy\b/i, /build it for me/i, /agency setup/i, /what do you build/i],
-  replies: [
-   "Done-For-You is Larry's agency option in Module 0 Lesson 1: your book site, checkout, upsell, email, and chat flow built and connected to your own Stripe — you own every account.",
-   "It's for the folks who'd rather skip the technical setup. You enroll first, then decide in Lesson 1 with full details in front of you."
+   "On front-end add-on and upsell sales through your own checkout, you keep 100% of the sale price. We don't take a cut of those sales.",
+   "And we show you how to set all of this up in your training."
   ],
   noFollow: false
  },
@@ -132,8 +113,8 @@ const QA_BANK: QA[] = [
   id: 11,
   patterns: [/hidden (fees|costs|charges)/i, /other costs/i, /what else.*pay/i, /ongoing (expenses|costs)/i, /all[- ]in price/i, /upsells? i must buy/i, /must buy/i],
   replies: [
-   "No hidden training fees and no required upsell to access what you bought. Like any small business, you may choose optional tools as you grow — your own domain, for example — and the training shows what's needed vs. optional before you spend.",
-   "The optional Done-For-You setup is exactly that: optional, priced in Module 0 Lesson 1, and Larry confirms the details there."
+   "No hidden training fees and no required upsell to access what you bought. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place.",
+   "The only optional setup charge is if you want us to build everything for you: our agency setup is $67 one-time. Otherwise, setup is free. Like any small business, you may later choose optional tools as you grow, and the training shows what's needed vs. optional before you spend."
   ],
   noFollow: false
  },
@@ -141,7 +122,7 @@ const QA_BANK: QA[] = [
   id: 12,
   patterns: [/monthly/i, /subscription/i, /\brenew/i, /membership fee/i, /annual fee/i, /every month/i],
   replies: [
-   "No subscription, no monthly fee, no renewal on the training. $100 one-time, and the course is yours to work through."
+   "No subscription, no monthly fee, no renewal on the training. $100 one-time, and the course is yours to work through. Even the system setup is free unless you choose the optional $67 agency setup — so you'll have a free site in place."
   ],
   noFollow: false
  },
@@ -180,37 +161,10 @@ const QA_BANK: QA[] = [
   noFollow: false
  },
  {
-  id: 42,
-  patterns: [/resell/i, /what can i sell/i, /own the products/i],
-  replies: [
-   "You get resell rights to the book, the add-on, and the course, connected to your own Stripe — you keep 100% of add-on/upsell sale prices before fees/taxes.",
-   "The Launch Kit covers the terms: approved positioning, required disclaimers, no income guarantees in your marketing, and no giving the products away free."
-  ],
-  noFollow: false
- },
- {
-  id: 43,
-  patterns: [/\bstripe\b/i, /get paid front/i],
-  replies: [
-   "Stripe is the payment processor that lets your book site take cards. Your own Stripe means front-end sales pay YOU directly — that's how daily sales and keeping 100% of add-on/upsell sale prices works.",
-   "The training walks you through opening and connecting it step by step; Done-For-You can handle the connection if you prefer."
-  ],
-  noFollow: false
- },
- {
-  id: 25,
-  patterns: [/\bmuse\b/i],
-  replies: [
-   "Muse is the AI assistant the training teaches you to build your book site and setup with — think of it as your on-call builder, the same way Larry built his.",
-   "The course walks you through setting up your account step by step, including joining the group for your tokens. Plan details are covered in that lesson so you see exactly what's needed before you commit to anything."
-  ],
-  noFollow: false
- },
- {
   id: 29,
   patterns: [/\bmlm\b/i, /pyramid/i, /\brecruit/i, /\bdownline\b/i, /network marketing/i],
   replies: [
-   "No — there's no downline and your income isn't built on recruiting. You earn from your own front-end sales (keep 100% of add-on/upsell sale prices before fees/taxes) and $1,000 per homeowner who enrolls through the back-end partner, paid weekly.",
+   "No — there's no downline and your income isn't built on recruiting. You earn from your own front-end sales (keep 100% of add-on/upsell sale prices) and $1,000 per homeowner who enrolls through the back-end partner, paid weekly.",
    "If you later share the training, that's your choice under the resell terms — not a recruiting structure."
   ],
   noFollow: false
@@ -242,11 +196,20 @@ const QA_BANK: QA[] = [
   noFollow: false
  },
  {
-  id: 2,
-  patterns: [/who (is|are) (larry|you|debra)/i, /who runs/i, /who is the owner/i, /\bbeacham\b/i],
+  id: 51,
+  patterns: [/who is larry/i, /tell me about larry/i, /larry beacham/i, /who is the owner/i, /who runs (this|it|the company)/i, /\bbeacham\b/i, /larry'?s background/i, /who founded/i],
   replies: [
-   "I'm Debra, Larry's assistant here at Mortgage Free Movement. Larry Beacham is the owner — it's operated by Beacham Enterprises in Odessa, Florida, and Larry wrote The FLIP Method book and built this training.",
-   "Want Larry to answer anything personally? Tap Talk to Larry and leave your email, and I'll flag it for him."
+   "Larry Beacham is the owner of Mortgage Free Movement, operated by Beacham Enterprises in Odessa, Florida. He wrote The FLIP Method book and built this training to help more homeowners understand what their mortgage interest is really costing them — and to train others to start those conversations.",
+   "I'm Debra, his assistant here in chat. Want Larry to answer anything personally? Tap Talk to Larry and leave your email, and I'll flag it for him."
+  ],
+  noFollow: false
+ },
+ {
+  id: 2,
+  patterns: [/who are you/i, /who is debra/i, /are you debra/i],
+  replies: [
+   "I'm Debra, Larry's assistant here at Mortgage Free Movement. I answer questions, confirm you've watched Step One and Step Two, and walk you to checkout when you're ready — and I flag anything that needs Larry personally.",
+   "Want Larry to answer anything himself? Tap Talk to Larry and leave your email."
   ],
   noFollow: false
  },
@@ -254,7 +217,7 @@ const QA_BANK: QA[] = [
   id: 10,
   patterns: [/how much (is it|does it cost|do i pay)/i, /what('s| is) the (price|cost)/i, /\bcost\b/i, /\bprice\b/i, /\$100/i, /what do i pay/i],
   replies: [
-   "Remote MPA Certification Training + Launch Kit is $100, one-time. That's the training price to get started.",
+   "Remote MPA Certification Training + Launch Kit is $100, one-time. That's the training price to get started. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place — unless you choose the optional $67 agency setup where we build everything for you.",
    "Checkout is through Stripe, so your card details go to Stripe — never to us or this chat."
   ],
   noFollow: false
@@ -289,7 +252,7 @@ const QA_BANK: QA[] = [
   patterns: [/how much (can|will|do|does).*(make|earn)/i, /average (income|earnings)/i, /realistically make/i, /make \$?1,?000 a week/i, /what will i earn/i],
   replies: [
    "I can't promise an amount — anyone who does isn't being straight with you. Earnings depend on your daily activity, follow-through, and market response, and many participants may earn little or nothing.",
-   "The structure is: front-end daily book/add-on/upsell sales through your own checkout (keep 100% of add-on/upsell sale prices before fees/taxes), plus $1,000 per homeowner who enrolls through our back-end partner, paid weekly. What you do with that structure is up to you."
+   "The structure is: front-end daily book/add-on/upsell sales through your own checkout (keep 100% of add-on/upsell sale prices), plus $1,000 per homeowner who enrolls through our back-end partner, paid weekly. What you do with that structure is up to you."
   ],
   noFollow: false
  },
@@ -306,7 +269,7 @@ const QA_BANK: QA[] = [
   id: 7,
   patterns: [/paid daily/i, /pay(s|ing)? (me )?daily/i, /daily (pay|sales|income)/i, /who pays me/i, /front[- ]end money/i],
   replies: [
-   "Front-end sales happen through YOUR OWN checkout — your book site, your Stripe — so daily sales land in your account on Stripe's payout schedule, not ours. You keep 100% of add-on/upsell sale prices before processing fees and taxes.",
+   "Front-end sales happen through your own checkout — and we show you how to set all of this up in your training — so daily sales land in your account on your payment processor's payout schedule, not ours. You keep 100% of add-on/upsell sale prices.",
    "The back end is different: $1,000 per homeowner who enrolls through our partner, paid weekly. Daily front end, weekly back end — and neither is guaranteed; both depend on your activity."
   ],
   noFollow: false
@@ -358,8 +321,8 @@ const QA_BANK: QA[] = [
   id: 23,
   patterns: [/not technical/i, /bad with computers/i, /setup hard/i, /tech skills/i, /stuck technically/i],
   replies: [
-   "Yes — the modules spell out every step in plain language, and about 20–30% of people still prefer not to do setup themselves. For them, Module 0 Lesson 1 offers our Done-For-You agency setup.",
-   "Either way you own your accounts; DFY just means Larry's agency builds it with you."
+   "Yes — the modules spell out every step in plain language, and we show you how to set all of this up in your training. The system setup itself is free, so you'll have a free site in place.",
+   "About 20–30% of people still prefer not to do setup themselves. For them, Module 0 Lesson 1 offers our agency setup for $67 one-time — we build everything for you. Either way, you own your accounts."
   ],
   noFollow: false
  },
@@ -367,7 +330,7 @@ const QA_BANK: QA[] = [
   id: 24,
   patterns: [/\bequipment\b/i, /need a laptop/i, /from my phone/i, /\binternet\b/i, /what tools/i],
   replies: [
-   "A phone or laptop and internet access. That's the starting kit — the course walks you through every account and page, and Done-For-You exists if you'd rather we build the technical side."
+   "A phone or laptop and internet access. That's the starting kit — the course walks you through every account and page, and the system setup is free. If you'd rather we build everything for you, the optional agency setup is $67 one-time."
   ],
   noFollow: false
  },
@@ -386,24 +349,6 @@ const QA_BANK: QA[] = [
   replies: [
    "No door-knocking and no cold-call script mill. You market online, people raise their hand, and you have real conversations — chat, message, or call — with homeowners who showed interest.",
    "You do talk with people; that's the human part. The training gives you the words so you're educating, not pressuring."
-  ],
-  noFollow: false
- },
- {
-  id: 35,
-  patterns: [/why would homeowners/i, /who is this for/i, /real demand/i, /who'?s the customer/i, /care about payoff/i],
-  replies: [
-   "Because most homeowners have never seen, in plain numbers, how much interest they'll pay over 30 years — the book shows them and offers a payoff approach. Curiosity plus a $4.99 price point makes it an easy first step.",
-   "Demand still has to be earned with your marketing activity; no sales volume is guaranteed."
-  ],
-  noFollow: false
- },
- {
-  id: 27,
-  patterns: [/flip method/i, /what'?s in the book/i, /\bbook\b/i, /\baudiobook\b/i, /\bebook\b/i, /homeowners get/i],
-  replies: [
-   "The FLIP Method is Larry's book helping homeowners see what their mortgage interest is really costing them and how a payoff approach can work. On Larry's site it's $4.99, with a $12 audiobook add-on and a $37 companion course upsell.",
-   "Your training teaches you to build your own version with resell rights on your own Stripe — that's your daily-sales front end. Sales depend on your activity and aren't guaranteed."
   ],
   noFollow: false
  },
@@ -455,7 +400,7 @@ const QA_BANK: QA[] = [
   id: 45,
   patterns: [/spend.*ads/i, /advertising budget/i, /free marketing/i, /ad (costs|spend)/i, /no ad spend/i],
   replies: [
-   "You can start with free/organic activity — posts, listings, conversations — and the training shows those first. Paid ads are optional later, at a budget you choose; nobody requires ad spend to begin.",
+   "You can start with free/organic activity — posts, listings, conversations — and the training shows those first. Even the system setup is free unless you choose the optional $67 agency setup, so you'll have a free site in place. Paid ads are optional later, at a budget you choose; nobody requires ad spend to begin.",
    "Any marketing spend is your business decision, and returns aren't guaranteed, so start lean and test."
   ],
   noFollow: false
@@ -491,7 +436,7 @@ const QA_BANK: QA[] = [
   patterns: [/how does it work/i, /how it works/i, /what is this/i, /\bexplain\b/i],
   replies: [
    "Here's the short version: you learn to help everyday homeowners understand what their mortgage is really costing them — and earn two ways doing it.",
-   "Front-end daily book/add-on/upsell sales through your own checkout (keep 100% of add-on/upsell sale prices before fees/taxes), plus $1,000 per homeowner who enrolls through our back-end partner, paid weekly. The training walks you through positioning, conversations, setup, and handoff step by step."
+   "Front-end daily book/add-on/upsell sales through your own checkout (keep 100% of add-on/upsell sale prices), plus $1,000 per homeowner who enrolls through our back-end partner, paid weekly. The training walks you through positioning, conversations, setup, and handoff step by step."
   ],
   noFollow: false
  },
@@ -499,7 +444,7 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/what do i get/i, /what'?s included/i, /course include/i, /\bmodules\b/i, /training include/i],
   replies: [
-   "You get Remote MPA Certification Training + Launch Kit: Modules 0–9, step-by-step setup of your own book site/checkout with resell rights to the book, add-on and course on your own Stripe, conversation guides, checklists, and community support.",
+   "You get Remote MPA Certification Training + Launch Kit: Modules 0–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus conversation guides, checklists, and community support. If you'd rather we build everything for you, the optional agency setup is $67 one-time.",
    "One-time $100, with the conditional guarantee I can walk you through."
   ],
   noFollow: false
@@ -548,7 +493,7 @@ function flow(msg: string, conv: any): Out {
     if (/(guarantee|refund|risk|cost|price|how much|pay)/.test(question))
       return pick(["Does that help?", "Sound fair?", "Make sense?", "Feel better about that? What else is on your mind?",
         "Anything about that you'd like me to clarify?"], question);
-    if (/(how does it work|what is this|explain|experience|time|hours|schedule|done for you|included|modules)/.test(question))
+    if (/(how does it work|what is this|explain|experience|time|hours|schedule|included|modules)/.test(question))
       return pick(["Make sense so far?", "Does that help?", "Sound doable?", "What else would you like to know?",
         "Want me to go deeper on any of that?"], question);
     return pick(["Does that help?", "Sound good?", "Make sense?", "What else can I answer for you?",
@@ -588,7 +533,15 @@ function flow(msg: string, conv: any): Out {
       "Watch both in full, then tap below (or just tell me) and we'll pick right back up. Questions in the meantime? Ask away."],
     buttons: [B.showVideos, B.watchedNow, B.questions],
   });
-  const watchedYesOut = (): Out => ({ ...askName(`Perfect${first} — thanks for watching both in full. 🙌`), watched: true });
+  const vp: any[] = Array.isArray(conv._video_progress) ? conv._video_progress : [];
+  const vpNote = vp.length ? (() => {
+    const one = vp.find((r: any) => r.video_id === "step-one");
+    const two = vp.find((r: any) => r.video_id === "step-two");
+    if (one?.completed && two?.completed) return " I can see both videos show as completed on our end too — nicely done. ✓";
+    const parts = [one ? `Step One ${one.percent}%` : null, two ? `Step Two ${two.percent}%` : null].filter(Boolean);
+    return parts.length ? ` (Our tracker shows ${parts.join(" and ")} watched so far.)` : "";
+  })() : "";
+  const watchedYesOut = (): Out => ({ ...askName(`Perfect${first} — thanks for watching both in full. 🙌${vpNote}`), watched: true });
 
   // Escalations first (payment/complaint/legal/access) — never lose these in the flow.
   if (has("chargeback", "lawyer", "attorney", "complaint", "payment failed", "card declined", "declined", "dispute", "sue", "charged me", "refund my", "i want a refund", "cancel my enrollment")) {
@@ -715,7 +668,7 @@ function flow(msg: string, conv: any): Out {
         buttons: [B.skip, B.another] };
     }
     return { stage: "unknown_fallback",
-      replies: ["Good question — I don't want to guess at that one. Here's what I can answer right here: how it works, how you earn, cost, guarantee, experience, time, and Done-For-You. Tap a topic or rephrase it for me?",
+      replies: ["Good question — I don't want to guess at that one. Here's what I can answer right here: how it works, how you earn, cost, guarantee, experience, and time. Tap a topic or rephrase it for me?",
         "If you'd rather Larry answer personally, tap Talk to Larry."],
       buttons: [...TOPIC_BTNS, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
   }
@@ -773,6 +726,9 @@ Deno.serve(async (req) => {
     out = greeting(reset, conv);
   } else {
     await client.from("chat_messages").insert({ conversation_id: conv.id, role: "visitor", body: message, ip_hash: ipHash });
+    const { data: vpRows } = await client.from("video_progress")
+      .select("video_id,percent,completed").eq("visitor_id", visitor);
+    conv = { ...conv, _video_progress: vpRows ?? [] };
     out = flow(message, conv);
     updates.summary = ((conv.summary || "") + " | " + message.slice(0, 120)).slice(-800);
   }
