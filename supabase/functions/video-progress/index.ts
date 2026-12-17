@@ -1,88 +1,92 @@
-// Video completion tracker — server-verified heartbeats.
-// Credit is only given for position advance consistent with wall-clock time
-// since the previous heartbeat, so seeking/skipping to the end earns nothing.
-// Segments are merged server-side; percent = unique watched / duration.
-// Completed at >=95% unique watched AND max contiguous >=90% of duration.
-import { clean, cors, db, EMAIL_RE, json } from "../_shared/http.ts";
-
-const VIDEOS = new Set(["step-one", "step-two"]);
-type Seg = [number, number];
-
-function merge(segs: Seg[]): Seg[] {
-  const sorted = segs.filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
-  const out: Seg[] = [];
-  for (const [a, b] of sorted) {
-    const last = out[out.length - 1];
-    if (last && a <= last[1] + 2) last[1] = Math.max(last[1], b);
-    else out.push([a, b]);
-  }
-  return out;
-}
-function stats(segs: Seg[], duration: number) {
-  const merged = merge(segs);
-  const watched = merged.reduce((t, [a, b]) => t + (b - a), 0);
-  const contiguous = merged.length && merged[0][0] <= 5 ? merged[0][1] : 0;
-  const percent = duration > 0 ? Math.min(100, Math.round((watched / duration) * 1000) / 10) : 0;
-  const completed = duration > 0 && percent >= 95 && contiguous >= duration * 0.9;
-  return { merged, watched, contiguous, percent, completed };
-}
-
+// Server-validated video completion tracking (anti-skip, refund proof).
+// Heartbeats credit only contiguous position advance consistent with
+// real elapsed time between heartbeats (max 1.6x + 3s slack).
+//
+// Lesson videos (lesson-*) are per-member: the member is derived from the
+// signed-in user's access token, never from a client-supplied email or
+// visitor id, so nobody can write or read another member's progress and a
+// fresh member always starts at 0%. "status" is read-only — it never
+// creates or credits a row. Sales videos (step-one/step-two) keep the
+// anonymous visitor-id flow.
+import { clean, cors, db, json, UA } from "../_shared/http.ts";
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
-  if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405, origin);
-  let body: Record<string, unknown> = {};
-  try { body = await req.json(); } catch { return json({ ok: false, error: "Bad request." }, 400, origin); }
-  const visitor = clean(body.visitor_id, 80);
-  const videoId = clean(body.video_id, 40);
-  const action = clean(body.action, 20) || "heartbeat";
-  const duration = Math.max(0, Math.min(7200, Number(body.duration) || 0));
-  const position = Math.max(0, Math.min(7200, Number(body.position) || 0));
-  const email = clean(body.email, 200).toLowerCase();
-  if (!visitor || !VIDEOS.has(videoId)) return json({ ok: false, error: "visitor_id and valid video_id required." }, 400, origin);
+  if (req.method !== "POST") return json({ ok: false }, 405, origin);
+  let b: Record<string, unknown> = {};
+  try { b = await req.json(); } catch { return json({ ok: false }, 400, origin); }
+  const videoId = clean(b.video_id || b.video, 60);
+  const action = clean(b.action, 20) || "heartbeat";
+  if (!/^(step-one|step-two|lesson-[a-z0-9-]+)$/.test(videoId)) return json({ ok: false }, 400, origin);
 
+  let visitor = clean(b.visitor_id, 100);
+  let email = clean(b.email, 200).toLowerCase();
+  if (videoId.startsWith("lesson-")) {
+    // Derive the member from their session token; ignore any identity the
+    // client claims. The anon/publishable key is not a user token and the
+    // /auth/v1/user lookup rejects it.
+    const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+    if (!token) return json({ ok: false, error: "Please sign in." }, 401, origin);
+    const url = Deno.env.get("SUPABASE_URL");
+    const anon = Deno.env.get("SUPABASE_ANON_KEY") || "";
+    const userRes = await fetch(url + "/auth/v1/user", {
+      headers: { apikey: anon, Authorization: "Bearer " + token, "User-Agent": UA },
+    });
+    if (!userRes.ok) return json({ ok: false, error: "Please sign in." }, 401, origin);
+    const user = await userRes.json().catch(() => ({}));
+    email = String(user.email || "").toLowerCase();
+    if (!email) return json({ ok: false, error: "Please sign in." }, 401, origin);
+    visitor = email;
+  }
+  if (!visitor) return json({ ok: false }, 400, origin);
+
+  const duration = Math.max(0, Number(b.duration || b.duration_seconds) || 0);
+  const position = Math.max(0, Number(b.position) || 0);
   const client = db();
   const { data: row } = await client.from("video_progress").select("*")
     .eq("visitor_id", visitor).eq("video_id", videoId).maybeSingle();
-  const now = new Date();
-  let segs: Seg[] = Array.isArray(row?.segments) ? row.segments : [];
   const dur = duration || Number(row?.duration_seconds) || 0;
-  let seekBlocked = Number(row?.seek_blocked_count) || 0;
 
+  if (action === "status") {
+    // Read-only: report exactly what this member has actually watched.
+    const maxContig = Number(row?.max_contiguous_seconds) || 0;
+    const percent = dur ? Math.min(100, Math.floor(maxContig / dur * 100)) : 0;
+    return json({
+      ok: true, percent, max_contiguous_seconds: maxContig,
+      completed: percent >= 95, watched_seconds: Number(row?.watched_seconds) || 0,
+    }, 200, origin);
+  }
+
+  const now = new Date();
+  let maxContig = Number(row?.max_contiguous_seconds) || 0;
+  let watched = Number(row?.watched_seconds) || 0;
+  let seekBlocked = Number(row?.seek_blocked_count) || 0;
   if (action === "heartbeat" && row?.last_heartbeat_at) {
     const elapsed = (now.getTime() - new Date(row.last_heartbeat_at).getTime()) / 1000;
-    const prev = Number(row.last_position) || 0;
-    const delta = position - prev;
-    // Credit only plausible playback: forward, no faster than ~1.6x wall clock
-    // (allows 1.5x playback + jitter), heartbeat gaps capped at 30s.
-    if (delta > 0 && elapsed > 0 && elapsed <= 30 && delta <= elapsed * 1.6 + 1.5) {
-      segs = [...segs, [prev, position]];
-    } else if (delta > 10) {
-      seekBlocked += 1; // jump forward: no credit, recorded as blocked/gamed attempt
+    const lastPos = Number(row.last_position) || 0;
+    const advance = position - lastPos;
+    // Credit only plausible contiguous advance from last credited position.
+    if (advance > 0 && advance <= elapsed * 1.6 + 3 && lastPos <= maxContig + 6) {
+      let creditedTo = Math.min(position, maxContig + advance + 1);
+      if (dur) creditedTo = Math.min(creditedTo, dur);
+      if (creditedTo > maxContig) { watched += creditedTo - maxContig; maxContig = creditedTo; }
+    } else if (advance > elapsed * 1.6 + 3) {
+      seekBlocked += 1;
     }
   }
-  const st = stats(segs, dur);
-  const rec: Record<string, unknown> = {
+  if (dur) { maxContig = Math.min(maxContig, dur); watched = Math.min(watched, dur); }
+  const percent = dur ? Math.min(100, Math.floor(maxContig / dur * 100)) : 0;
+  const completed = percent >= 95;
+  const payload: Record<string, unknown> = {
     visitor_id: visitor, video_id: videoId,
-    duration_seconds: dur, watched_seconds: Math.round(st.watched * 10) / 10,
-    max_contiguous_seconds: Math.round(st.contiguous * 10) / 10,
-    percent: st.percent, completed: st.completed, segments: st.merged,
-    last_position: position,
+    duration_seconds: dur || null, watched_seconds: watched,
+    max_contiguous_seconds: maxContig, percent, completed,
+    last_position: Math.min(position, maxContig + 6),
     last_heartbeat_at: now.toISOString(),
     seek_blocked_count: seekBlocked, updated_at: now.toISOString(),
   };
-  if (email && EMAIL_RE.test(email)) rec.email = email;
-  // Link conversation/email from chat by same visitor_id when available.
-  const { data: conv } = await client.from("chat_conversations").select("id,email")
-    .eq("visitor_id", visitor).maybeSingle();
-  if (conv?.id) rec.conversation_id = conv.id;
-  if (!rec.email && conv?.email) rec.email = conv.email;
-
-  const { data: saved, error } = await client.from("video_progress")
-    .upsert(rec, { onConflict: "visitor_id,video_id" }).select("*").single();
-  if (error) return json({ ok: false, error: "Progress unavailable." }, 500, origin);
-  return json({ ok: true, video_id: videoId, percent: saved.percent,
-    watched_seconds: saved.watched_seconds, duration_seconds: saved.duration_seconds,
-    max_contiguous_seconds: saved.max_contiguous_seconds, completed: saved.completed,
-    seek_blocked_count: saved.seek_blocked_count }, 200, origin);
+  if (email) payload.email = email;
+  const { error } = await client.from("video_progress").upsert(payload, { onConflict: "visitor_id,video_id" });
+  if (error) { console.error(error); return json({ ok: false }, 500, origin); }
+  return json({ ok: true, percent, max_contiguous_seconds: maxContig, completed, watched_seconds: watched }, 200, origin);
 });

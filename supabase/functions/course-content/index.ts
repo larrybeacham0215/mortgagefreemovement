@@ -4,7 +4,7 @@
 // Larry grants MPSs resell rights to The FLIP Method book, the add-on(s), and
 // this course, sold through the MPS's OWN Stripe account, keeping 100% of
 // front-end sale prices before processor fees, refunds, and taxes (terms
-// summary in Lesson 0.8; final legal terms govern). Module 0 Lesson 1 is the
+// summary in Lesson 0.8; final legal terms govern). Orientation Lesson 2 (0.1) is the
 // optional 'Done For You' agency setup offer ($67 one-time; checkout in Lesson 0.1 — set by
 // Larry]) for non-technical MPSs. Back end unchanged: $1,000 per homeowner
 // enrolled through Replace Your University, paid weekly by RYU. All earnings
@@ -14,19 +14,25 @@ import { clean, cors, db, json } from "../_shared/http.ts";
 const MODULES = [
  {
   "id": "module-0",
-  "title": "Module 0 — Orientation: You Are Opening a Business",
+  "title": "Orientation — You Are Opening a Business",
   "lessons": [
    {
-    "title": "0.1 FIRST: Done For You — let Larry's agency build your funnel (optional)",
-    "point": "WATCH THIS FIRST — before any setup lesson. If you are not technical, you do not have to build the funnel yourself. Larry's agency offers a one-time 'Done For You' (DFY) setup for $67, paid once through the checkout in this lesson. This exists for the roughly 20–30% of MPSs who would rather sell than configure accounts, DNS, and webhooks; the other 70–80% build it themselves with Muse/Ace in Module 3, step by step. VIDEO SCRIPT (record as-is or follow as an outline): 'Welcome in. Before we touch a single setting, you have one decision to make, and I want you to make it honestly. In this course you will learn to build your own version of my book site — the same model running at mortgagefreemovement.com — using Muse, which I call Ace, connected to your own GitHub, Supabase, Brevo, and Stripe. Module 3 spells out every step and gives you the exact prompts to paste in, so a non-technical person can do it. But I know some of you — honestly, about twenty to thirty percent — do not want to build anything. You want to talk to homeowners and sell books. So my agency will build the whole front end for you, once, for $67. That includes your site and pages, your checkout and upsell wired to your own Stripe so you keep one hundred percent of your front-end sales before fees and taxes, your email and delivery setup, and your text Ready To Go flow — tested end to end before we hand it over. You still own every account; we never own your business. What it does not include is your daily activity: no setup, mine or yours, guarantees book sales, course sales, homeowner enrollments, income, or any mortgage payoff result. Those depend on you showing up daily and on homeowner decisions. If that sounds like the right trade, use the checkout link on this lesson, then complete the intake form so we can start. If you would rather build it yourself and learn the skill, skip this, go to Lesson 0.2, and Module 3 will walk you through it prompt by prompt. Either path leads to the same business — pick the one you will actually finish.' WHAT DFY INCLUDES: (1) build of your book-site funnel modeled on the root mortgagefreemovement.com site — sales/book page, checkout, add-on/upsell step, thank-you page, privacy/terms/disclaimer pages; (2) GitHub Pages publishing on your domain/subdomain, including DNS records you approve at your registrar; (3) Supabase leads/orders setup (and auth/gated delivery if your offer uses it); (4) Brevo sender/list/tags plus welcome, delivery, and next-step emails; (5) Stripe products/prices and hosted Checkout for the book ($4.99), audio add-on ($12), your add-on/upsell and course-resell offers at the prices in your intake, with the payment webhook wired to delivery; (6) your text 'Ready To Go' inbound flow with confirmation text and consent logging; (7) an end-to-end test (test purchase, delivery email, confirmation text, test refund) and a handover walkthrough of where everything lives. WHAT DFY EXCLUDES: your daily sales activity, content, ads or ad spend, lead generation, homeowner conversations and handoffs, ongoing management or edits after handover (unless separately agreed in writing), third-party fees (domain, texting, email, Stripe/processor fees, taxes), legal/tax advice, and any guarantee of sales, income, RYU enrollments, or payoff outcomes. TIMELINE: confirmed after your completed intake and account access are received. The clock starts only when intake is complete and every item below is provided; delays in approvals or account verification extend it. WHAT YOU MUST PROVIDE: (1) your own accounts, created in your name — GitHub, Supabase, Brevo, Stripe, your domain registrar, and your text-number provider — with agency access invited where the tool allows it (never send your passwords; use invites/collaborator access and keep two-factor authentication on); (2) your domain (or approval to register one in your name at your cost); (3) your Stripe account fully activated by you — identity/bank/tax verification can only be completed by the account owner; (4) business information: legal/business name, contact email, text number, refund/contact details, and the prices for your add-on/upsell and course-resell offers; (5) timely approvals: page copy, prices, and the final go-live sign-off. Nothing goes live, and no DNS is changed, without your approval. PRICE AND CHECKOUT: one-time fee of $67 through the checkout in this lesson. Do not pay anyone else claiming to sell this setup. DECISION RULE: choose DFY if technical setup is the thing most likely to stop you launching; choose DIY (Module 3) if you want the skill and can follow prompts step by step. Do not stall in between — an unbuilt funnel sells nothing on either path."
+    "id": "lesson-orientation-welcome",
+    "title": "Welcome — your tour of the training",
+    "point": "Welcome in — I'm Debra, your guide through every lesson. This tour shows you what you are building (a faceless business: position The FLIP Method book as the bait, earn daily on the front end, $1,000 per homeowner who enrolls with our preferred partner on the back end), how the classroom works (modules and lessons on the left, video and notes on the right, mark each lesson complete and watch your progress bar move, checklist at the end of every module), and what is coming: Orientation (your build decision, how you get paid, your first 7 days, the guarantee, tools, resell rights), Module 1 Foundations, Module 2 Positioning, Module 3 Build Your Book Site, Modules 4–5 Lead Generation, Module 6 Capture and Nurture, Module 7 Conversations and Handoff, Module 8 Your Operating System, and Module 9 Graduation and Certification. Start today: finish Orientation, make your build decision, start your dated activity log, and block your calendar. You are never alone — Larry and Debra are with you every step."
+   },
+   {
+    "id": "lesson-orientation-agency",
+    "title": "Done For You agency setup — optional ($67)",
+    "point": "Agency setup is NOT required. The training videos walk the entire build step by step, and Module 3 gives you the exact prompts, so you can build it yourself and learn the skill. This optional Done For You offer is for MPSs who are scared of the tech, are non-technical, or would rather leverage their time selling than configuring accounts, DNS, and webhooks. For a one-time $67, Larry's agency builds your book-site funnel for you on your own accounts: your sales/book page, checkout and upsell wired to your own Stripe (book $4.99, audio add-on $12, your add-on/upsell and course-resell offers at the prices in your intake), email and delivery setup in Brevo, leads/orders in Supabase, Debra live chat, privacy/terms pages, and publishing on your domain. Everything is tested end to end before handover \u2014 test purchase, delivery emails, lead capture, chat, and a test refund \u2014 so your site goes live working, with no issues left for you to debug. You own every account and keep 100% of your front-end sales before processor fees, refunds, and taxes; access is by invite/collaborator only and you never send passwords. Stripe identity, bank, and tax verification can only be completed by you. What it does not include: your daily activity, content, ads or ad spend, lead generation, ongoing edits after handover unless separately agreed in writing, third-party fees (domain, email, Stripe/processor fees, taxes), or any guarantee of sales, income, enrollments, or payoff results. HOW IT WORKS: use the checkout button below this video to purchase first. Right after payment you land on a thank-you page requesting your full details \u2014 complete that intake form and your order enters our queue. Larry is notified on payment and again when your intake arrives. Your timeline is confirmed once your intake and account access are complete, and nothing goes live and no DNS changes without your approval. If you would rather build it yourself, skip this lesson and go to Module 3 \u2014 either path leads to the same business. Pick the one you will actually finish, and do not stall in between."
    },
    {
     "title": "0.2 Welcome: the new-agent mindset",
-    "point": "Understand that training gives you assets and competence; daily activity turns them into book sales, conversations, and handoffs. No activity, no pipeline — on either side of the model. Whether your funnel is built by you with Muse/Ace or for you under Done For You (Lesson 0.1), the selling is still yours."
+    "point": "Understand that training gives you assets and competence; daily activity turns them into book sales, conversations, and handoffs. No activity, no pipeline — on either side of the model. Whether your funnel is built by you with Muse/Ace or for you under Done For You (Orientation Lesson 2), the selling is still yours."
    },
    {
     "title": "0.3 How the pieces fit — and the site you are copying",
-    "point": "Larry's front end brings people in, this course trains you, and you then build your own version of Larry's book site — the root mortgagefreemovement.com model — using Muse/Ace (Module 3), or Larry's agency builds it for you (Lesson 0.1). The FLIP Method book opens homeowner conversations and produces your daily front-end sales under your resell rights (Lesson 0.8), the course itself is also yours to resell through your own Stripe, and qualified homeowners are handed into the Replace Your University process for the back end."
+    "point": "Larry's front end brings people in, this course trains you, and you then build your own version of Larry's book site — the root mortgagefreemovement.com model — using Muse/Ace (Module 3), or Larry's agency builds it for you (Orientation Lesson 2). The FLIP Method book opens homeowner conversations and produces your daily front-end sales under your resell rights (Lesson 0.8), the course itself is also yours to resell through your own Stripe, and qualified homeowners are handed into the Replace Your University process for the back end."
    },
    {
     "title": "0.4 How you get paid — front end and back end",
@@ -34,7 +40,7 @@ const MODULES = [
    },
    {
     "title": "0.5 Your first 7 days, hour by hour",
-    "point": "Day 1: watch Lesson 0.1 and choose Done For You or DIY; if DFY, complete the $67 agency-setup checkout in Lesson 0.1 and the intake form, then create the accounts the agency needs access to. Days 1–7 otherwise: profiles live, niche chosen, CRM and email list created, sphere list built (Modules 0–2), accounts created (Lesson 0.7), then your front-end funnel build starts in Module 3 — or, on DFY, you supply accounts/domain/Stripe/business info and approve drafts while you work Modules 1, 2, 4, and 5."
+    "point": "Day 1: watch Orientation Lesson 2 and choose Done For You or DIY; if DFY, complete the $67 agency-setup checkout below that video and the intake form, then create the accounts the agency needs access to. Days 1–7 otherwise: profiles live, niche chosen, CRM and email list created, sphere list built (Orientation–Module 2), accounts created (Lesson 0.7), then your front-end funnel build starts in Module 3 — or, on DFY, you supply accounts/domain/Stripe/business info and approve drafts while you work Modules 1, 2, 4, and 5."
    },
    {
     "title": "0.6 The guarantee, in plain terms — and what it is not",
@@ -50,7 +56,8 @@ const MODULES = [
    }
   ],
   "checklist": [
-   "Watch Lesson 0.1 and record your decision: Done For You ($67 one-time, checkout in Lesson 0.1) or DIY with Muse/Ace in Module 3 — no stalling between paths",
+   "Watch the Welcome tour (Orientation Lesson 1) and mark it complete",
+   "Watch Orientation Lesson 2 and record your decision: Done For You ($67 one-time, checkout below the video, then the intake form) or DIY with Muse/Ace in Module 3 — no stalling between paths",
    "If DFY: complete the intake form and provide accounts (invited access, never passwords), domain, activated Stripe, business info, and your approval contact; your timeline is confirmed after intake and account access are complete",
    "Write your 90-day 'why' and your weekly hours commitment",
    "Draw your funnel from the template in the lesson, labeling front-end sales vs. the RYU back end, and mark which site you are modeling: the root mortgagefreemovement.com book site",
@@ -479,14 +486,16 @@ Deno.serve(async (req) => {
   // Lesson completions live in course_progress alongside module completions:
   // module rows use "module-N", lesson rows use "lesson-N-M" (same id as the
   // lesson video). Module completion rolls up from its lessons both ways.
-  const lessonIdOf = (title: string) => {
+  const lessonIdOf = (lesson: { id?: string; title: string } | string) => {
+    if (typeof lesson === "object" && lesson.id) return lesson.id;
+    const title = typeof lesson === "string" ? lesson : lesson.title;
     const m = /^(\d+)\.(\d+)/.exec(title || "");
     return m ? `lesson-${m[1]}-${m[2]}` : "";
   };
   const moduleLessons = new Map<string, string[]>();
   const lessonModule = new Map<string, string>();
-  for (const mod of MODULES as { id: string; lessons: { title: string }[] }[]) {
-    const ids = mod.lessons.map((l) => lessonIdOf(l.title)).filter(Boolean);
+  for (const mod of MODULES as { id: string; lessons: { id?: string; title: string }[] }[]) {
+    const ids = mod.lessons.map((l) => lessonIdOf(l)).filter(Boolean);
     moduleLessons.set(mod.id, ids);
     ids.forEach((id) => lessonModule.set(id, mod.id));
   }
@@ -503,12 +512,29 @@ Deno.serve(async (req) => {
     await client.from("course_progress").delete().eq("email", email).in("module_id", ids);
   };
 
+  // A lesson can only be marked complete once the tracker confirms this
+  // member actually watched its video in full (>=95%). The agency lesson
+  // is exempt only until its video is mapped in the player; the client
+  // still locks its button whenever a video exists.
+  const NO_VIDEO_LESSONS = new Set(["lesson-orientation-agency"]);
+  const watchedComplete = async (ids: string[]) => {
+    const need = ids.filter((id) => !NO_VIDEO_LESSONS.has(id));
+    if (!need.length) return true;
+    const { data } = await client.from("video_progress")
+      .select("video_id").eq("email", email).eq("completed", true).in("video_id", need);
+    return (data ?? []).length >= need.length;
+  };
+  let reject: string | null = null;
+
   if (req.method === "POST") {
     let body: Record<string, unknown> = {};
     try { body = await req.json(); } catch { /* fall through to read */ }
     const moduleId = clean(body.module_id, 40);
     const lessonId = clean(body.lesson_id, 40);
     if (body.action === "complete_lesson" && lessonModule.has(lessonId)) {
+      if (!(await watchedComplete([lessonId]))) {
+        reject = "Watch the lesson video in full before marking it complete.";
+      } else {
       await markRows([lessonId]);
       // Roll up: module completes when every lesson in it is complete.
       const modId = lessonModule.get(lessonId) as string;
@@ -516,11 +542,17 @@ Deno.serve(async (req) => {
       const { data: rows } = await client.from("course_progress")
         .select("module_id").eq("email", email).in("module_id", siblings);
       if ((rows ?? []).length >= siblings.length) await markRows([modId]);
+      }
     } else if (body.action === "uncomplete_lesson" && lessonModule.has(lessonId)) {
       await clearRows([lessonId, lessonModule.get(lessonId) as string]);
     } else if (body.action === "complete" && moduleLessons.has(moduleId)) {
-      // Manual module check also marks its lessons, so progress stays in sync.
-      await markRows([moduleId, ...(moduleLessons.get(moduleId) ?? [])]);
+      // Module check unlocks only when every lesson video was watched in
+      // full; then it also marks its lessons so progress stays in sync.
+      if (!(await watchedComplete(moduleLessons.get(moduleId) ?? []))) {
+        reject = "Complete every lesson in this module before checking it off.";
+      } else {
+        await markRows([moduleId, ...(moduleLessons.get(moduleId) ?? [])]);
+      }
     } else if (body.action === "uncomplete" && moduleLessons.has(moduleId)) {
       await clearRows([moduleId, ...(moduleLessons.get(moduleId) ?? [])]);
     }
@@ -546,10 +578,11 @@ Deno.serve(async (req) => {
   const { data: progress } = await client.from("course_progress").select("module_id, completed_at").eq("email", email);
   const doneIds = (progress ?? []).map((p: { module_id: string }) => p.module_id);
   return json({
-    ok: true, email, access_status: access.status,
+    ok: !reject, ...(reject ? { error: reject } : {}),
+    email, access_status: access.status,
     course: "Remote MPS Certification Training + Launch Kit",
     modules: MODULES,
     completed: doneIds.filter((id: string) => moduleLessons.has(id)),
     completed_lessons: doneIds.filter((id: string) => lessonModule.has(id)),
-  }, 200, origin);
+  }, reject ? 409 : 200, origin);
 });

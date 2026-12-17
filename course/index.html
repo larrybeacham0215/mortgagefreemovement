@@ -31,6 +31,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 .mark-row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .mark-btn{background:#2e9e5b;color:#fff;padding:12px 22px;border-radius:99px}
 .mark-btn.done{background:#e7f4ec;color:#1e7a45;border:2px solid #2e9e5b}
+.mark-btn:disabled{background:#dde5ef;color:#5a6b7f;cursor:not-allowed}
 .mark-note{font-size:13px;color:#5a6b7f}
 .main{flex:1;min-width:0;padding:26px clamp(16px,4vw,44px) 60px}
 .main-inner{max-width:900px;margin:0 auto;background:#fff;border:1px solid #dde5ef;border-radius:16px;padding:clamp(18px,3vw,34px);box-shadow:0 8px 26px rgba(13,27,46,.07)}
@@ -95,8 +96,8 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 (function(){
  var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
  var status=document.getElementById('status');
- var COURSE_VIDEOS={"lesson-0-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-1-cv9x4.mp4", "lesson-0-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-2-cv9x4.mp4", "lesson-0-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-3-cv9x4.mp4", "lesson-0-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-4-cv9x4.mp4", "lesson-0-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-5-cv9x4.mp4", "lesson-0-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-6-cv9x4.mp4", "lesson-0-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-7-cv9x4.mp4", "lesson-0-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-8-mps-ff214f.mp4", "lesson-1-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-1-cv9x4.mp4", "lesson-1-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-2-cv9x4.mp4", "lesson-1-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-3-cv9x4.mp4", "lesson-1-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-4-cv9x4.mp4", "lesson-1-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-5-mps-ff214f.mp4", "lesson-2-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-1-cv9x4.mp4", "lesson-2-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-2-cv9x4.mp4", "lesson-2-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-3-cv9x4.mp4", "lesson-2-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-4-cv9x4.mp4", "lesson-3-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-1-cv9x4.mp4", "lesson-3-10": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-10-cv9x4.mp4", "lesson-3-11": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-11-cv9x4.mp4", "lesson-3-12": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-12-cv9x4.mp4", "lesson-3-13": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-13-cv9x4.mp4", "lesson-3-14": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-14-cv9x4.mp4", "lesson-3-15": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-15-cv9x4.mp4", "lesson-3-16": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-16-cv9x4.mp4", "lesson-3-17": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-17-cv9x4.mp4", "lesson-3-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-2-cv9x4.mp4", "lesson-3-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-3-cv9x4.mp4", "lesson-3-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-4-cv9x4.mp4", "lesson-3-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-5-cv9x4.mp4", "lesson-3-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-6-cv9x4.mp4", "lesson-3-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-7-cv9x4.mp4", "lesson-3-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-8-cv9x4.mp4", "lesson-3-9": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-9-cv9x4.mp4", "lesson-4-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-1-cv9x4.mp4", "lesson-4-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-2-cv9x4.mp4", "lesson-4-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-3-cv9x4.mp4", "lesson-4-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-4-cv9x4.mp4", "lesson-4-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-5-cv9x4.mp4", "lesson-4-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-6-cv9x4.mp4", "lesson-4-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-7-cv9x4.mp4", "lesson-4-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-8-cv9x4.mp4", "lesson-5-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-1-cv9x4.mp4", "lesson-5-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-2-cv9x4.mp4", "lesson-5-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-3-cv9x4.mp4", "lesson-5-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-4-cv9x4.mp4", "lesson-5-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-5-cv9x4.mp4", "lesson-5-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-6-cv9x4.mp4", "lesson-6-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-1-cv9x4.mp4", "lesson-6-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-2-cv9x4.mp4", "lesson-6-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-3-cv9x4.mp4", "lesson-6-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-4-cv9x4.mp4", "lesson-6-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-5-cv9x4.mp4", "lesson-6-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-6-cv9x4.mp4", "lesson-7-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-1-cv9x4.mp4", "lesson-7-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-2-cv9x4.mp4", "lesson-7-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-3-cv9x4.mp4", "lesson-7-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-4-cv9x4.mp4", "lesson-7-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-5-cv9x4.mp4", "lesson-7-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-6-cv9x4.mp4", "lesson-7-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-7-cv9x4.mp4", "lesson-7-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-8-cv9x4.mp4", "lesson-8-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-1-cv9x4.mp4", "lesson-8-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-2-mps-ff214f.mp4", "lesson-8-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-3-cv9x4.mp4", "lesson-8-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-4-cv9x4.mp4", "lesson-8-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-5-cv9x4.mp4", "lesson-9-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-1-cv9x4.mp4", "lesson-9-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-2-cv9x4.mp4", "lesson-9-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-3-cv9x4.mp4", "lesson-9-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-4-cv9x4.mp4", "lesson-9-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-5-mps-ff214f.mp4"};
- function lessonVideo(title){var m=/^(\d+)\.(\d+)/.exec(title||'');if(!m)return null;var id='lesson-'+m[1]+'-'+m[2];return COURSE_VIDEOS[id]?{id:id,url:COURSE_VIDEOS[id]}:null;}
+ var COURSE_VIDEOS={"lesson-orientation-welcome": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-orientation-welcome-cv9x4.mp4", "lesson-0-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-1-cv9x4.mp4", "lesson-0-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-2-cv9x4.mp4", "lesson-0-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-3-cv9x4.mp4", "lesson-0-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-4-cv9x4.mp4", "lesson-0-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-5-cv9x4.mp4", "lesson-0-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-6-cv9x4.mp4", "lesson-0-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-7-cv9x4.mp4", "lesson-0-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-8-mps-ff214f.mp4", "lesson-1-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-1-cv9x4.mp4", "lesson-1-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-2-cv9x4.mp4", "lesson-1-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-3-cv9x4.mp4", "lesson-1-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-4-cv9x4.mp4", "lesson-1-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-5-mps-ff214f.mp4", "lesson-2-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-1-cv9x4.mp4", "lesson-2-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-2-cv9x4.mp4", "lesson-2-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-3-cv9x4.mp4", "lesson-2-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-4-cv9x4.mp4", "lesson-3-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-1-cv9x4.mp4", "lesson-3-10": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-10-cv9x4.mp4", "lesson-3-11": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-11-cv9x4.mp4", "lesson-3-12": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-12-cv9x4.mp4", "lesson-3-13": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-13-cv9x4.mp4", "lesson-3-14": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-14-cv9x4.mp4", "lesson-3-15": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-15-cv9x4.mp4", "lesson-3-16": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-16-cv9x4.mp4", "lesson-3-17": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-17-cv9x4.mp4", "lesson-3-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-2-cv9x4.mp4", "lesson-3-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-3-cv9x4.mp4", "lesson-3-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-4-cv9x4.mp4", "lesson-3-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-5-cv9x4.mp4", "lesson-3-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-6-cv9x4.mp4", "lesson-3-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-7-cv9x4.mp4", "lesson-3-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-8-cv9x4.mp4", "lesson-3-9": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-9-cv9x4.mp4", "lesson-4-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-1-cv9x4.mp4", "lesson-4-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-2-cv9x4.mp4", "lesson-4-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-3-cv9x4.mp4", "lesson-4-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-4-cv9x4.mp4", "lesson-4-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-5-cv9x4.mp4", "lesson-4-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-6-cv9x4.mp4", "lesson-4-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-7-cv9x4.mp4", "lesson-4-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-8-cv9x4.mp4", "lesson-5-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-1-cv9x4.mp4", "lesson-5-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-2-cv9x4.mp4", "lesson-5-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-3-cv9x4.mp4", "lesson-5-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-4-cv9x4.mp4", "lesson-5-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-5-cv9x4.mp4", "lesson-5-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-6-cv9x4.mp4", "lesson-6-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-1-cv9x4.mp4", "lesson-6-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-2-cv9x4.mp4", "lesson-6-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-3-cv9x4.mp4", "lesson-6-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-4-cv9x4.mp4", "lesson-6-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-5-cv9x4.mp4", "lesson-6-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-6-cv9x4.mp4", "lesson-7-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-1-cv9x4.mp4", "lesson-7-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-2-cv9x4.mp4", "lesson-7-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-3-cv9x4.mp4", "lesson-7-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-4-cv9x4.mp4", "lesson-7-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-5-cv9x4.mp4", "lesson-7-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-6-cv9x4.mp4", "lesson-7-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-7-cv9x4.mp4", "lesson-7-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-7-8-cv9x4.mp4", "lesson-8-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-1-cv9x4.mp4", "lesson-8-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-2-mps-ff214f.mp4", "lesson-8-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-3-cv9x4.mp4", "lesson-8-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-4-cv9x4.mp4", "lesson-8-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-5-cv9x4.mp4", "lesson-9-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-1-cv9x4.mp4", "lesson-9-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-2-cv9x4.mp4", "lesson-9-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-3-cv9x4.mp4", "lesson-9-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-4-cv9x4.mp4", "lesson-9-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-5-mps-ff214f.mp4"};
+ function lessonVideo(l){var id=lessonIdOf(l);return id&&COURSE_VIDEOS[id]?{id:id,url:COURSE_VIDEOS[id]}:null;}
  function show(m){status.style.display='block';status.textContent=m;}
  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function session(){try{return JSON.parse(localStorage.getItem('mfm_course_session')||'null');}catch(e){return null;}}
@@ -113,22 +114,23 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    return {ok:r.ok,data:d};
  }
  /* ---- video tracker (unchanged rules) ---- */
+ var WATCHED={}; /* lessonId -> {percent,completed} for THIS signed-in member only */
  function initVideo(v,email,onAutoComplete){
    var id=v.getAttribute('data-lesson'),bar=document.querySelector('.cv-bar'),label=document.querySelector('.cv-label');
-   var maxContig=0,percent=0,completed=false,lastSent=0,guard=false,autoFired=false;
+   var maxContig=0,percent=0,completed=false,lastSent=0,guard=false,autoFired=false,played=false;
    function autoComplete(){if(autoFired)return;autoFired=true;if(onAutoComplete)onAutoComplete(id);}
-   function post(action){return fetch(SB+'/functions/v1/video-progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({visitor_id:email,email:email,video_id:id,action:action,duration:v.duration||0,position:v.currentTime||0})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){percent=j.percent;maxContig=j.max_contiguous_seconds;completed=j.completed;render();if(completed)autoComplete();}return j;}).catch(function(){return null});}
-   function render(){if(bar)bar.style.width=Math.min(100,percent)+'%';if(label)label.textContent=completed?('✓ Completed — '+percent+'% watched'):(percent>0?percent+'% watched — watch in full to complete':'Watch in full — progress tracked for your completion record');}
-   v.addEventListener('play',function(){post('status').then(function(j){if(j&&j.max_contiguous_seconds>5&&!j.completed&&v.currentTime<1){try{v.currentTime=Math.max(0,j.max_contiguous_seconds-2)}catch(e){}}post('baseline');});});
+   function post(action){var sess=session();return fetch(SB+'/functions/v1/video-progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(sess?sess.access_token:KEY)},body:JSON.stringify({video_id:id,action:action,duration:v.duration||0,position:v.currentTime||0})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){percent=j.percent;maxContig=j.max_contiguous_seconds;completed=j.completed;WATCHED[id]={percent:percent,completed:completed};render();updateMarkBtn();if(completed)autoComplete();}return j;}).catch(function(){return null});}
+   function render(){if(bar)bar.style.width=Math.min(100,percent)+'%';if(label)label.textContent=completed?(played?('✓ Completed — '+percent+'% watched'):('✓ You completed this lesson earlier — '+percent+'% watched')):(percent>0?(played?(percent+'% watched — watch in full to complete'):('Resume — '+percent+'% watched previously · watch in full to complete')):'Watch in full — progress tracked for your completion record');}
+   v.addEventListener('play',function(){played=true;post('status').then(function(j){if(j&&j.max_contiguous_seconds>5&&!j.completed&&v.currentTime<1){try{v.currentTime=Math.max(0,j.max_contiguous_seconds-2)}catch(e){}}post('baseline');});});
    v.addEventListener('seeking',function(){if(guard||completed)return;var limit=maxContig+5;if(v.currentTime>limit&&v.duration&&limit<v.duration-2){guard=true;v.currentTime=Math.max(0,maxContig);if(label)label.textContent='Please watch in order — skipping ahead does not count toward completion.';setTimeout(function(){guard=false},300);}});
    v.addEventListener('timeupdate',function(){if(v.currentTime>maxContig&&v.currentTime<=maxContig+6)maxContig=v.currentTime;var now=Date.now();if(now-lastSent>=5000){lastSent=now;post('heartbeat');}});
    v.addEventListener('pause',function(){post('heartbeat');});
-   v.addEventListener('ended',function(){post('heartbeat');autoComplete();});
+   v.addEventListener('ended',function(){post('heartbeat');}); /* auto-complete fires only if server confirms >=95% watched */
    post('status');
  }
  /* ---- back office ---- */
  var DATA=null, FLAT=[], CUR=0;
- function lessonIdOf(title){var m=/^(\d+)\.(\d+)/.exec(title||'');return m?'lesson-'+m[1]+'-'+m[2]:'';}
+ function lessonIdOf(l){if(l&&typeof l==='object'&&l.id)return l.id;var t=(l&&typeof l==='object')?l.title:l;var m=/^(\d+)\.(\d+)/.exec(t||'');return m?'lesson-'+m[1]+'-'+m[2]:'';}
  function doneLessons(){var s={};(DATA.completed_lessons||[]).forEach(function(id){s[id]=true;});return s;}
  function totalLessons(){return FLAT.length;}
  function refreshProgress(){
@@ -144,18 +146,26 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    });
    document.querySelectorAll('.mod').forEach(function(mod,mi){
      var m=DATA.modules[mi]; if(!m)return;
-     var ids=m.lessons.map(function(l){return lessonIdOf(l.title);});
+     var ids=m.lessons.map(function(l){return lessonIdOf(l);});
      var dn=ids.filter(function(id){return done[id];}).length;
      var meta=mod.querySelector('.mod-meta');
      if(meta)meta.textContent=dn+' of '+ids.length+' lessons'+(dn===ids.length?' · complete':'');
      var ic=mod.querySelector('.done-ic'); if(ic)ic.style.display=(dn===ids.length)?'':'none';
    });
+   updateMarkBtn();
+ }
+ function updateMarkBtn(){
    var mb=document.getElementById('mark-complete');
-   if(mb&&FLAT[CUR]){
-     var curDone=!!done[lessonIdOf(FLAT[CUR].l.title)];
-     mb.classList.toggle('done',curDone);
-     mb.textContent=curDone?'✓ Lesson complete — tap to undo':'Mark lesson complete';
-   }
+   if(!mb||!FLAT[CUR])return;
+   var lid=lessonIdOf(FLAT[CUR].l),curDone=!!doneLessons()[lid];
+   var hasVideo=!!lessonVideo(FLAT[CUR].l);
+   var watched=!!(WATCHED[lid]&&WATCHED[lid].completed);
+   mb.classList.toggle('done',curDone);
+   if(curDone){mb.disabled=false;mb.textContent='✓ Lesson complete — tap to undo';}
+   else if(!hasVideo||watched){mb.disabled=false;mb.textContent='Mark lesson complete';}
+   else{mb.disabled=true;mb.textContent='Mark complete — watch the video in full first';}
+   var note=document.getElementById('mark-note');
+   if(note)note.textContent=curDone?'':(hasVideo&&!watched?'The button unlocks when the tracker confirms you watched the video in full.':'Finishing the video marks it complete automatically.');
  }
  async function setLessonComplete(lessonId,complete){
    if(!DATA.completed_lessons)DATA.completed_lessons=[];
@@ -167,7 +177,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    try{
      var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify({action:complete?'complete_lesson':'uncomplete_lesson',lesson_id:lessonId})});
      var d=await r.json().catch(function(){return{};});
-     if(d&&d.ok){DATA.completed=d.completed||DATA.completed;DATA.completed_lessons=d.completed_lessons||DATA.completed_lessons;refreshProgress();}
+     if(d&&(d.completed_lessons||d.completed)){DATA.completed=d.completed||DATA.completed;DATA.completed_lessons=d.completed_lessons||DATA.completed_lessons;refreshProgress();}
    }catch(e){/* optimistic UI already updated; server syncs next load */}
  }
  function paragraphs(text){
@@ -196,11 +206,11 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      +'<input class="search" id="search" type="search" placeholder="Search lessons…" aria-label="Search lessons"></div>';
    var idx=0;
    d.modules.forEach(function(m,mi){
-     var mIds=m.lessons.map(function(l){return lessonIdOf(l.title);});
+     var mIds=m.lessons.map(function(l){return lessonIdOf(l);});
      var mDone=mIds.filter(function(id){return dl[id];}).length;
      side+='<div class="mod" data-mod="'+mi+'"><button type="button" class="mod-btn" data-toggle="'+mi+'"><span class="chev">▸</span><span class="mt">'+esc(m.title)+'<br><span class="mod-meta">'+mDone+' of '+m.lessons.length+' lessons'+(mDone===m.lessons.length?' · complete':'')+'</span></span><span class="done-ic" style="display:'+(mDone===m.lessons.length?'':'none')+'">✓</span></button><div class="lessons">';
      m.lessons.forEach(function(l){
-       var lid=lessonIdOf(l.title),isDone=!!dl[lid];
+       var lid=lessonIdOf(l),isDone=!!dl[lid];
        side+='<button type="button" class="les-btn'+(isDone?' done':'')+'" data-idx="'+idx+'" data-lesson="'+lid+'" data-title="'+esc(l.title.toLowerCase())+'"><span class="circ">'+(isDone?'✓':'')+'</span>'+esc(l.title)+'</button>'; idx++;
      });
      side+='</div></div>';
@@ -233,18 +243,26 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    });
    var active=document.querySelector('.les-btn.active');
    if(active&&active.scrollIntoView)active.scrollIntoView({block:'nearest'});
-   var lv=lessonVideo(item.l.title);
+   var lv=lessonVideo(item.l);
    var isLastOfModule=item.li===item.m.lessons.length-1;
    var html='<div class="crumb">'+esc(item.m.title)+' · Lesson '+(item.li+1)+' of '+item.m.lessons.length+'</div>'
      +'<h1>'+esc(item.l.title)+'</h1>';
    if(lv)html+='<div class="player"><video data-lesson="'+lv.id+'" controls preload="metadata" playsinline src="'+lv.url+'"></video><div class="cv-track"><div class="cv-bar"></div></div></div><p class="cv-label">Watch in full — progress tracked for your completion record</p>';
-   var curLid=lessonIdOf(item.l.title),curDone=!!doneLessons()[curLid];
-   html+='<div class="mark-row"><button type="button" class="mark-btn'+(curDone?' done':'')+'" id="mark-complete">'+(curDone?'✓ Lesson complete — tap to undo':'Mark lesson complete')+'</button><span class="mark-note">Finishing the video marks it complete automatically.</span></div>';
+   var curLid=lessonIdOf(item.l),curDone=!!doneLessons()[curLid];
+   var markLocked=!curDone&&!!lv&&!(WATCHED[curLid]&&WATCHED[curLid].completed);
+   html+='<div class="mark-row"><button type="button" class="mark-btn'+(curDone?' done':'')+'" id="mark-complete"'+(markLocked?' disabled':'')+'>'+(curDone?'✓ Lesson complete — tap to undo':(markLocked?'Mark complete — watch the video in full first':'Mark lesson complete'))+'</button><span class="mark-note" id="mark-note">'+(markLocked?'The button unlocks when the tracker confirms you watched the video in full.':'Finishing the video marks it complete automatically.')+'</span></div>';
+   if(curLid==='lesson-orientation-agency'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Optional: Done For You agency setup — $67 one-time</h3>'
+       +'<p style="margin:0 0 6px">Not required — the training videos walk the whole build step by step. This is for MPSs who are scared of the tech, non-technical, or want to leverage their time selling. We build everything on your own accounts and test it end to end, so your site goes live working.</p>'
+       +'<p class="fine" id="agency-status">Purchase first; right after payment you will land on a thank-you page requesting your full details.</p>'
+       +'<p style="margin:14px 0 4px"><button type="button" id="agency-buy" style="font-size:17px;padding:15px 26px">Yes — build it for me ($67)</button> '
+       +'<a href="/agency-intake.html"><button type="button" class="secondary">Already purchased? Open my intake form</button></a></p></div>';
+   }
    html+='<div class="notes">'+paragraphs(item.l.point)+'</div>';
    if(isLastOfModule){
      html+='<div class="check"><h3>'+esc(item.m.title.split('—')[0].trim())+' checklist</h3><ul>'
        +(item.m.checklist||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
-       +'<div class="complete-row"><label><input type="checkbox" id="mod-complete" '+(done[item.m.id]?'checked':'')+'> I completed this module and its checklist</label></div></div>';
+       +'<div class="complete-row"><label><input type="checkbox" id="mod-complete" '+(done[item.m.id]?'checked':'')+((!done[item.m.id]&&item.m.lessons.some(function(l){return !doneLessons()[lessonIdOf(l)];}))?' disabled':'')+'> I completed this module and its checklist</label>'+((!done[item.m.id]&&item.m.lessons.some(function(l){return !doneLessons()[lessonIdOf(l)];}))?' <span class="fine">(unlocks when every lesson in this module is complete)</span>':'')+'</div></div>';
    }
    html+='<div class="navrow"><button type="button" class="secondary" id="prev" '+(i===0?'disabled':'')+'>← Previous lesson</button><div class="spacer"></div>'
      +(i<FLAT.length-1?'<button type="button" id="next">Next lesson →</button>':'<button type="button" id="next" disabled>Final lesson ✓</button>')+'</div>';
@@ -253,7 +271,30 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var v=pane.querySelector('video[data-lesson]');
    if(v)initVideo(v,d.email,function(id){setLessonComplete(id,true);});
    var mb=document.getElementById('mark-complete');
-   if(mb)mb.onclick=function(){setLessonComplete(curLid,!doneLessons()[curLid]);};
+   if(mb)mb.onclick=function(){var doneNow=!!doneLessons()[curLid];if(!doneNow&&lv&&!(WATCHED[curLid]&&WATCHED[curLid].completed))return;setLessonComplete(curLid,!doneNow);};
+   var ab=document.getElementById('agency-buy');
+   if(ab){
+     var agencyCall=async function(payload){
+       var s3=session();
+       var r=await fetch(SB+'/functions/v1/agency',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(s3?s3.access_token:KEY)},body:JSON.stringify(payload)});
+       return {ok:r.ok,data:await r.json().catch(function(){return{};})};
+     };
+     agencyCall({action:'status'}).then(function(r){
+       var el=document.getElementById('agency-status');
+       if(el&&r.data.ok&&r.data.order&&r.data.order.status!=='cancelled'){
+         el.textContent='✓ Purchased — order '+r.data.order.order_number+' ('+r.data.order.status.replace(/_/g,' ')+'). '+(r.data.order.intake_submitted_at?'Intake received.':'Please complete your intake form.');
+         ab.textContent='Open my intake form';
+       }
+     }).catch(function(){});
+     ab.onclick=async function(){
+       ab.disabled=true;ab.textContent='Opening secure checkout…';
+       var r=await agencyCall({action:'create_checkout'});
+       if(r.data.ok&&r.data.url){location.href=r.data.url;return;}
+       ab.disabled=false;ab.textContent='Yes — build it for me ($67)';
+       var el=document.getElementById('agency-status');
+       if(el)el.textContent=r.data.error||'Checkout could not start. Please try again or chat with Debra.';
+     };
+   }
    var prev=document.getElementById('prev'),next=document.getElementById('next');
    if(prev)prev.onclick=function(){go(CUR-1);};
    if(next&&i<FLAT.length-1)next.onclick=function(){go(CUR+1);};
