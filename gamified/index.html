@@ -141,7 +141,7 @@ label{font:700 14px Arial}.fine{font:13px Arial;color:#8fa3ba;line-height:1.6}
 
 <script src="/assets/config.js"></script>
 <script src="/assets/video-tracker.js?v=1"></script>
-<script src="/assets/live-chat.js?v=12" defer></script>
+<script src="/assets/live-chat.js?v=13" defer></script>
 <script>
 var answers=[];
 function go(n){document.querySelectorAll('.stage').forEach(function(s){s.classList.remove('on')});
@@ -156,7 +156,7 @@ setTimeout(function(){go(2)},900);}
 var QS=[
 {t:"Where are you starting from?",o:["Working a job, want more","Self-employed / gig work","Between things right now","Retired, not done yet"]},
 {t:"What would a win look like first?",o:["Extra income on the side","Replace my current income","Build something that's mine","Help homeowners, honestly"]},
-{t:"How much time can you give it?",o:["A few hours a week","An hour or two a day","I'm ready to go all in","Not sure yet"]},
+{t:"How much time can you give it?",o:["A few hours a week","An hour or two a day","All in","Not sure yet"]},
 ];
 var qi=0;
 function renderQ(){document.getElementById('dots').textContent=QS.map(function(_,i){return i<=qi?'●':'○'}).join(' ');

@@ -98,8 +98,8 @@
    try{await deliver(await post({action:"start",reset:!!reset}));}
    catch(e){if(MEMBER){add(PAGEKIND==='success'?"🎉 Congratulations — you're in! Welcome! Check your email for the set-password link, then open your course and start Module 0, Lesson 1.":"Welcome 👋 I'm Debra — member support here. What do you need help with?",false);
      setButtons([{label:"🔑 Set my password",value:"How do I set my password?"},{label:"🎓 Open my course",value:"Open my course",action:"url",url:"https://join.mortgagefreemovement.com/course/"},{label:"🚀 Start Module 0",value:"Where do I start? Module 0"},{label:"🆘 Tech help",value:"I need tech help"}]);}
-     else{add("Hey 👋 I'm Debra, Larry's assistant. Have you watched Step One and Step Two in full?",false);
-     setButtons([{label:"✅ Yes, watched both",value:"Yes, I watched both in full"},{label:"▶️ Not yet",value:"Not yet"},{label:"❓ I have questions",value:"I have questions"}]);}}
+     else{add("Hey 👋 I'm Debra, Larry's assistant. Questions before you decide — or ready to get started?",false);
+     setButtons([{label:"❓ I have questions",value:"I have questions"},{label:"💡 How does it work?",value:"How does it work?"},{label:"✅ I'm ready — checkout",value:"I'm ready, send checkout"}]);}}
    busy=false;
  }
  function openChat(){teaser.classList.remove("show");sessionStorage.setItem("mfm_teaser_done","1");box.classList.add("open");
@@ -113,10 +113,10 @@
    var m=el.getAttribute("data-mfm-chat-message");
    if(MEMBER){openChat();return;}
    if(!started&&!hist.length){box.classList.add("open");started=true;
-     // Ready To Go from the page: greet briefly, then run the confirmation flow.
-     busy=true;add(m||"Ready To Go",true);save(m||"Ready To Go",true);
-     post({action:"start",reset:fresh}).then(function(){busy=false;return send(m||"Ready To Go");})
-       .catch(function(){busy=false;send(m||"Ready To Go");});
+     // Page button: greet briefly, then run the flow.
+     busy=true;add(m||"I have questions",true);save(m||"I have questions",true);
+     post({action:"start",reset:fresh}).then(function(){busy=false;return send(m||"I have questions");})
+       .catch(function(){busy=false;send(m||"I have questions");});
    }else{openChat();if(m)setTimeout(function(){send(m);},300);}
  });});
  teaser.onclick=function(){sessionStorage.setItem("mfm_teaser_done","1");teaser.classList.remove("show");openChat();};

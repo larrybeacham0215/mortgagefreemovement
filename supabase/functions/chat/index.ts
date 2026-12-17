@@ -209,7 +209,7 @@ const QA_BANK: QA[] = [
   id: 2,
   patterns: [/who are you/i, /who is debra/i, /are you debra/i],
   replies: [
-   "I'm Debra, Larry's assistant here at Mortgage Free Movement. I answer questions, confirm you've watched Step One and Step Two, and walk you to checkout when you're ready — and I flag anything that needs Larry personally.",
+   "I'm Debra, Larry's assistant here at Mortgage Free Movement. I answer questions, answer your questions and point you to checkout when you're ready — and I flag anything that needs Larry personally.",
    "Want Larry to answer anything himself? Tap Talk to Larry and leave your email."
   ],
   noFollow: false
@@ -383,7 +383,7 @@ const QA_BANK: QA[] = [
   id: 39,
   patterns: [/watch the videos/i, /skip the videos/i, /how long are (the )?videos/i, /videos? how long/i, /where are (the )?(step|videos)/i, /video length/i, /why watch/i, /send (me )?(the )?videos/i],
   replies: [
-   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full before enrolling. They reveal the full picture so your decision is informed, and Larry asks everyone to confirm they've watched before checkout. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v10-da0525.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v10-a6e2dd.mp4",
+   "Step One and Step Two are right here on this page — tap Watch Step One, then Watch Step Two — and yes, please watch both in full — they reveal the full picture so your decision is informed. Then click the button on the page to get started, or ask me your questions here first. Direct links if you need them: Step One https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v10-da0525.mp4 and Step Two https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v10-a6e2dd.mp4",
    "Questions while you watch? I'm right here."
   ],
   noFollow: false
@@ -527,7 +527,7 @@ function flow(msg: string, conv: any): Out {
   const menu = (lead?: string): Out => ({
     stage: "questions",
     replies: [lead || "Of course — what would you like to know? Tap a topic, or just type your question."],
-    buttons: [...TOPIC_BTNS, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])],
+    buttons: [...TOPIC_BTNS, B.ready],
   });
   // Rotate natural follow-ups by conversation turn + topic, so Debra never
   // sounds like a loop. Context-aware: money answers get excitement checks,
@@ -549,7 +549,7 @@ function flow(msg: string, conv: any): Out {
   };
   const afterAnswer = (replies: string[], question = ""): Out => ({
     stage: "questions", replies: [...replies, followUp(question)],
-    buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet, B.ready])],
+    buttons: [B.another, B.ready],
   });
   const askName = (lead: string): Out => conv.name
     ? askCity(lead)
@@ -562,7 +562,7 @@ function flow(msg: string, conv: any): Out {
     : { stage: "ask_source", replies: [...(lead ? [lead] : []), "And where did you find us?"], buttons: [...SOURCE_BTNS, B.skip, B.questions] };
   const preCheckout = (lead?: string): Out => ({
     stage: "pre_checkout",
-    replies: [...(lead ? [lead] : []), `Thanks${first} — you're all confirmed. Any questions before moving forward to get your training kit?`],
+    replies: [...(lead ? [lead] : []), `Thanks${first}. Any questions before moving forward to get your training kit?`],
     buttons: [B.questions, { label: "✅ No questions — I'm ready", value: "No questions, I'm ready" }],
   });
   const checkout = (): Out => ({
@@ -572,14 +572,14 @@ function flow(msg: string, conv: any): Out {
     buttons: [{ label: "🔗 Open checkout", value: "Open checkout", action: "url", url: CHECKOUT }, B.questions],
   });
   const watchedGate = (lead: string): Out => ({
-    stage: "welcome", replies: [lead, "Quick confirm first: have you watched Step One and Step Two in full?"],
-    buttons: [B.watchedYes, B.notYet, B.questions],
+    stage: "questions", replies: [lead, "Ask me anything — or if you're ready, I can drop the checkout link. (Step One and Step Two on this page cover the full picture if you haven't watched both yet.)"],
+    buttons: [B.questions, TOPIC_BTNS[0], TOPIC_BTNS[2], B.ready],
   });
   const notYetOut = (): Out => ({
     stage: "not_watched", watched: false,
     replies: ["No problem at all — that's the best place to start. Step One and Step Two are right here on this page; together they reveal the full picture.",
-      "Watch both in full, then tap below (or just tell me) and we'll pick right back up. Questions in the meantime? Ask away."],
-    buttons: [B.showVideos, B.watchedNow, B.questions],
+      "Watch both in full so your decision is informed — then click the button on the page to get started. Questions in the meantime? Ask away, I'm right here."],
+    buttons: [B.showVideos, B.questions, B.ready],
   });
   const vp: any[] = Array.isArray(conv._video_progress) ? conv._video_progress : [];
   const vpNote = vp.length ? (() => {
@@ -589,12 +589,11 @@ function flow(msg: string, conv: any): Out {
     const parts = [one ? `Step One ${one.percent}%` : null, two ? `Step Two ${two.percent}%` : null].filter(Boolean);
     return parts.length ? ` (Our tracker shows ${parts.join(" and ")} watched so far.)` : "";
   })() : "";
-  const watchedYesOut = (): Out => ({ ...askName(`Perfect${first} — thanks for watching both in full. 🙌${vpNote}`), watched: true });
+  const watchedYesOut = (): Out => ({ stage: "questions", watched: true, replies: [`Perfect${first} — thanks for watching both in full. 🙌${vpNote}`, "Questions before you decide — or ready for the checkout link?"], buttons: [B.questions, TOPIC_BTNS[0], B.ready] });
 
 
   // ---- Personality / small-talk layer (intuitive, human-feeling) ----
-  const chips = watched ? [TOPIC_BTNS[0], TOPIC_BTNS[2], B.another, B.ready]
-    : [B.watchedYes, B.notYet, TOPIC_BTNS[0], B.questions];
+  const chips = [TOPIC_BTNS[0], TOPIC_BTNS[2], B.another, B.ready];
   // Honest identity — never pretend to be a human; Larry escalation offered.
   if (/\bare you (a )?(real|human|ai|a\.?i\.?|bot|robot|person|virtual|automated)\b/.test(m) || has("are you debra real", "is debra real")) {
     return { stage: "questions",
@@ -639,7 +638,7 @@ function flow(msg: string, conv: any): Out {
     return { stage: "questions",
       replies: [`I hear you${first} — and thank you for saying it straight. A lot of people who land here feel exactly that way.`,
         "No pressure from me, ever. Watch the two videos, ask me anything, and know the $100 training carries a written conditional guarantee: do the work for 90 days, and if you earn no income from it, you can request it back. You decide at your pace. Sound fair?"],
-      buttons: [B.notYet, TOPIC_BTNS[3], B.questions, ...(watched ? [B.ready] : [])] };
+      buttons: [B.showVideos, TOPIC_BTNS[3], B.questions, B.ready] };
   }
   if (/^(thanks|thank you|thx|appreciate it|appreciate you)\b/.test(m) && msg.length < 60) {
     return { stage: "questions",
@@ -653,7 +652,7 @@ function flow(msg: string, conv: any): Out {
       replies: [pick(["Happy to go deeper — which part: how it works, how you earn, the cost, or the guarantee?",
         "Glad that landed! Want the how-it-works version, the earnings version, or the guarantee version?",
         "There's more where that came from. Tap a topic and I'll walk you through it."])],
-      buttons: [...TOPIC_BTNS.slice(0, 4), ...(watched ? [B.ready] : [B.watchedYes])] };
+      buttons: [...TOPIC_BTNS.slice(0, 4), B.ready] };
   }
 
   // Escalations first (payment/complaint/legal/access) — never lose these in the flow.
@@ -678,7 +677,7 @@ function flow(msg: string, conv: any): Out {
   if (stage === "ask_email") {
     if (/@/.test(msg)) return { stage: "questions",
       replies: ["Got it — Larry will follow up at that email. While you wait, anything I can answer right here?"],
-      buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
+      buttons: [B.another, B.ready] };
     if (has("skip", "no thanks", "never mind")) return menu("No problem. What else can I answer for you?");
     return { stage: "ask_email", replies: ["Just drop your email here (like name@example.com) and Larry will reply personally — or tap Skip."],
       buttons: [B.skip, B.questions] };
@@ -688,7 +687,7 @@ function flow(msg: string, conv: any): Out {
   if (stage === "ask_email_optional") {
     if (/@/.test(msg)) return { stage: "questions", escalate: "visitor insisted on Larry follow-up: " + msg.slice(0, 200),
       replies: ["Got it — I've flagged that for Larry and he'll follow up at that email. Anything else I can answer right here meanwhile?"],
-      buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
+      buttons: [B.another, B.ready] };
     if (has("skip", "no thanks", "never mind")) return menu("No problem at all. What else can I answer for you?");
     // fall through to topic handling below if they asked something new
   }
@@ -698,17 +697,15 @@ function flow(msg: string, conv: any): Out {
     return menu(stage === "questions" ? pick(["Sure — what else would you like to know?","Of course — fire away, or tap a topic:","Absolutely. What's next on your mind?"]) : undefined);
   }
 
-  // Ready / checkout intent — gated on watched confirmation only.
+  // Ready / checkout intent — direct, no gate.
   const readyIntent = has("ready to go", "i'm ready", "im ready", "send checkout", "checkout link", "send the link", "link please", "no questions", "enroll", "sign up", "sign me up", "i'm in", "im in", "let's go", "lets go", "get started", "start now") || m === "ready" || m === "checkout" || m === "checkout please";
   if (readyIntent) {
-    if (!watched) return watchedGate("Love it — let's get you set up.");
-    if (stage === "pre_checkout" || stage === "checkout_sent" || conv.source_section) return checkout();
-    return askName("Love it — let's get you set up.");
+    return checkout();
   }
 
   if (has("not interested", "no thanks, not for me", "leave me alone") || m === "stop" || m === "unsubscribe") {
     return { stage, replies: [`No problem at all${first} — thanks for looking, and no pressure ever. If you change your mind, the videos and I will be right here. 👋`],
-      buttons: [B.notYet, B.questions] };
+      buttons: [B.showVideos, B.questions] };
   }
   if (m === "help" || m === "help me" || m === "menu" || m === "options") return menu("Of course — here's what I can help with. Tap a topic or type your question:");
   const partialWatched = /(watched|seen|finished) (only )?(step one|step 1|the first|one video|1 video)/.test(m)
@@ -716,7 +713,7 @@ function flow(msg: string, conv: any): Out {
     || has("watched one", "seen one", "only watched one", "watched the first one");
   if (partialWatched && !has("both")) {
     return { stage: "not_watched", watched: false,
-      replies: ["Great start! 🙌 Just one more to go — Larry asks everyone to watch both Step One and Step Two in full before enrolling, so your decision is fully informed.",
+      replies: ["Great start! 🙌 Just one more to go — watching both Step One and Step Two in full means your decision is fully informed.",
         "Finish the other video right here on this page, then tap below and we'll pick right back up."],
       buttons: [B.showVideos, B.watchedNow, B.questions] };
   }
@@ -743,10 +740,8 @@ function flow(msg: string, conv: any): Out {
     if (stage === "ask_name") return { stage, replies: [hello, "What's your first name?"], buttons: [B.skip, B.questions] };
     if (stage === "ask_city") return { stage, replies: [hello, "What city are you in?"], buttons: [B.skip, B.questions] };
     if (stage === "ask_source" || stage === "ask_source_other") return { stage, replies: [hello, "Where did you find us?"], buttons: SOURCE_BTNS };
-    if (watched) return { stage: "questions", replies: [hello],
-      buttons: [TOPIC_BTNS[0], TOPIC_BTNS[2], B.another, B.ready] };
-    return { stage: "welcome", replies: [hello, "Quick question so I point you right: have you watched Step One and Step Two in full?"],
-      buttons: [B.watchedYes, B.notYet, TOPIC_BTNS[0], B.questions] };
+    return { stage: "questions", replies: [hello, "Questions before you decide — or ready to get started?"],
+      buttons: [B.questions, TOPIC_BTNS[0], TOPIC_BTNS[2], B.ready] };
   }
 
   // Topic questions anywhere (typed free text or topic buttons) — but never
@@ -763,15 +758,15 @@ function flow(msg: string, conv: any): Out {
     return { stage, replies: [...topic.replies, reAsk], buttons: btns };
   }
   if (!capturing && topic && topic.noFollow) return { stage: "questions", replies: topic.replies,
-    buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet, B.ready])] };
+    buttons: [B.another, B.ready] };
   if (!capturing && topic) return afterAnswer(topic.replies, m);
 
   // Contextual yes/no — meaning depends on where we are.
   const yes = /^(yes|yeah|yep|yup|sure|ok|okay|correct|i did|i have|👍)\b/.test(m) || m === 'done' || m === 'done watching';
   const no = /^(no|nope|not really|i haven't|havent|haven't)\b/.test(m);
-  if (stage === "welcome" || stage === "not_watched" || stage === "start" || stage === "greeted" || stage === "qualifying") {
+  if (stage === "not_watched") {
     if (yes) return watchedYesOut();
-    if (no) return notYetOut();
+    if (no) return menu("No problem — what would you like to know?");
   }
   if (stage === "pre_checkout") {
     if (yes) return menu("Of course — what would you like to know before we get your training kit?");
@@ -779,7 +774,7 @@ function flow(msg: string, conv: any): Out {
   }
   if (stage === "questions" && yes) {
     return { stage: "questions", replies: [pick(["Glad that helps! Another question, or are you ready for the checkout link?","Perfect. Want to ask anything else, or shall I drop the checkout link?","Love it. Anything else first, or ready to get your training kit?"])],
-      buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
+      buttons: [B.another, B.ready] };
   }
   if (stage === "questions" && no) {
     return menu("No worries — let me do better. Which part should I clarify: how it works, how you earn, cost, or the guarantee? Or type it your way.");
@@ -814,12 +809,11 @@ function flow(msg: string, conv: any): Out {
 
   // Greetings / small talk
   if (/^(hi|hey|hello|yo|good morning|good afternoon|good evening)\b/.test(m) && msg.length < 30) {
-    if (watched) return menu(`Hey${first}! 👋 What can I do for you?`);
     return watchedGate(`Hey${first}! 👋 I'm Debra, Larry's assistant — thanks for checking us out.`);
   }
   if (has("thank")) {
     return { stage, replies: [pick(["You're so welcome! 😊 Another question, or ready for your checkout link?","Anytime! What else can I do for you — or are you ready to get started?","Of course! Want to keep chatting, or shall I send the checkout link?"])],
-      buttons: [B.another, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
+      buttons: [B.another, B.ready] };
   }
 
   // Unknown question: helpful fallback first, NO escalation email. Escalate
@@ -833,15 +827,14 @@ function flow(msg: string, conv: any): Out {
     return { stage: "unknown_fallback",
       replies: ["Good question — I don't want to guess at that one. Here's what I can answer right here: how it works, how you earn, cost, guarantee, experience, and time. Tap a topic or rephrase it for me?",
         "If you'd rather Larry answer personally, tap Talk to Larry."],
-      buttons: [...TOPIC_BTNS, ...(watched ? [B.ready] : [B.watchedYes, B.notYet])] };
+      buttons: [...TOPIC_BTNS, B.ready] };
   }
 
   // Fallback: re-offer the current step's choices, never a dead loop.
   if (stage === "ask_name") return { stage, replies: ["What's your first name? (Or tap a button.)"], buttons: [B.skip, B.questions] };
   if (stage === "ask_city") return { stage, replies: ["What city are you in?"], buttons: [B.skip, B.questions] };
   if (stage === "ask_source") return { stage, replies: ["Where did you find us?"], buttons: [...SOURCE_BTNS, B.skip, B.questions] };
-  if (watched) return menu("Got it. What would you like to do next?");
-  return watchedGate("Got it — thanks for that.");
+  return menu("Got it. What would you like to do next?");
 }
 
 
@@ -1049,8 +1042,8 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
 function greeting(reset: boolean, conv: any): Out {
   return { stage: "welcome", watched: reset ? null : (conv.watched ?? null),
     replies: ["Hey 👋 I'm Debra, Larry's assistant here at Mortgage Free Movement. Thanks for checking us out.",
-      "Quick question so I point you right: have you watched Step One and Step Two in full?"],
-    buttons: [B.watchedYes, B.notYet, B.questions] };
+      "Questions before you decide — or ready to get started?"],
+    buttons: [B.questions, TOPIC_BTNS[0], TOPIC_BTNS[2], B.ready] };
 }
 
 Deno.serve(async (req) => {
