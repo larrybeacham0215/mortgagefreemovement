@@ -663,7 +663,7 @@ function flow(msg: string, conv: any): Out {
   }
   if (has("just enrolled", "need help getting into", "help getting into my course", "can't get in", "cant get in", "can't log in", "cant log in", "locked out", "already paid", "already bought", "already enrolled", "paid but", "no welcome email", "didn't get the email", "didnt get the email", "password reset", "forgot my password")) {
     return { stage: "ask_email", escalate: "access/login help: " + msg.slice(0, 200),
-      replies: ["Let's get you in: (1) check inbox/spam for the welcome email from hello@mortgagefreemovement.com with your set-password link; (2) or open https://join.mortgagefreemovement.com/course/ and sign in / create your account with the same email you used at checkout.",
+      replies: ["Let's get you in: (1) check inbox/spam for the welcome email from hello@mortgagefreemovement.com with your set-password link; (2) or open https://join.mortgagefreemovement.com/course/, enter the same email you used at checkout, and tap Forgot password to set/save your password. Do not create a second account.",
         "I'm also flagging Larry — drop your checkout email here so he can verify your access personally."],
       buttons: [B.skip, B.questions] };
   }
@@ -921,7 +921,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   }
   if (has("do i need to create an account", "need to create an account", "should i create an account")) {
     return { stage: "member_login_1", replies: ["If you already enrolled or received a welcome/set-password email, no — don't create a second account. Sign in with that same checkout email, or tap Forgot password on the course page to set/reset your password.",
-      "Only use Create account if you enrolled but have never set a password and have no welcome link — and use the exact checkout email. Which part is stopping you?"],
+      "If you opened a welcome/reset link but never tapped Save password, no sign-in password exists yet. Use Forgot password with the exact checkout email and save one. Which part is stopping you?"],
       buttons: [MB.loginForgot, MB.loginNoEmail, MB.loginWrong, MB.loginError, MB.openCourse] };
   }
   if (loginIntent || stage === "member_login_1") {
@@ -998,7 +998,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   if (has("set my password", "set password", "set-password", "create password", "create my account", "username", "how do i log in", "how to log in", "login steps", "get into my course", "getting into", "just enrolled", "i enrolled", "i just bought", "i bought", "welcome email", "forgot my password", "forgot password", "password reset", "reset my password")) {
     return home(["Here's exactly how to get in:",
       "1️⃣ Check your inbox (and spam/promotions) for the welcome email from hello@mortgagefreemovement.com — it has your set-password link.",
-      "2️⃣ No email yet, or the link expired? Open " + COURSE + " and create your account / use Forgot password with the SAME email you used at checkout — access is tied to that email.",
+      "2️⃣ No email yet, or the link expired? Open " + COURSE + ", enter the SAME email you used at checkout, and tap Forgot password. Open the newest email, choose a password, and tap Save password — opening the link alone does not save one. Do not create a second account.",
       "3️⃣ Once you're in, start Orientation with the Welcome tour before any setup lesson.",
       "Try that and tell me how it goes — if you're still locked out, tap below and I'll flag Larry personally."],
       [MB.openCourse, MB.module0, MB.stillLocked]);

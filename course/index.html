@@ -68,7 +68,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 <div class="wrap" id="auth-wrap">
  <div class="card" id="auth-card">
   <h1>Remote MPS Certification Training + Launch Kit</h1>
-  <p><strong>Already enrolled or got a welcome email? Do not create a new account.</strong> Sign in with the email you used at checkout, or enter that email and tap <strong>Forgot password?</strong> to set/reset your password.</p>
+  <p><strong>Already enrolled or got a welcome email? Your account already exists — do not create a new one.</strong> Sign in with the email you used at checkout. If you have never saved a password, or it is not accepted, enter that email and tap <strong>Forgot password?</strong> below.</p>
   <form id="auth-form" novalidate>
    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
@@ -79,7 +79,10 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
   </form>
   <div id="setpw" class="hidden">
    <h2>Set your password</h2>
+   <p><strong>One required step:</strong> choose and save your password now. Your course will open right after you save it. Opening the email link alone does not create a password you can sign in with later.</p>
+   <p class="fine" id="setpw-email"></p>
    <label for="newpw">New password</label><input id="newpw" type="password" autocomplete="new-password">
+   <label for="newpw2">Confirm new password</label><input id="newpw2" type="password" autocomplete="new-password">
    <p><button type="button" id="savepw">Save password &amp; open course</button></p>
   </div>
   <p class="fine">Not enrolled yet? <a href="/checkout.html">Enroll for $100 one-time</a>. Education only; no income is guaranteed and results vary. Mortgage Free Movement is not a lender, mortgage broker, or bank.</p>
@@ -92,6 +95,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 <p>Beacham Enterprises · 15985 Preserve Marketplace Blvd, Odessa, FL 33556 · hello@mortgagefreemovement.com</p></footer>
 
 <script src="/assets/config.js"></script>
+<script src="/assets/auth.js?v=1"></script>
 <script>
 (function(){
  var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
@@ -100,26 +104,26 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  function lessonVideo(l){var id=lessonIdOf(l);return id&&COURSE_VIDEOS[id]?{id:id,url:COURSE_VIDEOS[id]}:null;}
  function show(m){status.style.display='block';status.textContent=m;}
  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
- function session(){try{return JSON.parse(localStorage.getItem('mfm_course_session')||'null');}catch(e){return null;}}
- function saveSession(d){if(d&&d.access_token)localStorage.setItem('mfm_course_session',JSON.stringify(d));}
- if(location.hash.indexOf('access_token=')>-1){
-   var h=new URLSearchParams(location.hash.slice(1));
-   saveSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});
-   if(h.get('type')==='recovery'){document.getElementById('setpw').classList.remove('hidden');show('Welcome! Set your password below to finish opening your course.');}
-   history.replaceState(null,'',location.pathname);
+ function session(){return window.MFMAuth.session();}
+ function saveSession(d){return window.MFMAuth.saveSession(d);}
+ var AUTH_HASH=window.MFMAuth.parseAuthHash();
+ var NEXT_PATH=window.MFMAuth.safeNext(new URLSearchParams(location.search).get('next'));
+ function showPasswordSetup(){
+   document.getElementById('auth-form').classList.add('hidden');
+   document.getElementById('setpw').classList.remove('hidden');
+   show('Set and save your password below to finish opening your course.');
+   window.MFMAuth.currentUser().then(function(u){var el=document.getElementById('setpw-email');if(el&&u&&u.email)el.textContent='Account email: '+u.email;}).catch(function(){});
+   var input=document.getElementById('newpw');if(input)input.focus();
  }
- async function auth(path,body){
-   var r=await fetch(SB+path,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(body)});
-   var d=await r.json().catch(function(){return{};});
-   return {ok:r.ok,data:d};
- }
+ if(AUTH_HASH.error){show('That sign-in link has expired or was already used. Enter your checkout email below and tap Forgot password to get a fresh Mortgage Free Movement link.');}
+ else if(AUTH_HASH.passwordSetupRequired){showPasswordSetup();}
  /* ---- video tracker (unchanged rules) ---- */
  var WATCHED={}; /* lessonId -> {percent,completed} for THIS signed-in member only */
  function initVideo(v,email,onAutoComplete){
    var id=v.getAttribute('data-lesson'),bar=document.querySelector('.cv-bar'),label=document.querySelector('.cv-label');
    var maxContig=0,percent=0,completed=false,lastSent=0,guard=false,autoFired=false,played=false;
    function autoComplete(){if(autoFired)return;autoFired=true;if(onAutoComplete)onAutoComplete(id);}
-   function post(action){var sess=session();return fetch(SB+'/functions/v1/video-progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(sess?sess.access_token:KEY)},body:JSON.stringify({video_id:id,action:action,duration:v.duration||0,position:v.currentTime||0})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){percent=j.percent;maxContig=j.max_contiguous_seconds;completed=j.completed;WATCHED[id]={percent:percent,completed:completed};render();updateMarkBtn();if(completed)autoComplete();}return j;}).catch(function(){return null});}
+   async function post(action,retried){var sess=await window.MFMAuth.ensureSession(false);if(!sess)return null;var r=await fetch(SB+'/functions/v1/video-progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+sess.access_token},body:JSON.stringify({video_id:id,action:action,duration:v.duration||0,position:v.currentTime||0})});if(r.status===401&&!retried){await window.MFMAuth.ensureSession(true);return post(action,true);}var j=await r.json().catch(function(){return null;});if(j&&j.ok){percent=j.percent;maxContig=j.max_contiguous_seconds;completed=j.completed;WATCHED[id]={percent:percent,completed:completed};render();updateMarkBtn();if(completed)autoComplete();}return j;}
    function render(){if(bar)bar.style.width=Math.min(100,percent)+'%';if(label)label.textContent=completed?(played?('✓ Completed — '+percent+'% watched'):('✓ You completed this lesson earlier — '+percent+'% watched')):(percent>0?(played?(percent+'% watched — watch in full to complete'):('Resume — '+percent+'% watched previously · watch in full to complete')):'Watch in full — progress tracked for your completion record');}
    v.addEventListener('play',function(){played=true;post('status').then(function(j){if(j&&j.max_contiguous_seconds>5&&!j.completed&&v.currentTime<1){try{v.currentTime=Math.max(0,j.max_contiguous_seconds-2)}catch(e){}}post('baseline');});});
    v.addEventListener('seeking',function(){if(guard||completed)return;var limit=maxContig+5;if(v.currentTime>limit&&v.duration&&limit<v.duration-2){guard=true;v.currentTime=Math.max(0,maxContig);if(label)label.textContent='Please watch in order — skipping ahead does not count toward completion.';setTimeout(function(){guard=false},300);}});
@@ -173,7 +177,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    if(complete&&!has)DATA.completed_lessons.push(lessonId);
    if(!complete)DATA.completed_lessons=DATA.completed_lessons.filter(function(x){return x!==lessonId;});
    refreshProgress();
-   var s=session(); if(!s)return;
+   var s=await window.MFMAuth.ensureSession(false); if(!s)return;
    try{
      var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify({action:complete?'complete_lesson':'uncomplete_lesson',lesson_id:lessonId})});
      var d=await r.json().catch(function(){return{};});
@@ -275,7 +279,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var ab=document.getElementById('agency-buy');
    if(ab){
      var agencyCall=async function(payload){
-       var s3=session();
+       var s3=await window.MFMAuth.ensureSession(false);
        var r=await fetch(SB+'/functions/v1/agency',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(s3?s3.access_token:KEY)},body:JSON.stringify(payload)});
        return {ok:r.ok,data:await r.json().catch(function(){return{};})};
      };
@@ -300,7 +304,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    if(next&&i<FLAT.length-1)next.onclick=function(){go(CUR+1);};
    var box=document.getElementById('mod-complete');
    if(box)box.onchange=async function(){
-     var s2=session();
+     var s2=await window.MFMAuth.ensureSession(false); if(!s2)return;
      var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s2.access_token},body:JSON.stringify({action:box.checked?'complete':'uncomplete',module_id:item.m.id})});
      var resp=await r.json().catch(function(){return{};});
      if(resp&&resp.ok){d.completed=resp.completed||[];d.completed_lessons=resp.completed_lessons||[];}
@@ -308,48 +312,61 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    };
  }
  function renderAppKeep(){var keep=CUR;renderApp();go(keep);}
- async function loadCourse(){
-   var s=session(); if(!s||!s.access_token)return;
+ async function loadCourse(retried){
+   if(window.MFMAuth.passwordSetupRequired()){showPasswordSetup();return;}
+   var s=await window.MFMAuth.ensureSession(false); if(!s||!s.access_token)return;
    var r=await fetch(SB+'/functions/v1/course-content',{headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}});
    var d=await r.json().catch(function(){return{};});
    if(!r.ok||!d.ok){
+     if(r.status===401&&!retried){var refreshed=await window.MFMAuth.ensureSession(true);if(refreshed)return loadCourse(true);}
      if(d.code==='no_access')show(d.error);
-     else if(r.status===401){localStorage.removeItem('mfm_course_session');show(d.error||'Please sign in.');}
+     else if(r.status===401){window.MFMAuth.clearSession();show('Your session has expired. Sign in again with your checkout email and saved password, or tap Forgot password to reset it.');}
      else show(d.error||'Could not load your course. Please try again.');
      return;
    }
    DATA=d; renderApp();
  }
  document.getElementById('menu-btn').onclick=function(){var s=document.getElementById('side');if(s)s.classList.toggle('show');};
- document.getElementById('signout').onclick=function(){localStorage.removeItem('mfm_course_session');location.reload();};
+ document.getElementById('signout').onclick=async function(){await window.MFMAuth.signOut();location.reload();};
  document.getElementById('auth-form').addEventListener('submit',async function(e){
    e.preventDefault();
-   var email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
-   var r=await auth('/auth/v1/token?grant_type=password',{email:email,password:pw});
-   if(r.ok&&r.data.access_token){saveSession(r.data);show('Signed in. Loading your course…');loadCourse();}
-   else show('Sign-in failed. Use the exact checkout email; if the password is not accepted, tap Forgot password below to reset it. Do not create a second account.');
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('email').value),pw=document.getElementById('password').value;
+   if(!email||!pw)return show('Enter your checkout email and password, or tap Forgot password to set/reset it.');
+   var btn=document.getElementById('signin');btn.disabled=true;
+   var r=await window.MFMAuth.signIn(email,pw);btn.disabled=false;
+   if(r.ok&&r.data.access_token){show('Signed in. Loading your course…');if(NEXT_PATH){location.href=NEXT_PATH;return;}loadCourse();}
+   else show('Sign-in failed. Use the exact checkout email. If you opened a welcome/reset link but never saved a password on the set-password screen, that link did not create a sign-in password — tap Forgot password below and save one. Do not create a second account.');
  });
  document.getElementById('signup').onclick=async function(){
-   var email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
-   if(!email||pw.length<8)return show('Enter your checkout email and a password of at least 8 characters, then tap Create account.');
-   var r=await auth('/auth/v1/signup',{email:email,password:pw,options:{email_redirect_to:'https://join.mortgagefreemovement.com/course/'}});
-   if(r.ok&&r.data.access_token){saveSession(r.data);show('Account created. Loading your course…');loadCourse();}
-   else if(r.ok)show('Account created. Check your inbox to confirm your email, then sign in here.');
-   else show(r.data.error_description||r.data.msg||'Could not create your account. If you already have one, sign in instead.');
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('email').value),pw=document.getElementById('password').value;
+   if(!email||pw.length<8)return show('Only create an account if you enrolled and no account was created for you. Enter your checkout email and a password of at least 8 characters.');
+   var r=await window.MFMAuth.signUp(email,pw,'https://join.mortgagefreemovement.com/course/');
+   if(r.ok&&r.data.access_token){show('Account created. Loading your course…');loadCourse();}
+   else if(r.ok&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){show('An account already exists for that email — creating another will not change its password. Tap Forgot password below, open the newest Mortgage Free Movement email, and save a new password.');}
+   else if(r.ok)show('Account created. Check your inbox to confirm your email, then sign in here with the password you just chose.');
+   else show(r.error||'Could not create your account. If you already enrolled, use Forgot password instead.');
  };
  document.getElementById('forgot').onclick=async function(){
-   var email=document.getElementById('email').value.trim();
-   if(!email)return show('Enter your email above first, then tap Forgot password.');
-   await auth('/auth/v1/recover?redirect_to='+encodeURIComponent('https://join.mortgagefreemovement.com/course/'),{email:email});
-   show('If an account exists for that email, a password-reset link is on its way from Mortgage Free Movement.');
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('email').value);
+   if(!email)return show('Enter your checkout email above first, then tap Forgot password.');
+   var btn=document.getElementById('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link…');
+   var redirect='https://join.mortgagefreemovement.com/course/'+(NEXT_PATH?'?next='+encodeURIComponent(NEXT_PATH):'');
+   var r=await window.MFMAuth.recover(email,redirect);btn.disabled=false;
+   if(r.ok)show('If an account exists for that email, a fresh link is on its way from Mortgage Free Movement <hello@mortgagefreemovement.com>. Open the newest email, choose a password, and tap Save password — the course opens only after you save it.');
+   else if(r.status===429)show('Too many reset emails were requested in a short time. Wait a few minutes, check spam/promotions for the newest Mortgage Free Movement email, then try once more.');
+   else show('That reset email could not be sent just now. Check the email address and try again, or use live chat for help.');
  };
  document.getElementById('savepw').onclick=async function(){
-   var s=session(),pw=document.getElementById('newpw').value;
+   var pw=document.getElementById('newpw').value,pw2=document.getElementById('newpw2').value;
    if(pw.length<8)return show('Choose a password of at least 8 characters.');
-   var r=await fetch(SB+'/auth/v1/user',{method:'PUT',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify({password:pw})});
-   if(r.ok){show('Password saved. Loading your course…');document.getElementById('setpw').classList.add('hidden');loadCourse();}
-   else show('Could not save that password. Request a fresh link with Forgot password.');
+   if(pw!==pw2)return show('Those passwords do not match. Enter the same password in both boxes.');
+   var btn=document.getElementById('savepw');btn.disabled=true;btn.textContent='Saving password…';
+   var r=await window.MFMAuth.updatePassword(pw);
+   btn.disabled=false;btn.textContent='Save password & open course';
+   if(r.ok){show('Password saved. Loading your course…');document.getElementById('setpw').classList.add('hidden');document.getElementById('auth-form').classList.remove('hidden');if(NEXT_PATH){location.href=NEXT_PATH;return;}loadCourse();}
+   else{show('Could not save that password — the reset link may have expired or already been used. Request a fresh link with Forgot password below.');document.getElementById('auth-form').classList.remove('hidden');}
  };
+
  loadCourse();
 })();
 </script>

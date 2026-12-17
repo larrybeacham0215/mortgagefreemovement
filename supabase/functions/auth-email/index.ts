@@ -49,9 +49,9 @@ Deno.serve(async (req) => {
   const base = (Deno.env.get("SUPABASE_URL") || "https://myanlehtftniumeemlhr.supabase.co").replace(/\/$/, "");
   const link = (hash: string) => `${base}/auth/v1/verify?token=${encodeURIComponent(hash)}&type=${encodeURIComponent(type)}&redirect_to=${encodeURIComponent(redirect)}`;
   const copy: Record<string, [string, string, string]> = {
-    recovery: ["Reset your Mortgage Free Movement password", "We received a request to reset the password for your Mortgage Free Movement course account. Use the button below to choose a new password, then sign in with the same email you used at checkout — you do not need to create a new account.", "Reset my password"],
+    recovery: ["Reset your Mortgage Free Movement password", "We received a request to reset the password for your Mortgage Free Movement course account. Use the button below, choose a new password, and tap Save password. Opening this link alone does not save a password. After saving, sign in with the same email you used at checkout — you do not need to create a new account.", "Reset my password"],
     signup: ["Confirm your Mortgage Free Movement account", "Welcome to Mortgage Free Movement. Please confirm your email address to finish opening your course account.", "Confirm my email"],
-    invite: ["You're invited to Mortgage Free Movement", "You've been invited to open your Mortgage Free Movement course account. Use the button below to accept and set your password.", "Accept invitation"],
+    invite: ["You're invited to Mortgage Free Movement", "You've been invited to open your Mortgage Free Movement course account. Use the button below, choose a password, and tap Save password to finish opening your account.", "Accept invitation"],
     magiclink: ["Your Mortgage Free Movement sign-in link", "Use the button below to sign in to your Mortgage Free Movement course. This link can only be used once.", "Sign in to my course"],
     email_change: ["Confirm your new email address", "Please confirm this as the new email address for your Mortgage Free Movement account.", "Confirm new email"],
   };

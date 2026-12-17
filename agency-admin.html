@@ -30,10 +30,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
   <label>Email</label><input id="si-email" type="email" autocomplete="email" required>
   <label>Password</label><input id="si-pw" type="password" autocomplete="current-password" required>
   <p><button type="submit">Sign in</button></p>
+  <p class="fine">Password not accepted or never saved? Enter Larry's course email above and tap <button type="button" id="forgot" style="background:none;color:#b97a00;padding:0;font-size:inherit;text-decoration:underline">Forgot password</button>. Save the new password from the Mortgage Free Movement email and you will return here.</p>
  </form>
  <div id="queue"></div>
 </div>
 <script src="/assets/config.js"></script>
+<script src="/assets/auth.js?v=1"></script>
 <script>
 (function(){
  var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
@@ -41,20 +43,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
  var STATUSES=['paid_awaiting_intake','intake_submitted','in_progress','awaiting_customer','in_review','delivered','cancelled'];
  function show(m,k){statusEl.style.display='block';statusEl.className='status '+(k||'');statusEl.textContent=m;}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
- function session(){try{return JSON.parse(localStorage.getItem('mfm_course_session')||'null');}catch(e){return null;}}
- async function agency(payload){
-   var s=session();
+ function session(){return window.MFMAuth.session();}
+ var AUTH_HASH=window.MFMAuth.parseAuthHash();
+ async function agency(payload,retried){
+   var s=await window.MFMAuth.ensureSession(false);
+   if(!s)return {ok:false,status:401,data:{error:'Please sign in.'}};
    var r=await fetch(SB+'/functions/v1/agency',{method:'POST',
-     headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(s?s.access_token:KEY)},
+     headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},
      body:JSON.stringify(payload)});
+   if(r.status===401&&!retried){await window.MFMAuth.ensureSession(true);return agency(payload,true);}
    return {ok:r.ok,status:r.status,data:await r.json().catch(function(){return{};})};
  }
  async function load(){
-   var s=session();
+   if(AUTH_HASH.error)show('That sign-in link has expired or was already used. Sign in below or request a fresh password link.','err');
+   if(window.MFMAuth.passwordSetupRequired()){document.getElementById('signin-form').classList.remove('hidden');show('No sign-in password has been saved yet. Tap Forgot password, open the newest email, and save one.','err');return;}
+   var s=await window.MFMAuth.ensureSession(false);
    if(!s||!s.access_token){document.getElementById('signin-form').classList.remove('hidden');return;}
    var r=await agency({action:'admin_list'});
    if(!r.data.ok){
-     if(r.status===401)document.getElementById('signin-form').classList.remove('hidden');
+     if(r.status===401){window.MFMAuth.clearSession();document.getElementById('signin-form').classList.remove('hidden');}
      show(r.data.error||'Could not load the queue.','err');return;
    }
    statusEl.style.display='none';
@@ -94,14 +101,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
  }
  document.getElementById('signin-form').addEventListener('submit',async function(e){
    e.preventDefault();
-   var r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',
-     headers:{'Content-Type':'application/json',apikey:KEY},
-     body:JSON.stringify({email:document.getElementById('si-email').value.trim(),password:document.getElementById('si-pw').value})});
-   var d=await r.json().catch(function(){return{};});
-   if(r.ok&&d.access_token){localStorage.setItem('mfm_course_session',JSON.stringify(d));
-     document.getElementById('signin-form').classList.add('hidden');load();}
-   else show('Sign-in failed.','err');
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('si-email').value),pw=document.getElementById('si-pw').value;
+   var r=await window.MFMAuth.signIn(email,pw);
+   if(r.ok&&r.data.access_token){document.getElementById('signin-form').classList.add('hidden');load();}
+   else show('Sign-in failed. If no password was ever saved from a reset link, tap Forgot password below and save one.','err');
  });
+ document.getElementById('forgot').onclick=async function(){
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('si-email').value);
+   if(!email)return show('Enter the course email above first, then tap Forgot password.','err');
+   var btn=document.getElementById('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link…');
+   var redirect='https://join.mortgagefreemovement.com/course/?next='+encodeURIComponent('/agency-admin.html');
+   var r=await window.MFMAuth.recover(email,redirect);btn.disabled=false;
+   if(r.ok)show('A fresh link is on its way from Mortgage Free Movement <hello@mortgagefreemovement.com>. Open the newest email and save the password; you will return here.','ok');
+   else if(r.status===429)show('Too many reset emails were requested. Wait a few minutes and check spam/promotions.','err');
+   else show('That reset email could not be sent just now.','err');
+ };
  load();
 })();
 </script>
