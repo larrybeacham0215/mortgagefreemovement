@@ -72,7 +72,7 @@ function topicAnswer(m: string): string[] | null {
   if (has("support", "community", "mentor", "coaching", "alone", "help me")) return [
     "You're not on your own — step-by-step training, launch-kit checklists, community support, and this chat. Anything I can't answer gets flagged for Larry personally."];
   if (has("who is larry", "who are you", "owner", "beacham", "legit", "real company", "trust")) return [
-    "I'm Ace, Larry's assistant. Larry Beacham is the owner — Mortgage Free Movement is operated by Beacham Enterprises in Odessa, Florida. Larry wrote The FLIP Method book and built this training.",
+    "I'm Debra, Larry's assistant. Larry Beacham is the owner — Mortgage Free Movement is operated by Beacham Enterprises in Odessa, Florida. Larry wrote The FLIP Method book and built this training.",
     "Want Larry to answer anything personally? Tap Talk to Larry and leave your email, and I'll flag it for him."];
   if (has("remote", "work from home", "location", "where are", "state", "country", "outside")) return [
     "Fully remote — phone or laptop, your schedule, helping homeowners online. Outside the US or a state-specific question? Leave your city/state and email and I'll flag it for Larry to confirm personally."];
@@ -233,7 +233,7 @@ function flow(msg: string, conv: any): Out {
   // Greetings / small talk
   if (/^(hi|hey|hello|yo|good morning|good afternoon|good evening)\b/.test(m) && msg.length < 30) {
     if (watched) return menu(`Hey${first}! 👋 What can I do for you?`);
-    return watchedGate(`Hey${first}! 👋 I'm Ace, Larry's assistant — thanks for checking us out.`);
+    return watchedGate(`Hey${first}! 👋 I'm Debra, Larry's assistant — thanks for checking us out.`);
   }
   if (has("thank")) {
     return { stage, replies: ["You're welcome! Anything else — another question, or ready for your checkout link?"],
@@ -258,7 +258,7 @@ function flow(msg: string, conv: any): Out {
 
 function greeting(reset: boolean, conv: any): Out {
   return { stage: "welcome", watched: reset ? null : (conv.watched ?? null),
-    replies: ["Hey 👋 I'm Ace, Larry's assistant here at Mortgage Free Movement. Thanks for checking us out.",
+    replies: ["Hey 👋 I'm Debra, Larry's assistant here at Mortgage Free Movement. Thanks for checking us out.",
       "Quick question so I point you right: have you watched Step One and Step Two in full?"],
     buttons: [B.watchedYes, B.notYet, B.questions] };
 }
