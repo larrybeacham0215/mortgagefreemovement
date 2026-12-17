@@ -10,6 +10,8 @@ import { cfg } from "../_shared/config.ts";
 const JOIN = "https://join.mortgagefreemovement.com";
 const PRICE_CENTS = 10000;
 const PRODUCT = "Remote MPS Certification Training + Launch Kit";
+// Gamified-funnel spin coupons, validated server-side only. No coupon = $100.
+const COUPONS: Record<string, number> = { DEBRA10: 1000, DEBRA15: 1500, DEBRA20: 2000 };
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
@@ -23,6 +25,9 @@ Deno.serve(async (req) => {
   if (!first) return json({ ok: false, error: "Please enter your first name." }, 400, origin);
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please enter a valid email." }, 400, origin);
 
+  const coupon = clean(body.coupon, 20).toUpperCase();
+  const discount = COUPONS[coupon] || 0;
+  const amountCents = PRICE_CENTS - discount;
   const testMode = body.mode === "test";
   const key = testMode ? await cfg("STRIPE_TEST_SECRET_KEY") : await cfg("STRIPE_SECRET_KEY");
   const params: Record<string, string> = {
@@ -40,14 +45,15 @@ Deno.serve(async (req) => {
     "metadata[first_name]": first,
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(PRICE_CENTS),
+    "line_items[0][price_data][unit_amount]": String(amountCents),
+    ...(discount ? { "metadata[coupon]": coupon, "metadata[discount_cents]": String(discount) } : {}),
     "line_items[0][price_data][product_data][name]": PRODUCT,
     "line_items[0][price_data][product_data][description]": "One-time enrollment. Modules 0-9, completion checklist, and course login by email.",
   };
 
   if (body.dry_run === true) {
     return json({
-      ok: true, dry_run: true, product: PRODUCT, amount_cents: PRICE_CENTS, currency: "usd",
+      ok: true, dry_run: true, product: PRODUCT, amount_cents: amountCents, coupon: discount ? coupon : null, discount_cents: discount, currency: "usd",
       stripe_mode: testMode ? "test" : (key.startsWith("sk_live") ? "live" : key.startsWith("sk_test") ? "test" : "unconfigured"),
       test_key_configured: !!(await cfg("STRIPE_TEST_SECRET_KEY")),
       payments_enabled: (await cfg("STRIPE_ENABLED")) === "true",
