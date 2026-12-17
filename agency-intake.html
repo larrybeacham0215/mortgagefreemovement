@@ -190,6 +190,14 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    statusEl.style.display='none';
    var order=r.data.order;
    if(!order||order.status==='cancelled'){
+     if(r.data.is_admin){
+       document.getElementById('order-pill').textContent='Owner preview — not a customer order';
+       document.getElementById('headline').textContent='Agency setup intake — preview';
+       document.getElementById('intro').textContent='Larry, this is exactly what a paid customer sees after purchase. Preview only: submitting is disabled because there is no paid order on your account.';
+       document.getElementById('intake-form').classList.remove('hidden');
+       var btn=document.getElementById('submit-btn');btn.disabled=true;btn.textContent='Preview only — purchase required to submit';
+       return;
+     }
      document.getElementById('headline').textContent='Almost there';
      document.getElementById('intro').textContent='The intake form opens right after purchase.';
      document.getElementById('not-purchased').classList.remove('hidden');
