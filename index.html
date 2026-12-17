@@ -22,7 +22,8 @@
   body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   img{max-width:100%;display:block}
   a{color:inherit}
-  h1,h2,h3,.cond{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.08;letter-spacing:.01em;margin:0}
+  h1,h2,h3,.cond{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.08;letter-spacing:.01em;margin:0;text-wrap:balance}
+  p,li,summary,.lede,.banner,.ps{text-wrap:pretty}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
   .narrow{max-width:820px;margin:0 auto;padding:0 22px}
   .eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#c47f00;text-align:center;margin:0 0 14px}
@@ -175,6 +176,82 @@
     .panel-body{padding:26px 22px 28px}
     .toc .pg{flex-basis:86px}
   }
+
+  /* Mobile balance pass: no single-word last lines, no oversized type */
+  @media (max-width:640px){
+    body{line-height:1.55}
+    .wrap,.narrow{padding:0 16px}
+    section{padding:48px 0}
+    .eyebrow{font-size:11px;letter-spacing:.16em;line-height:1.5;text-wrap:balance}
+    h2{font-size:29px;line-height:1.12}
+    .lede{font-size:16px;margin-top:16px}
+    .topbar{padding:9px 10px 8px}
+    .topbar .brand{font-size:17px}
+    .topbar .tag{font-size:9.5px;letter-spacing:.17em;line-height:1.5}
+    .welcome{padding:18px 0 40px}
+    .bookstage{padding:26px 18px 24px}
+    .bookstage .readfirst{font-size:32px}
+    .bookstage p{font-size:15.5px;line-height:1.55;margin-top:16px;text-wrap:balance}
+    .hero-video,.inline-video{margin-top:20px}
+    .hero-video-meta{font-size:12.5px;gap:8px 10px}
+    .hero-video-track{flex-basis:110px}
+    .bookcap{padding:18px 18px 22px}
+    .bookcap .t{font-size:15.5px;line-height:1.35;text-wrap:balance}
+    .bookcap p{font-size:14.5px}
+    .hero{padding-top:44px}
+    .hero-grid,.statbar{padding:0 16px}
+    .hero h1{font-size:34px;line-height:1.12}
+    .hero-copy p{font-size:16px;margin-top:18px}
+    .statbar .cell{padding:18px 10px}
+    .statbar .big{font-size:19px;line-height:1.15;text-wrap:balance}
+    .statbar .small{font-size:12px;line-height:1.45}
+    .grid3,.grid2{margin-top:32px;gap:16px}
+    .card{padding:26px 20px}
+    .card h3{font-size:20px;line-height:1.2}
+    .card p{font-size:15px}
+    .banner{padding:24px 20px;font-size:16px;line-height:1.55;text-wrap:balance}
+    .checks li{font-size:15.5px;margin:12px 0}
+    .panel{margin-top:32px}
+    .panel-head{font-size:17px;line-height:1.3;padding:16px 16px;text-wrap:balance}
+    .panel-body{padding:24px 18px 26px}
+    .panel-body p{font-size:15.5px}
+    .toc li{gap:10px;font-size:14.5px;line-height:1.5;padding:12px 0}
+    .toc .pg{flex-basis:74px;font-size:12.5px}
+    .logocard{padding:32px 18px;margin-top:32px}
+    .logocard .name{font-size:32px}
+    .logocard .sub{font-size:12.5px;letter-spacing:.2em;line-height:1.6;text-wrap:balance}
+    .grid4{gap:12px;margin-top:32px}
+    .statcard{padding:20px 10px}
+    .statcard .big{font-size:24px;line-height:1.15}
+    .statcard .small{font-size:11px;letter-spacing:.08em;line-height:1.45}
+    .life{gap:28px}
+    .whocard{padding:26px 20px}
+    .whocard h3{font-size:21px;line-height:1.2}
+    .whocard li{font-size:15px;line-height:1.55}
+    .faq{margin-top:32px}
+    .faq details{padding:0 18px}
+    .faq summary{font-size:15.5px;line-height:1.45;padding:18px 2px;text-wrap:balance}
+    .faq .a{font-size:15px;padding:0 2px 20px}
+    .final h2{font-size:33px;line-height:1.12}
+    .goldbox{padding:24px 18px;font-size:17px}
+    .goldbox .huge{font-size:34px}
+    .ps{font-size:15px}
+    .outlinebtn{font-size:17px;padding:14px 16px;line-height:1.3}
+    footer{padding-left:16px;padding-right:16px;font-size:13px}
+    footer p{text-wrap:pretty}
+    #live-chat a[href="/checkout.html"],#live-chat button[data-mfm-chat-open]{font-size:16px!important;padding:14px 20px!important;text-align:center;line-height:1.35;max-width:100%}
+    #mfm-lead-form{padding:24px 20px!important}
+    #mfm-lead-form input{font-size:16px}
+  }
+  @media (max-width:380px){
+    .bookstage p{font-size:15px}
+    .bookstage .readfirst{font-size:30px}
+    .hero h1{font-size:32px}
+    h2{font-size:27px}
+    .final h2{font-size:31px}
+    .statbar .big{font-size:17px}
+    .statcard .big{font-size:21px}
+  }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -191,7 +268,7 @@
     <div class="bookcard">
       <div class="bookstage">
         <div class="readfirst">Watch this <span>first</span></div>
-        <p>Before you read another word, see why everyday people are learning a <strong>completely different way to earn</strong> — from their phone, on their schedule, helping families with something almost every household is dealing with.</p>
+        <p>Before you read another word, see why everyday people are learning a <strong>completely different way to earn</strong> — from their phone, on their schedule, helping families with something almost every household is dealing&nbsp;with.</p>
         <div class="hero-video" id="step-one-video">
           <video id="heroVideoPlayer" controls playsinline preload="none" poster="/assets/step-one-thumbnail-v2.svg" aria-label="Step One video" data-inline-video-id="step-one" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v14-cc.mp4">
             <track kind="captions" label="English" srclang="en" src="/assets/step-one.vtt" default>
@@ -436,7 +513,7 @@
     <p class="eyebrow">Questions?</p>
     <h2>Chat with us live —<br>right here on the site</h2>
     <p class="lede">Ready to move forward? Click the button to purchase the training + launch kit — or chat with Debra if you have questions first, then decide.</p>
-    <p style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><a href="/checkout.html" style="background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;font-weight:800;font-size:18px;border-radius:999px;padding:15px 32px;text-decoration:none">Get Started — Purchase the Launch Kit</a><button data-mfm-chat-open data-mfm-chat-message="I have questions" style="background:transparent;color:#fff;border:2px solid var(--gold);font-weight:800;font-size:18px;border-radius:999px;padding:13px 30px;cursor:pointer">Chat with Debra — Questions?</button></p>
+    <p style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><a href="/checkout.html" style="background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;font-weight:800;font-size:18px;border-radius:999px;padding:15px 32px;text-decoration:none">Get Started — Purchase the Launch Kit</a><button data-mfm-chat-open data-mfm-chat-message="I have questions" style="background:transparent;color:var(--ink);border:2px solid var(--gold);font-weight:800;font-size:18px;border-radius:999px;padding:13px 30px;cursor:pointer">Chat with Debra — Questions?</button></p>
     <p class="fineprint" style="color:var(--muted)">Chat is logged to help you. Education only; no income is guaranteed. See our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms of Service</a>.</p>
   </div>
 </section>
