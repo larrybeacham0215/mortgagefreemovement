@@ -75,7 +75,7 @@ async function claimSession(client: ReturnType<typeof db>, user: { id: string; e
 }
 
 const REQUIRED: [string, string][] = [
-  ["full_name", "your full name"], ["business_name", "your business name"],
+  ["full_name", "your full name"],
   ["contact_email", "a contact email"], ["phone", "a phone number"],
   ["support_email", "the support email shown to buyers"],
   ["postal_address", "your business mailing address"],
@@ -85,7 +85,8 @@ const REQUIRED: [string, string][] = [
   ["supabase_status", "your Supabase status"], ["brevo_status", "your Brevo status"],
   ["acknowledge_no_passwords", "the no-passwords acknowledgment"],
   ["acknowledge_own_accounts", "the own-accounts acknowledgment"],
-  ["acknowledge_replicated_setup", "the standard replicated-setup acknowledgment"],
+  ["acknowledge_replicated_setup", "the client-owned clone acknowledgment"],
+  ["acknowledge_refund_policy", "the $67 refund-policy acknowledgment"],
 ];
 
 Deno.serve(async (req) => {
@@ -137,12 +138,13 @@ Deno.serve(async (req) => {
       "payment_intent_data[metadata][kind]": "agency_setup",
       "metadata[app]": "mfm", "metadata[kind]": "agency_setup",
       "metadata[email]": user.email, "metadata[first_name]": first,
+      "custom_text[submit][message]": "Refund policy: once your site has been built, the $67 Done-For-You fee is non-refundable, because custom setup work has been performed specifically for your business and accounts, and that completed work cannot be returned or resold.",
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "usd",
       "line_items[0][price_data][unit_amount]": String(PRICE_CENTS),
       "line_items[0][price_data][product_data][name]": PRODUCT,
       "line_items[0][price_data][product_data][description]":
-        "Optional one-time setup: we duplicate Larry’s standard book-site setup on your own accounts and edit in your details, tested end to end before handover. After payment you will complete an intake form. No income or sales are guaranteed.",
+        "Optional one-time setup: we clone Larry’s standard book-site setup exactly onto your own GitHub, Supabase, Brevo, Stripe, and domain/address — not a subdomain of Larry’s site — and edit in your details, tested end to end before handover. After payment you will complete an intake form. No income or sales are guaranteed. Refund policy: once your site has been built, the $67 fee is non-refundable because custom setup work has been performed specifically for your business and accounts, and that completed work cannot be returned or resold.",
     };
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",

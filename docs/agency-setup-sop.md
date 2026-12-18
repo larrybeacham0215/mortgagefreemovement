@@ -16,7 +16,7 @@ Pages site, Supabase leads/orders/functions/storage, Brevo email, client's
 Stripe, Debra live chat, privacy/terms, delivery/access pages, and
 end-to-end testing before handover.
 
-**Refund policy:** Once the client site has been built, the $67 fee is non-refundable, because the labor to build, configure, and test the setup has already been performed. This policy is posted in the terms, the Lesson 2 pitch, and at checkout before payment.
+**Refund policy:** Once the client site has been built, the $67 fee is non-refundable, because custom setup work has been performed specifically for the client's business and accounts, and that completed work cannot be returned or resold. This policy is posted in the terms, the Lesson 2 pitch, and at checkout before payment.
 
 **Flow:** Lesson 2 → checkout below video → Stripe payment ($67) → thank-you
 intake (`/agency-intake.html`) → order queue (`/agency-admin.html`, Larry only)
