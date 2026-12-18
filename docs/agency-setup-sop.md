@@ -1,14 +1,22 @@
-# Done-For-You Agency Setup — Replicated-Site Fulfillment SOP
+# Done-For-You Agency Setup — Client-Owned Clone Fulfillment SOP
 
 **Offer:** Optional one-time **$67** agency setup inside Orientation, Lesson 2.
 Training walks the DIY build step by step — agency setup is **not required**.
 It is for MPSs who are scared of the tech, non-technical, or leveraging time.
 
-**Model:** duplicate Larry's proven book-site setup and edit only the client's
-details. This is **not** a custom website: no custom design, colors, copy,
-pricing, offers, or features. Standard stack: GitHub Pages site, Supabase
-leads/orders/functions/storage, Brevo email, client's Stripe, Debra live chat,
-privacy/terms, delivery/access pages, and end-to-end testing before handover.
+**Model (Larry's decision, 2026-12-17): client-owned clone.** Copy Larry's
+proven book-site setup exactly onto the client's **own structure** — their
+GitHub, Supabase, Brevo, Stripe, and domain/address — and edit only their
+details. **Not** a centralized replicated site and **never** a subdomain of
+mortgagefreemovement.com: if Larry ever shut down his own setup, no client's
+business may go down with it. Each MPS site must stand independently on
+accounts the client owns. This is also **not** a custom website: no custom
+design, colors, copy, pricing, offers, or features. Standard stack: GitHub
+Pages site, Supabase leads/orders/functions/storage, Brevo email, client's
+Stripe, Debra live chat, privacy/terms, delivery/access pages, and
+end-to-end testing before handover.
+
+**Refund policy:** Once the client site has been built, the $67 fee is non-refundable, because the labor to build, configure, and test the setup has already been performed. This policy is posted in the terms, the Lesson 2 pitch, and at checkout before payment.
 
 **Flow:** Lesson 2 → checkout below video → Stripe payment ($67) → thank-you
 intake (`/agency-intake.html`) → order queue (`/agency-admin.html`, Larry only)
@@ -19,20 +27,23 @@ intake (`/agency-intake.html`) → order queue (`/agency-admin.html`, Larry only
 
 ## 1. What the client supplies (short intake)
 
-- Full name; business name shown on site/legal pages; legal entity if different.
+- Full name; business name only if they want one shown (optional — otherwise
+  use full name); legal entity if different.
 - Contact email, phone, buyer support email, business mailing address.
-- Domain choice: own domain, register one in their name, or free GitHub Pages
-  address for now; domain + registrar/DNS host when applicable.
-- **RYU appointment link** (full https URL). This is placed behind the QR code
+- Domain choice: own domain, register one in their name, or the free GitHub
+  Pages address **inside their own GitHub account** for now; domain +
+  registrar/DNS host when applicable. Never offer a Larry subdomain.
+- **RYU appointment link** (full https URL). This is placed behind the QR code Muse adds to Larry's clean no-QR book edition
   in their personalized book and in checkout/access/course next-step links.
 - Account status + account email/username only for **Stripe, GitHub, Supabase,
   Brevo**. Never logins, passwords, secret keys, recovery codes, or seed phrases.
-- Acknowledgments: invite-only access; owns accounts/fees; standard replicated
-  setup, not customization; approval before go-live/DNS; no results guarantee.
+- Acknowledgments: invite-only access; owns accounts/fees; exact client-owned
+  clone on their own structure (not Larry's subdomain/central system), not
+  customization; approval before go-live/DNS; no results guarantee.
 
-Not collected because the clone is standard: brand colors, logo, bio, market,
+Not collected because the client-owned clone is standard: brand colors, logo, bio, market,
 socials, site headline, book/audio/upsell prices, refund-policy drafting, course
-resell price. Standard prices replicate Larry's setup: book **$4.99**, audiobook
+resell price. Standard prices clone Larry's setup exactly: book **$4.99**, audiobook
 add-on **$12**, companion-course upsell **$37**. Any change is a separate written
 decision by Larry, not an intake customization.
 
@@ -62,7 +73,7 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
    `app_config`, storage/access delivery, lead/order/chat/video functions as
    applicable, publishable key in site config only; service/secret keys stay
    server-side.
-5. **Delivery assets** — personalized FLIP Method book PDF with QR code to the
+5. **Delivery assets** — finished FLIP Method book PDF — client's QR code added by Muse to Larry's clean no-QR edition, pointing to the
    client's RYU appointment link, audiobook files/access, companion-course
    access/delivery with the same RYU next-step link, checkout/access/thank-you
    next steps. Audiobook/course content itself needs no client customization.
@@ -73,18 +84,21 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
    screenshot/export DNS before changes; no DNS change without written approval.
 8. **Testing/approval** — test lead, checkout combinations, webhook, delivery,
    access, upsell, chat, QR/RYU link, mobile/desktop, refund, privacy/terms,
-   no placeholders/secrets. Client approves the replicated site and go-live.
+   no placeholders/secrets. Client approves their cloned site and go-live.
 
-## 3. Domain options
+## 3. Domain/address options (client-owned only)
 
 - **Own domain (recommended):** client keeps ownership. Request registrar/DNS
   delegate access where supported (for example GoDaddy delegate access or
   Cloudflare member access), or send exact DNS records for the owner to add.
   Never ask for the GoDaddy/registrar login.
-- **Free launch address:** GitHub Pages `username.github.io` (or project path).
-  It is free and works for launch, but the client does not own the domain and
-  branded email authentication is not possible on it. Add a custom domain later
-  without rebuilding the site.
+- **Free launch address:** GitHub Pages `username.github.io` (or project path)
+  **in the client's own GitHub account**. It is free and independent of Larry,
+  but the client does not own the github.io domain and branded email
+  authentication is not possible on it. Add their custom domain later without
+  rebuilding the site.
+- **Never:** `name.mortgagefreemovement.com` or any centralized tenant/subdomain
+  model. Rejected by Larry 2026-12-17 for shutdown/dependency risk.
 - **Register later/in their name:** client registers and pays; agency supplies
   exact DNS records after approval. There is no truly free owned domain.
 
@@ -92,7 +106,7 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
 
 | Service | Access | Notes |
 |---|---|---|
-| GitHub | Collaborator on replicated repo | Owner enables Pages/custom domain if prompted |
+| GitHub | Collaborator on client's cloned repo | Owner enables Pages/custom domain if prompted |
 | Supabase | Organization/project invite | Backend clone; secrets remain in client project |
 | Brevo | Invite/sub-account access as available | Sender/list/templates; DNS auth for custom domain |
 | Stripe | Team/developer invite if available | Owner completes identity/bank/tax; no login sharing |
@@ -104,9 +118,9 @@ Do not work around it with shared credentials.
 
 ## 5. Build checklist
 
-- [ ] Duplicate master book-site repo; edit business/legal/support/domain/config
-- [ ] Duplicate Supabase schema/functions/storage/config structure
-- [ ] Personalized book PDF: QR code → client's RYU appointment link; test scan
+- [ ] Clone master book-site repo into client's GitHub; edit business/legal/support/domain/config
+- [ ] Clone Supabase schema/functions/storage/config into client's project
+- [ ] Finished book PDF from Larry's clean no-QR edition: every chapter-end QR code added → client's RYU link; decode-verify all + test scan
 - [ ] Checkout/access/thank-you/course next steps → same RYU link, tracked
 - [ ] Stripe: $4.99 book, $12 audio add-on, $37 companion-course upsell, webhook
 - [ ] Brevo: list/tags, sender/reply-to, lead/welcome/delivery emails, auth DNS
