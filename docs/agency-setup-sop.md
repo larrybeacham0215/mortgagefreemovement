@@ -216,3 +216,8 @@ email/username for every created account (GitHub username required for free
 address), acknowledgments incl. 2-business-day/email-when-ready. No colors,
 logo, bio, prices, or copy choices — standard clone. Still owner-only during
 build: Stripe identity/bank/tax, invite acceptances, DNS/go-live approval.
+
+
+## Book cover asset
+
+Use the current FLIP Method cover at `https://mortgagefreemovement.com/assets/flip-method-cover.svg` everywhere the book cover appears in a clone: book page, checkout, upsell, and the buyer download/access page above the ebook download button. Do not substitute an older cover.

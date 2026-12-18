@@ -59,6 +59,7 @@
       ".lib-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}",
       ".lib-card{border:1px solid #dde5ef;border-radius:14px;padding:18px;background:#fff}",
       ".lib-card .lib-ic{font-size:28px;line-height:1}",
+      ".lib-cover{display:block;width:min(190px,70%);height:auto;margin:0 0 12px}",
       ".lib-card h3{margin:10px 0 6px;font-size:17px}",
       ".lib-card p{margin:0 0 14px;font-size:14px;color:#5a6b7f;line-height:1.5}",
       ".lib-btn{display:inline-block;background:#f5a300;color:#1a1200;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin:0 8px 8px 0}",
@@ -151,7 +152,7 @@
       + "receive are installed in your own system during setup, with your own partner link inside.</p></div>";
 
     h += '<div class="lib-cards">'
-      + '<div class="lib-card"><div class="lib-ic">📖</div><h3>The FLIP Method - eBook</h3>'
+      + '<div class="lib-card"><img class="lib-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover by Larry Beacham" width="640" height="874"><h3>The FLIP Method - eBook</h3>'
       + "<p>The book itself. Read it online or save the PDF to your phone or computer.</p>"
       + '<a class="lib-btn" target="_blank" rel="noopener" href="' + safeUrl(DATA.ebook && DATA.ebook.view) + '">Read online</a>'
       + '<a class="lib-btn secondary" href="' + safeUrl(DATA.ebook && DATA.ebook.download) + '">Download PDF</a></div>'
