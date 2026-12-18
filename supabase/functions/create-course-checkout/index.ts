@@ -6,6 +6,7 @@
 // {dry_run:true} returns the session parameters without contacting Stripe.
 import { clean, cors, EMAIL_RE, json } from "../_shared/http.ts";
 import { cfg } from "../_shared/config.ts";
+import { MFM_BRANDING, MFM_STRIPE_VERSION } from "../_shared/stripe-branding.ts";
 
 const JOIN = "https://join.mortgagefreemovement.com";
 const PRICE_CENTS = 10000;
@@ -43,7 +44,8 @@ Deno.serve(async (req) => {
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(amountCents),
     "line_items[0][price_data][product_data][name]": PRODUCT,
-    "line_items[0][price_data][product_data][description]": "One-time enrollment. Orientation + Modules 1-9, completion checklist, and course login by email.",
+    "line_items[0][price_data][product_data][description]": "One-time enrollment. Orientation + Modules 1-8, completion checklists, and course login by email.",
+    ...MFM_BRANDING,
   };
 
   if (body.dry_run === true) {
@@ -72,6 +74,7 @@ Deno.serve(async (req) => {
     headers: {
       Authorization: "Bearer " + key,
       "Content-Type": "application/x-www-form-urlencoded",
+      "Stripe-Version": MFM_STRIPE_VERSION,
     },
     body: new URLSearchParams(params),
   });

@@ -6,6 +6,7 @@
 import { clean, cors, db, esc, json } from "../_shared/http.ts";
 import { cfg } from "../_shared/config.ts";
 import { sendEmail } from "../_shared/brevo.ts";
+import { MFM_BRANDING, MFM_STRIPE_VERSION } from "../_shared/stripe-branding.ts";
 
 const JOIN = "https://join.mortgagefreemovement.com";
 const PRICE_CENTS = 6700;
@@ -132,7 +133,7 @@ Deno.serve(async (req) => {
     const params: Record<string, string> = {
       mode: "payment", customer_creation: "always", customer_email: user.email,
       success_url: JOIN + "/agency-intake.html?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: JOIN + "/course/",
+      cancel_url: JOIN + "/agency-checkout.html",
       "payment_intent_data[description]": PRODUCT,
       "payment_intent_data[metadata][app]": "mfm",
       "payment_intent_data[metadata][kind]": "agency_setup",
@@ -144,11 +145,12 @@ Deno.serve(async (req) => {
       "line_items[0][price_data][unit_amount]": String(PRICE_CENTS),
       "line_items[0][price_data][product_data][name]": PRODUCT,
       "line_items[0][price_data][product_data][description]":
-        "Optional one-time setup: we clone Larry’s standard book-site setup exactly onto your own GitHub, Supabase, Brevo, Stripe, and domain/address — not a subdomain of Larry’s site — and edit in your details, tested end to end before handover. After payment you will complete an intake form. No income or sales are guaranteed. Refund policy: once your site has been built, the $67 fee is non-refundable because custom setup work has been performed specifically for your business and accounts, and that completed work cannot be returned or resold.",
+        "Optional one-time setup on your own accounts, tested end to end before handover. After payment you will complete a short intake form. No income or sales are guaranteed.",
+      ...MFM_BRANDING,
     };
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
-      headers: { Authorization: "Bearer " + key, "Content-Type": "application/x-www-form-urlencoded" },
+      headers: { Authorization: "Bearer " + key, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": MFM_STRIPE_VERSION },
       body: new URLSearchParams(params),
     });
     const data = await res.json().catch(() => ({}));

@@ -675,11 +675,8 @@ if(curLid==='lesson-4-2'){
      agencyBtns.forEach(function(ab){
        var label=ab.textContent;
        ab.onclick=async function(){
-         ab.disabled=true;ab.textContent='Opening secure checkout…';
-         var r=await agencyCall({action:'create_checkout'});
-         if(r.data.ok&&r.data.url){location.href=r.data.url;return;}
-         ab.disabled=false;ab.textContent=label;
-         pane.querySelectorAll('.agency-status').forEach(function(el){el.textContent=r.data.error||'Checkout could not start. Please try again or chat with Debra.';});
+         if(/intake/i.test(ab.textContent)){location.href='/agency-intake.html';return;}
+         location.href='/agency-checkout.html';
        };
      });
    }

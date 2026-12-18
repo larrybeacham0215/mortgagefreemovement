@@ -216,7 +216,7 @@
 
   function safeNext(value) {
     var next = String(value || "");
-    return /^\/(course\/|agency-intake\.html|agency-admin\.html)(\?.*)?$/.test(next) ? next : "";
+    return /^\/(course\/|agency-intake\.html|agency-admin\.html|agency-checkout\.html)(\?.*)?$/.test(next) ? next : "";
   }
 
   window.MFMAuth = {
