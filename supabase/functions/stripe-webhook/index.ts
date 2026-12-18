@@ -4,9 +4,10 @@
 // Event: checkout.session.completed
 // The Stripe account is shared with other businesses, so only sessions with
 // metadata.app = "mfm" are handled. Everything else is acknowledged and ignored.
-import { sendAudiobook, sendCourse, sendEbook, sendRemoteMpsCourse } from "../_shared/deliver.ts";
+import { sendRemoteMpsCourse } from "../_shared/deliver.ts";
 import { db, esc, refreshSiteUrl } from "../_shared/http.ts";
-import { sendEmail } from "../_shared/brevo.ts";
+import { addBrevoContact, sendEmail } from "../_shared/brevo.ts";
+import { deliveryEmail, resolveRyuLink } from "../_shared/book-nurture.ts";
 import { cfg } from "../_shared/config.ts";
 import { buyerToken } from "../_shared/buyers.ts";
 import { verifyStripeSignature } from "../_shared/stripe.ts";
@@ -113,16 +114,39 @@ Deno.serve(async (req) => {
       const setPasswordUrl = await ensureCourseAccount(email, first);
       const r = await sendRemoteMpsCourse(email, first, setPasswordUrl || undefined);
       if (!r.ok) failures.push("remote mpa course: " + (r.error || "send failed"));
-    } else if (kind === "course") {
-      const r = await sendCourse(email, first, token);
-      if (!r.ok) failures.push("course: " + (r.error || "send failed"));
     } else {
-      const r = await sendEbook(email, first, token);
-      if (!r.ok) failures.push("ebook: " + (r.error || "send failed"));
-      if (audiobook) {
-        const a = await sendAudiobook(email, first, token);
-        if (!a.ok) failures.push("audiobook: " + (a.error || "send failed"));
-      }
+      // Book / audiobook / companion-course buyer: ONE Day 1 delivery email
+      // containing exactly what they bought, then enroll in the 30-day
+      // nurture series (Days 2-30 sent daily by book-nurture via pg_cron).
+      // Every email carries this buyer's RYU link: order metadata wins,
+      // then tenant app_config RYU_HOMEOWNER_LINK, then Larry's default.
+      const ryuLink = await resolveRyuLink(meta.ryu_link || meta.ryuLink);
+      const { data: prior } = await client.from("email_sequence_enrollments")
+        .select("items, unsubscribe_token, status").eq("email", email).maybeSingle();
+      const mergedItems = [...new Set([...(prior?.items ?? []), ...items])];
+      const { data: enrollment, error: enrollError } = await client.from("email_sequence_enrollments")
+        .upsert({
+          email, first_name: first || null, items: mergedItems, ryu_link: ryuLink,
+          access_token: token,
+          // Never restart or resurrect a series on an upsell/second order.
+          ...(prior ? {} : { status: "active", next_day: 2, next_send_at: new Date(Date.now() + 24 * 3600 * 1000).toISOString() }),
+          updated_at: new Date().toISOString(),
+        }, { onConflict: "email" })
+        .select("unsubscribe_token").maybeSingle();
+      if (enrollError) failures.push("nurture enrollment failed");
+      const unsubToken = enrollment?.unsubscribe_token || prior?.unsubscribe_token;
+      const fnBase = (Deno.env.get("SUPABASE_URL") || "https://myanlehtftniumeemlhr.supabase.co").replace(/\/$/, "");
+      const unsub = unsubToken
+        ? `${fnBase}/functions/v1/book-nurture?unsubscribe=${unsubToken}`
+        : undefined;
+      const delivery = deliveryEmail({ firstName: first, token, items, ryuLink, unsubscribeUrl: unsub });
+      const r = await sendEmail(email, delivery.subject, delivery.html,
+        unsub ? { "List-Unsubscribe": `<${unsub}>` } : undefined);
+      if (!r.ok) failures.push("delivery: " + (r.error || "send failed"));
+      // Mirror into Brevo (book-buyers list + RYU_LINK attribute) so the
+      // Brevo automation/templates carry the same per-buyer link.
+      await addBrevoContact(email, first, "", ["book-buyer", ...items], undefined, undefined,
+        { RYU_LINK: ryuLink, BOOK_ITEMS: mergedItems.join(","), ACCESS_URL: `https://mortgagefreemovement.com/access/?t=${token}` }).catch(() => null);
     }
   } else {
     failures.push("no buyer email on the session");
@@ -161,15 +185,16 @@ async function ensureCourseAccount(email: string, firstName: string): Promise<st
     });
     if (!res.ok) return "";
     const data = await res.json().catch(() => ({}));
-    const link = String(data?.action_link || data?.properties?.action_link || "");
-    // Never email a link that redirects anywhere but the live course page
-    // (e.g. localhost if Auth site_url/allowlist is ever misconfigured);
-    // the welcome email then falls back to create-account steps.
-    try {
-      const redirect = new URL(link).searchParams.get("redirect_to") || "";
-      if (!redirect.startsWith("https://join.mortgagefreemovement.com/course")) return "";
-    } catch { return ""; }
-    return link;
+    // Land directly on the course page with token_hash (verified there after
+    // the customer taps Continue). The generated action_link bounces through
+    // /auth/v1/verify and relies on fragment tokens surviving the redirect,
+    // which dropped customers on the plain sign-in form.
+    const hashed = String(data?.hashed_token || data?.properties?.hashed_token || "");
+    if (!hashed) return "";
+    const u = new URL("https://join.mortgagefreemovement.com/course/");
+    u.searchParams.set("auth_type", "recovery");
+    u.searchParams.set("token_hash", hashed);
+    return u.toString();
   } catch {
     return "";
   }

@@ -25,7 +25,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  <div class="card">
   <span class="pill" id="order-pill">Done For You Agency Setup</span>
   <h1 id="headline">Thank you — you're in! 🎉</h1>
-  <p class="sub" id="intro">Your agency setup is paid. We duplicate Larry’s proven Mortgage Free Movement book-site setup and edit only your details — no custom redesign. Complete this short form once and your order enters our queue.</p>
+  <p class="sub" id="intro">Your agency setup is paid. We copy Larry’s proven Mortgage Free Movement book-site setup exactly onto <strong>your own structure</strong> — your GitHub, Supabase, Brevo, Stripe, and domain/address — and edit only your details. No custom redesign, and <strong>not a subdomain of Larry’s site</strong>: your business stands on its own accounts, independent of Larry’s. Complete this short form once and your order enters our queue.</p>
   <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We will email you the exact invite/collaborator steps for GitHub, Supabase, Brevo, Stripe, and DNS if you use your own domain — access is by invite/delegate only, never by sharing a login, and you can remove it any time.</div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 
@@ -47,12 +47,12 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
   </div>
 
   <form id="intake-form" class="hidden" novalidate>
-   <div class="warn"><strong>Standard replicated setup:</strong> same site, offers, prices, emails, delivery, and Debra chat as Larry’s setup, edited with your business details, accounts, domain, and RYU appointment link. No custom colors, copy, pricing, or features in this $67 setup.</div>
+   <div class="warn"><strong>Client-owned clone:</strong> an exact copy of Larry’s site, offers, prices, emails, delivery, and Debra chat, installed on your own GitHub/Supabase/Brevo/Stripe and your domain or your free GitHub Pages address, edited with your details and RYU appointment link. It is not hosted under Larry’s domain and does not depend on Larry’s accounts staying up. No custom colors, copy, pricing, or features in this $67 setup.</div>
 
    <h2>1 · Details we edit into your copy</h2>
    <div class="grid">
     <div><label>Full name *</label><input name="full_name" required autocomplete="name"></div>
-    <div><label>Business name shown on site/legal pages *</label><input name="business_name" required></div>
+    <div><label>Business name shown on site/legal pages <span class="opt">(optional — leave blank to use your full name)</span></label><input name="business_name"></div>
     <div><label>Legal entity name <span class="opt">(if different)</span></label><input name="legal_name"></div>
     <div><label>Contact email *</label><input name="contact_email" type="email" required autocomplete="email"></div>
     <div><label>Phone *</label><input name="phone" type="tel" required autocomplete="tel"></div>
@@ -72,7 +72,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <div><label>Registrar / DNS host <span class="opt">(GoDaddy, Cloudflare…)</span></label><input name="registrar"></div>
     <div><label>Your RYU appointment link *</label><input name="ryu_appointment_link" type="url" required placeholder="https://…"></div>
    </div>
-   <p class="fine">Free option: your site can launch on a free <strong>username.github.io</strong> address. That is not a domain you own, and buyer email cannot be authenticated to it, so a custom domain is recommended when you are ready. Your RYU link is placed behind the QR code in your personalized book and in checkout/access/course next steps.</p>
+   <p class="fine">Free option: your clone can launch on the free <strong>username.github.io</strong> address inside <strong>your own GitHub account</strong> — still your structure, never a subdomain of Larry’s. You do not own the github.io address and buyer email cannot be authenticated to it, so your own domain is recommended when you are ready. Your RYU link is placed behind the QR code in your personalized book and in checkout/access/course next steps.</p>
 
    <h2>3 · Your accounts — invites only, never logins/passwords</h2>
    <p class="fine">Create and own each account. Give us only its status and account email/username; we email the exact invite steps. Stripe identity, bank, and tax verification can only be completed by you. Muse and Telegram are for your training, not needed for this agency build.</p>
@@ -96,12 +96,12 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <h2>4 · Acknowledgments</h2>
    <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> I will never send logins, passwords, secret keys, or recovery codes. Access is by invite/delegate only. *</label>
    <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> I own my accounts/domain and pay third-party costs (domain if chosen, email, Stripe/processor fees, taxes). *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> This is Larry’s standard setup duplicated and edited with my details — not a custom website or custom pricing/features. *</label>
+   <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> This is an exact client-owned clone of Larry’s standard setup on my own accounts/structure, edited with my details — not a subdomain of Larry’s site, not a custom website, and not custom pricing/features. *</label>
    <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> Nothing goes live and no DNS changes without my approval. Timeline starts when intake, RYU link, invites, and Stripe activation are complete.</label>
    <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> Setup removes the technical build; it does not guarantee sales, income, enrollments, or payoff results.</label>
 
    <p style="margin-top:26px"><button type="submit" id="submit-btn">Submit my intake — put my order in the queue</button></p>
-   <p class="fine">Standard offers/prices are replicated from Larry’s setup: book $4.99, audiobook add-on $12, companion-course upsell $37. Questions: hello@mortgagefreemovement.com or live chat.</p>
+   <p class="fine">Standard offers/prices are cloned exactly from Larry’s setup: book $4.99, audiobook add-on $12, companion-course upsell $37. Questions: hello@mortgagefreemovement.com or live chat.</p>
   </form>
 
   <div id="done" class="hidden">
@@ -117,7 +117,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · <a href="/course/">Course login</a></p></footer>
 
 <script src="/assets/config.js"></script>
-<script src="/assets/auth.js?v=1"></script>
+<script src="/assets/auth.js?v=2"></script>
 <script>
 (function(){
  var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;

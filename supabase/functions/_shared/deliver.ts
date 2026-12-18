@@ -84,7 +84,7 @@ export function sendCourse(to: string, firstName: string, token: string) {
 export function remoteMpsCourseEmail(firstName: string, setPasswordUrl?: string) {
   const courseUrl = "https://join.mortgagefreemovement.com/course/";
   const action = setPasswordUrl
-    ? `<p>Your course account already exists. Use the button below soon (the link expires), choose a password, and tap <strong>Save password</strong>. Opening the link alone does not create a sign-in password. After saving, sign in any time at <a href="${courseUrl}">${courseUrl}</a> with the email you used at checkout.</p>${button("Set & save my password", setPasswordUrl)}`
+    ? `<p>Your course account already exists. Use the button below soon (the link expires), tap <strong>Continue</strong> on the page it opens, choose a password, and tap <strong>Save password</strong>. After saving, sign in any time at <a href="${courseUrl}">${courseUrl}</a> with the email you used at checkout.</p>${button("Set & save my password", setPasswordUrl)}`
     : `<p>Your course account is tied to <strong>the same email address you used at checkout</strong>. Go to <a href="${courseUrl}">${courseUrl}</a>, enter that email, and tap <strong>Forgot password?</strong> to set/save your password. Do not create a second account.</p>${button("Set my password", courseUrl)}`;
   return shell(`
     <p>Hi ${hi(firstName)},</p>

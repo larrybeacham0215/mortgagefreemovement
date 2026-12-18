@@ -926,8 +926,8 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
   }
   if (loginIntent || stage === "member_login_1") {
     if (has("forgot", "don't remember my password", "dont remember my password", "password not accepted", "wrong password", "invalid login", "invalid credentials")) {
-      return { stage: "member_login_2", replies: ["Let's reset it cleanly: on the course page, type your checkout email first, then tap Forgot password. Open the newest reset email and set a password of at least 8 characters.",
-        "Then come back and Sign in — don't tap Create account. Did that get you in, or are you still locked out?"],
+      return { stage: "member_login_2", replies: ["Let's reset it cleanly: on the course page, type your checkout email first, then tap Forgot password. Open the newest reset email, tap Continue on the page it opens, and set a password of at least 8 characters.",
+        "Your course opens right after you save it. Did that get you in, or are you still locked out?"],
         buttons: [MB.openCourse, MB.loginTried, MB.menu] };
     }
     if (has("never got", "no welcome", "didn't get the email", "didnt get the email", "no email", "missing email")) {

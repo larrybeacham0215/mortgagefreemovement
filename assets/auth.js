@@ -97,6 +97,21 @@
   }
 
   function parseAuthHash() {
+    // Current email links carry token_hash in the query and land directly on
+    // the course page. Do NOT verify it here: email scanners/prefetchers that
+    // merely load the page must not consume the one-time token. The caller
+    // shows a Continue button and verifies only on a real user tap.
+    var q = new URLSearchParams(location.search || "");
+    var tokenHash = q.get("token_hash") || "";
+    var qType = q.get("auth_type") || q.get("type") || "";
+    var qError = q.get("error_description") || q.get("error") || "";
+    if (tokenHash || qError) {
+      q.delete("token_hash"); q.delete("auth_type"); q.delete("type");
+      q.delete("error"); q.delete("error_code"); q.delete("error_description");
+      var qs = q.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+      return { present: true, pending: !!tokenHash, type: qType, tokenHash: tokenHash, error: qError, passwordSetupRequired: false };
+    }
     var raw = location.hash && location.hash.length > 1 ? location.hash.slice(1) : "";
     if (!raw || (raw.indexOf("access_token=") === -1 && raw.indexOf("error=") === -1 && raw.indexOf("error_code=") === -1)) {
       return { present: false, type: "", error: "", passwordSetupRequired: passwordSetupRequired() };
@@ -118,6 +133,17 @@
     result.passwordSetupRequired = passwordSetupRequired();
     history.replaceState(null, "", location.pathname + location.search);
     return result;
+  }
+
+  async function verifyTokenHash(type, tokenHash) {
+    var r = await request("/auth/v1/verify", {
+      body: { type: type || "recovery", token_hash: tokenHash }
+    });
+    if (r.ok && r.data.access_token) {
+      saveSession(r.data);
+      setPasswordSetupRequired(type === "recovery" || type === "invite");
+    }
+    return r;
   }
 
   async function signIn(email, password) {
@@ -201,6 +227,7 @@
     ensureSession: ensureSession,
     refreshSession: refreshSession,
     parseAuthHash: parseAuthHash,
+    verifyTokenHash: verifyTokenHash,
     passwordSetupRequired: passwordSetupRequired,
     setPasswordSetupRequired: setPasswordSetupRequired,
     signIn: signIn,
