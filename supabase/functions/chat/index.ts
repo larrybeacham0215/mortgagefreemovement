@@ -4,7 +4,7 @@
 // Deploy: supabase functions deploy chat --no-verify-jwt
 import { addBrevoContact, sendEmail } from "../_shared/brevo.ts";
 import { clean, cors, db, EMAIL_RE, hashIp, json } from "../_shared/http.ts";
-import { askDebraBrain } from "../_shared/debra-brain.ts";
+import { askDebraBrain, lastBrainError } from "../_shared/debra-brain.ts";
 
 const CHECKOUT = "https://join.mortgagefreemovement.com/checkout.html";
 const SITE = "https://join.mortgagefreemovement.com/";
@@ -1141,7 +1141,7 @@ Deno.serve(async (req) => {
       // payment/legal/complaint, explicit Larry, still-locked access.
       const stage0 = String(conv.stage || "");
       const hard = stage0.startsWith("member_ask_email") ||
-        /chargeback|lawyer|attorney|complaint|payment failed|card declined|dispute|double charged|charged twice|talk to larry|speak to larry|talk to a human|real person|still locked out|paid but|no access|access denied/i.test(message);
+        /chargeback|lawyer|attorney|complaint|payment failed|card declined|dispute|double charged|charged twice|talk to larry|speak to larry|talk to a human|real person|still locked out|paid but (i )?(can'?t|cannot|still can'?t|don'?t have|have no|no|never|didn'?t)|no access|access denied/i.test(message);
       let brain = null;
       if (!hard) {
         const { data: histRows } = await client.from("chat_messages")
@@ -1166,14 +1166,40 @@ Deno.serve(async (req) => {
         }
         brain = await askDebraBrain({ client, message, history,
           memberName: conv.name && conv.name !== "-" ? String(conv.name).split(" ")[0] : "",
-          currentLesson: clean(body.current_lesson, 160), progressSummary });
+          currentLesson: clean(body.current_lesson, 160), progressSummary,
+          mode: pageKind === "success" ? "success" : "member" });
       }
       out = brain
         ? { stage: "member_home", replies: brain.replies, buttons: brain.buttons, escalate: brain.escalate }
         : flowMember(message, conv, pageKind || "course");
-      (updates as any)._brain = brain ? brain.model : "fallback";
+      (updates as any)._brain = brain ? brain.model : "fallback" + (lastBrainError ? ":" + lastBrainError : "");
     } else {
-      out = flow(message, conv);
+      // Sales/checkout: brain answers free-text questions; deterministic
+      // stages (name/city/source/email capture), ready-to-buy, and
+      // escalation intents stay on the proven rule flow.
+      const stage0 = String(conv.stage || "");
+      const hardSales = stage0.startsWith("ask_") ||
+        /chargeback|lawyer|attorney|complaint|payment failed|card declined|dispute|double charged|charged twice|talk to larry|speak to larry|talk to a human|real person|locked out|already paid|already bought|already enrolled|paid but|no welcome email|password reset|forgot my password|i'?m ready|send checkout|checkout link|no questions,? i'?m ready|sign me up|enroll me/i.test(message);
+      let brain = null;
+      if (!hardSales) {
+        const { data: histRows } = await client.from("chat_messages")
+          .select("role,body").eq("conversation_id", conv.id)
+          .order("created_at", { ascending: false }).limit(13);
+        const history = (histRows ?? []).reverse().slice(0, -1);
+        brain = await askDebraBrain({ client, message, history,
+          memberName: conv.name && conv.name !== "-" ? String(conv.name).split(" ")[0] : "",
+          mode: /checkout/.test(page) ? "checkout" : "sales" });
+      }
+      if (brain) {
+        const btns = [...brain.buttons];
+        if (!/checkout/.test(page) && !btns.some((b: any) => /checkout|ready/i.test(String(b.label || "") + String(b.url || ""))))
+          btns.push(B.ready);
+        out = { stage: "questions", replies: brain.replies, buttons: btns.slice(0, 4), escalate: brain.escalate };
+        (updates as any)._brain = brain.model;
+      } else {
+        out = flow(message, conv);
+        (updates as any)._brain = hardSales ? "deterministic" : "fallback" + (lastBrainError ? ":" + lastBrainError : "");
+      }
     }
     updates.summary = ((conv.summary || "") + " | " + message.slice(0, 120)).slice(-800);
   }
