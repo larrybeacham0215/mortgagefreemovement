@@ -10,7 +10,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { clean, cors, db, json, refreshSiteUrl } from "../_shared/http.ts";
 import { createCheckout, paymentsOn, priceCents } from "../_shared/stripe.ts";
 import { itemsFor } from "../_shared/buyers.ts";
-import { BUCKET, CHAPTERS, EBOOK, AUDIOBOOK_FULL, LESSONS } from "../_shared/catalog.ts";
+import { BUCKET, CHAPTERS, EBOOK, CLONE_MASTER_EBOOK, AUDIOBOOK_FULL, LESSONS } from "../_shared/catalog.ts";
 
 const TTL = 6 * 3600;
 
@@ -56,7 +56,7 @@ async function libraryPayload(items: string[]) {
 }
 
 function payloadComplete(p: Record<string, any>) {
-  return !!(p.ebook?.view && p.ebook?.download &&
+  return !!(p.ebook?.view && p.ebook?.download && p.clone_master?.download &&
     p.audiobook?.full?.download &&
     p.audiobook.chapters?.length === CHAPTERS.length &&
     p.audiobook.chapters.every((c: any) => c.play && c.download) &&
@@ -102,6 +102,15 @@ Deno.serve(async (req) => {
     await client.from("course_access").update({ user_id: user.id, updated_at: new Date().toISOString() }).eq("email", email);
     const memberItems = ["ebook", "audiobook", "course"];
     const payload = await libraryPayload(memberItems);
+    // Clean clone master for the member's own setup (member-only; buyers
+    // never see it and the personal ebook copy stays Larry's QR edition).
+    const cloneDl = await signMany([CLONE_MASTER_EBOOK.path], true);
+    payload.clone_master = {
+      title: CLONE_MASTER_EBOOK.title,
+      download: cloneDl[CLONE_MASTER_EBOOK.path],
+      pages: CLONE_MASTER_EBOOK.pages,
+      qr_slots: CLONE_MASTER_EBOOK.qr_slots,
+    };
     if (!payloadComplete(payload)) {
       return json({ ok: false, error: "Your product library is temporarily unavailable. Please try again in a few minutes." }, 502, origin);
     }

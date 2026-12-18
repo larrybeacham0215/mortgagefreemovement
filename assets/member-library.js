@@ -167,6 +167,19 @@
       + '<a class="lib-btn" href="#lib-companion">Watch lessons</a></div>'
       + "</div>";
 
+    /* Clean clone master (setup asset, member-only) */
+    if (DATA.clone_master && DATA.clone_master.download) {
+      h += '<section class="lib-section" id="lib-clone-master"><h2>🧩 Your clean master for setup</h2>'
+        + '<p class="lib-sub">This is the clone master your system is built from — included in your product library for setup. '
+        + "It is the same book with <strong>no QR codes and no printed web addresses</strong>: each of the "
+        + esc(DATA.clone_master.qr_slots || 18) + " Scan callouts has a blank square where <strong>your</strong> QR code goes. "
+        + "Download it and give it to your Muse with the master prompt (Lesson 3.9) and your Replace Your University link — "
+        + "Muse places your code in every blank square, verifies all of them, and installs your finished edition in your delivery. "
+        + "Your personal reading copy above stays Larry's edition; never deliver this clean master itself to your buyers.</p>"
+        + '<a class="lib-btn" href="' + safeUrl(DATA.clone_master.download) + '">Download clean master PDF'
+        + (DATA.clone_master.pages ? " (" + esc(DATA.clone_master.pages) + " pages)" : "") + "</a></section>";
+    }
+
     /* Audiobook */
     h += '<section class="lib-section" id="lib-audiobook"><h2>🎧 Audiobook</h2>'
       + '<p class="lib-sub">Press play on any chapter. We remember where you left off on this device.</p>';
@@ -316,7 +329,7 @@
     nav.className = "lib-nav";
     nav.id = "mfm-library-nav";
     nav.innerHTML = "<h3>📚 Your Product Library</h3>"
-      + "<p>Ebook · Audiobook · Companion Course — your personal copies, included with your membership.</p>"
+      + "<p>Ebook · Audiobook · Companion Course · clean setup master — included with your membership.</p>"
       + '<button type="button" id="mfm-library-open">Open my library →</button>';
     head.insertAdjacentElement("afterend", nav);
     nav.querySelector("#mfm-library-open").onclick = function () { openLibrary(false); };

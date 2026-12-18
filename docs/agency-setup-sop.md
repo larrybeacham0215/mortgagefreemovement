@@ -33,7 +33,9 @@ intake (`/agency-intake.html`) → order queue (`/agency-admin.html`, Larry only
 - Domain choice: own domain, register one in their name, or the free GitHub
   Pages address **inside their own GitHub account** for now; domain +
   registrar/DNS host when applicable. Never offer a Larry subdomain.
-- **RYU appointment link** (full https URL). This is placed behind the QR code Muse adds to Larry's clean no-QR book edition
+- **RYU appointment link** (full https URL). This is placed behind the QR code Muse adds to Larry's clean master book
+  (no QR codes, no printed URLs; in the member Product Library and at
+  `clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf` in Larry's private bucket)
   in their personalized book and in checkout/access/course next-step links.
 - Account status + account email/username only for **Stripe, GitHub, Supabase,
   Brevo**. Never logins, passwords, secret keys, recovery codes, or seed phrases.
@@ -73,7 +75,9 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
    `app_config`, storage/access delivery, lead/order/chat/video functions as
    applicable, publishable key in site config only; service/secret keys stay
    server-side.
-5. **Delivery assets** — finished FLIP Method book PDF — client's QR code added by Muse to Larry's clean no-QR edition, pointing to the
+5. **Delivery assets** — finished FLIP Method book PDF — client's QR code added by Muse to Larry's clean master
+   (blank 69.4pt square left of each of the 18 Scan callouts, PDF pages
+   6,10,15,20,25,29,34,40,52,58,63,68,74,78,82,87,91,92), pointing to the
    client's RYU appointment link, audiobook files/access, companion-course
    access/delivery with the same RYU next-step link, checkout/access/thank-you
    next steps. Audiobook/course content itself needs no client customization.
@@ -120,7 +124,7 @@ Do not work around it with shared credentials.
 
 - [ ] Clone master book-site repo into client's GitHub; edit business/legal/support/domain/config
 - [ ] Clone Supabase schema/functions/storage/config into client's project
-- [ ] Finished book PDF from Larry's clean no-QR edition: every chapter-end QR code added → client's RYU link; decode-verify all + test scan
+- [ ] Finished book PDF from Larry's clean master (`clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf`, 103pp, zero QR/zero printed URLs): QR placed in all 18 blank callout squares → client's RYU link, clickable annotations; decode-verify all 18 + test scan first/middle/last
 - [ ] Checkout/access/thank-you/course next steps → same RYU link, tracked
 - [ ] Stripe: $4.99 book, $12 audio add-on, $37 companion-course upsell, webhook
 - [ ] Brevo: list/tags, sender/reply-to, lead/welcome/delivery emails, auth DNS
@@ -185,13 +189,19 @@ access page unlocked (webhook merges items, nurture never restarts). Never
 serve signed links for unpurchased items. Student never emails files by hand.
 
 Asset copy checklist (Larry master → student bucket, verify name/size/hash):
-`ebook/The-FLIP-Method-*.pdf` (student edition: clean no-QR master + student's
-RYU QR at every chapter end, decode-verified — never Larry's QR edition),
+`ebook/The-FLIP-Method-*.pdf` (student edition: clean master + student's RYU
+QR in all 18 blank callout squares, decode-verified — never Larry's QR
+edition and never the clean master itself delivered to buyers),
 `audiobook/chapters/01–21*.mp3`, `audiobook/The-FLIP-Method-Audiobook.m4b`,
 `course/v2/lesson-01–11.mp4`, `course/v2/worksheets/lesson-01–11-worksheet.pdf`.
-Audio/course masters live in Larry's private `mfm-products` bucket (verified
-2026-12-18); clean no-QR book master is still the blocker — do not substitute
-Larry's QR edition. Test every purchase combination's access page, including locked
+All masters live in Larry's private `mfm-products` bucket (verified
+2026-12-18): audio/course as above, Larry's buyer ebook at
+`ebook/The-FLIP-Method-Larry-Beacham.pdf` (unchanged — Larry's buyers and the
+member-library personal copy keep his QR edition), and the clean student
+clone master at `clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf` (103 pages,
+zero QR codes, zero printed URLs; also downloadable by members from their
+Product Library, "Your clean master for setup"). The clean master is a
+member-only setup asset — never sign it for book buyers. Test every purchase combination's access page, including locked
 unlock purchase returning unlocked, before marking delivered.
 
 ## 9. Intake sufficiency audit (2026-12-18)
