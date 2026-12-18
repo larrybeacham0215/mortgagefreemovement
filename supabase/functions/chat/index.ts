@@ -4,6 +4,7 @@
 // Deploy: supabase functions deploy chat --no-verify-jwt
 import { addBrevoContact, sendEmail } from "../_shared/brevo.ts";
 import { clean, cors, db, EMAIL_RE, hashIp, json } from "../_shared/http.ts";
+import { askDebraBrain } from "../_shared/debra-brain.ts";
 
 const CHECKOUT = "https://join.mortgagefreemovement.com/checkout.html";
 const SITE = "https://join.mortgagefreemovement.com/";
@@ -1095,7 +1096,7 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ ok: false, error: "Bad request." }, 400, origin); }
   if (clean(body.website)) return json({ ok: true, replies: ["Thanks!"], buttons: [] }, 200, origin); // honeypot
   const visitor = clean(body.visitor_id, 80);
-  const message = clean(body.message, 500);
+  const message = clean(body.message, 2000);
   const action = clean(body.action, 20);
   const page = clean(body.page, 500);
   const modeIn = clean(body.mode, 20);
@@ -1135,7 +1136,45 @@ Deno.serve(async (req) => {
     const { data: vpRows } = await client.from("video_progress")
       .select("video_id,percent,completed").eq("visitor_id", visitor);
     conv = { ...conv, _video_progress: vpRows ?? [] };
-    out = member ? flowMember(message, conv, pageKind || "course") : flow(message, conv);
+    if (member) {
+      // Deterministic paths stay deterministic: email-capture stages,
+      // payment/legal/complaint, explicit Larry, still-locked access.
+      const stage0 = String(conv.stage || "");
+      const hard = stage0.startsWith("member_ask_email") ||
+        /chargeback|lawyer|attorney|complaint|payment failed|card declined|dispute|double charged|charged twice|talk to larry|speak to larry|talk to a human|real person|still locked out|paid but|no access|access denied/i.test(message);
+      let brain = null;
+      if (!hard) {
+        const { data: histRows } = await client.from("chat_messages")
+          .select("role,body").eq("conversation_id", conv.id)
+          .order("created_at", { ascending: false }).limit(13);
+        const history = (histRows ?? []).reverse().slice(0, -1);
+        // Member progress when the course page sends the member's session token.
+        let progressSummary = "";
+        const auth = req.headers.get("authorization") || "";
+        const token = auth.replace(/^Bearer\s+/i, "");
+        if (token && token.length > 40 && !token.startsWith("sb_")) {
+          try {
+            const { data: u } = await client.auth.getUser(token);
+            const em = u?.user?.email;
+            if (em) {
+              const { data: prog } = await client.from("course_progress")
+                .select("module_id").eq("email", em.toLowerCase());
+              const done = (prog ?? []).map((r: any) => r.module_id).filter((x: string) => x.startsWith("lesson-"));
+              progressSummary = done.length + " lessons marked complete";
+            }
+          } catch { /* context is optional */ }
+        }
+        brain = await askDebraBrain({ client, message, history,
+          memberName: conv.name && conv.name !== "-" ? String(conv.name).split(" ")[0] : "",
+          currentLesson: clean(body.current_lesson, 160), progressSummary });
+      }
+      out = brain
+        ? { stage: "member_home", replies: brain.replies, buttons: brain.buttons, escalate: brain.escalate }
+        : flowMember(message, conv, pageKind || "course");
+      (updates as any)._brain = brain ? brain.model : "fallback";
+    } else {
+      out = flow(message, conv);
+    }
     updates.summary = ((conv.summary || "") + " | " + message.slice(0, 120)).slice(-800);
   }
 
@@ -1150,6 +1189,7 @@ Deno.serve(async (req) => {
   if (out.city) updates.city = out.city;
   if (out.source) updates.source_section = out.source;
   if (out.escalate) { updates.escalated = true; updates.escalation_reason = out.escalate; }
+  const _bm = (updates as any)._brain; delete (updates as any)._brain;
   await client.from("chat_conversations").update(updates).eq("id", conv.id);
   await client.from("chat_messages").insert({ conversation_id: conv.id, role: "bot", body: out.replies.join("\n"), ip_hash: ipHash });
 
@@ -1171,6 +1211,7 @@ Deno.serve(async (req) => {
     const { data: cfgRows } = await client.from("app_config").select("value").eq("key", "BREVO_API_KEY").maybeSingle();
     await addBrevoContact(finalEmail, rec.first_name || "", "", tags, 6, (cfgRows?.value || "").trim() || undefined);
   }
-  return json({ ok: true, replies: out.replies, reply: out.replies.join("\n\n"), buttons: out.buttons,
+  const brainMode = _bm;
+  return json({ ok: true, replies: out.replies, reply: out.replies.join("\n\n"), buttons: out.buttons, brain: brainMode,
     stage: out.stage, escalated: !!out.escalate, conversation_id: conv.id }, 200, origin);
 });

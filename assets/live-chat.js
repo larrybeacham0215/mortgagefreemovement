@@ -1,6 +1,6 @@
 (function(){
  if(window.__mfmChat)return; window.__mfmChat=true;
- var VERSION="12";
+ var VERSION="13";
  var PAGEKIND=/checkout-success/.test(location.pathname)?"success":(/^\/course(\/|$)/.test(location.pathname)?"course":"");
  var MEMBER=PAGEKIND!==""||window.MFM_CHAT_MODE==="member";
  var HK=HK+(MEMBER?"_member":""),BK=BK+(MEMBER?"_member":"");
@@ -37,7 +37,7 @@
  var box=document.createElement("div");box.id="mfm-chat";box.setAttribute("role","dialog");box.setAttribute("aria-label","Mortgage Free Movement live chat");
  box.innerHTML='<div class="mfm-h"><img class="mfm-avimg" src="'+AVATAR+'" alt="Debra"><div><b>'+(MEMBER?'Debra':'Debra — Larry\'s assistant')+'</b><span>● Online · '+(MEMBER?'member support':'replies right away')+'</span></div><button id="mfm-restart" title="Restart chat" aria-label="Restart chat">↺</button><button id="mfm-close" aria-label="Close chat">✕</button></div>'
  +'<div id="mfm-msgs"></div><div id="mfm-btns"></div>'
- +'<form class="mfm-f"><input id="mfm-in" maxlength="500" placeholder="Type a message…" autocomplete="off"><input id="mfm-hp" tabindex="-1" autocomplete="off" style="display:none"><button type="submit" id="mfm-send">Send</button></form>'
+ +'<form class="mfm-f"><input id="mfm-in" maxlength="2000" placeholder="Type a message…" autocomplete="off"><input id="mfm-hp" tabindex="-1" autocomplete="off" style="display:none"><button type="submit" id="mfm-send">Send</button></form>'
  +'<div class="mfm-priv">Chat is logged to help you. Don’t share card details here. <a href="/privacy.html">Privacy</a> · Education only; no income guaranteed.</div>';
  document.body.appendChild(box);
  var msgs=box.querySelector("#mfm-msgs"),input=box.querySelector("#mfm-in"),btns=box.querySelector("#mfm-btns"),sendBtn=box.querySelector("#mfm-send");
@@ -81,8 +81,11 @@
    setButtons(j.buttons||[]);
  }
  async function post(payload){
-   var r=await fetch(SUPA+"/functions/v1/chat",{method:"POST",headers:{"Content-Type":"application/json",apikey:ANON,Authorization:"Bearer "+ANON},
-     body:JSON.stringify(Object.assign({visitor_id:vid,page:location.href,mode:MEMBER?'member':'sales',page_kind:PAGEKIND,website:box.querySelector("#mfm-hp").value},payload))});
+   var token=ANON,lesson="";
+   if(MEMBER){try{var sess=window.MFMAuth&&window.MFMAuth.session&&window.MFMAuth.session();if(sess&&sess.access_token)token=sess.access_token;}catch(e){}
+     var act=document.querySelector(".les-btn.active");if(act)lesson=(act.textContent||"").trim().slice(0,160);}
+   var r=await fetch(SUPA+"/functions/v1/chat",{method:"POST",headers:{"Content-Type":"application/json",apikey:ANON,Authorization:"Bearer "+token},
+     body:JSON.stringify(Object.assign({visitor_id:vid,page:location.href,mode:MEMBER?'member':'sales',page_kind:PAGEKIND,current_lesson:lesson,website:box.querySelector("#mfm-hp").value},payload))});
    return r.json();
  }
  async function send(text,label){
