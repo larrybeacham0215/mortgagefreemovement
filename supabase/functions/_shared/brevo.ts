@@ -1,8 +1,9 @@
 import { FROM_EMAIL, FROM_NAME, REPLY_TO, UA } from "./http.ts";
 import { cfg } from "./config.ts";
-export type SendResult = { ok: boolean; error?: string };
+export type SendResult = { ok: boolean; error?: string; messageId?: string };
+export type EmailAttachment = { name: string; content: string };
 
-export async function sendEmail(to: string, subject: string, html: string, extraHeaders?: Record<string, string>, keyOverride?: string): Promise<SendResult> {
+export async function sendEmail(to: string, subject: string, html: string, extraHeaders?: Record<string, string>, keyOverride?: string, attachments?: EmailAttachment[]): Promise<SendResult> {
   const key = (keyOverride || (await cfg("BREVO_API_KEY")) || "").trim();
   if (!key) {
     console.error("BREVO_API_KEY is not set");
@@ -22,6 +23,7 @@ export async function sendEmail(to: string, subject: string, html: string, extra
       replyTo: { email: REPLY_TO, name: FROM_NAME },
       subject,
       htmlContent: html,
+      ...(attachments && attachments.length ? { attachment: attachments } : {}),
       // Brevo rejects an empty headers object with 400 "headers is blank".
       ...(extraHeaders && Object.keys(extraHeaders).length > 0 ? { headers: extraHeaders } : {}),
     }),
@@ -31,12 +33,14 @@ export async function sendEmail(to: string, subject: string, html: string, extra
     console.error("Brevo send error", res.status, text.slice(0, 500));
     return { ok: false, error: "Brevo " + res.status };
   }
-  return { ok: true };
+  const sent = await res.json().catch(() => ({}));
+  return { ok: true, messageId: sent.messageId || sent.message_id || undefined };
 }
 
-export async function addBrevoContact(email: string, firstName: string, lastName: string, tags: string[], listIdOverride?: number, keyOverride?: string) {
-  const key = keyOverride || Deno.env.get("BREVO_API_KEY");
-  const listId = listIdOverride ? String(listIdOverride) : Deno.env.get("BREVO_LIST_ID");
+export async function addBrevoContact(email: string, firstName: string, lastName: string, tags: string[], listIdOverride?: number, keyOverride?: string, extraAttributes?: Record<string, string>) {
+  // Key lives in private app_config (env only as an override) — same as sendEmail.
+  const key = (keyOverride || Deno.env.get("BREVO_API_KEY") || (await cfg("BREVO_API_KEY")) || "").trim();
+  const listId = listIdOverride ? String(listIdOverride) : (Deno.env.get("BREVO_LIST_ID") || (await cfg("BREVO_BOOK_BUYERS_LIST_ID")));
   if (!key) return;
   const body: Record<string, unknown> = {
     email,
@@ -44,6 +48,7 @@ export async function addBrevoContact(email: string, firstName: string, lastName
       FIRSTNAME: firstName || "",
       LASTNAME: lastName || "",
       MFM_TAGS: tags.join(", "),
+      ...(extraAttributes || {}),
     },
     updateEnabled: true,
   };

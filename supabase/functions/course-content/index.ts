@@ -9,7 +9,9 @@
 // Larry]) for non-technical MPSs. Back end unchanged: $1,000 per homeowner
 // enrolled through Replace Your University, paid weekly by RYU. All earnings
 // are conditional; nothing here guarantees sales, income, or payoff results.
-import { clean, cors, db, json } from "../_shared/http.ts";
+import { clean, cors, db, esc, json } from "../_shared/http.ts";
+import { sendEmail } from "../_shared/brevo.ts";
+import { base64, certificatePdf } from "../_shared/certificate.ts";
 
 const MODULES = [
  {
@@ -422,8 +424,8 @@ const MODULES = [
    },
    {
     "id": "lesson-9-5",
-    "title": "8.5 Certification sign-off and your next 90 days",
-    "point": "Sign off your certification packet: completed modules and checklists, signed asset audit, passed end-to-end system audit log, resell-rights acknowledgment, partner link and payout confirmation, and your dated activity log — keep the packet filed and producible on request. Then write the next-90-days plan in placement terms: how many content pieces and classified listings per week, which converting sources you will scale, which new placements you will test, and the conversion rates you are aiming to improve — with front-end sales and back-end enrollments tracked as conditional outcomes, never promised targets. Graduation does not change the job: position the front door daily, keep the machine tested, watch the journey, reconcile weekly. That is the whole business, and now it is yours."
+    "title": "8.5 Congratulations, Certified MPS — certificate and your next 90 days",
+    "point": "CONGRATULATIONS — YOU DID IT. You finished the training, built the machine, and stayed with it. Remember why you started: freedom for your family, income that is not tied to a clock, a business you actually own. You are now a Certified Remote Mortgage Payoff Specialist (MPS) with Mortgage Free Movement. CLAIM YOUR CERTIFICATE below: enter your full name exactly as you want it printed and tap Email my certificate — your personalized PDF certificate is emailed to your account email. Print it, frame it, and let it remind you that you finish what you start. Keep your certification packet filed: completed modules and checklists, signed asset audit, passed end-to-end system audit log, resell-rights acknowledgment, partner link and payout confirmation, and dated activity log. Your next 90 days: position the book every day, renew and improve weekly, scale converting sources, test new placements, and let consistency compound. Sales and enrollments are conditional outcomes, never promised targets. Take action today: claim your certificate, stay connected in the Partner Community, and place the book today."
    }
   ],
   "checklist": [
@@ -452,7 +454,7 @@ Deno.serve(async (req) => {
   if (!email) return json({ ok: false, error: "Please sign in." }, 401, origin);
 
   const client = db();
-  const { data: access } = await client.from("course_access").select("status, course").eq("email", email).maybeSingle();
+  const { data: access } = await client.from("course_access").select("status, course, source").eq("email", email).maybeSingle();
   if (!access || !["active", "test"].includes(access.status)) {
     return json({ ok: false, error: "This account does not have course access yet. Enroll with this same email address, or contact hello@mortgagefreemovement.com.", code: "no_access" }, 403, origin);
   }
@@ -502,6 +504,87 @@ Deno.serve(async (req) => {
   // as "gate-<id>" rows. Muse never checks these; the student does.
   const GATE_IDS = new Set<string>(["gate-site-pages", "gate-site-domain", "gate-site-identity", "gate-optin-form", "gate-optin-unsubscribe", "gate-chat-works", "gate-checkout-book", "gate-checkout-audio", "gate-checkout-course", "gate-checkout-all", "gate-pay-decline", "gate-pay-duplicate", "gate-pay-refund", "gate-delivery-exact", "gate-delivery-qr", "gate-delivery-access", "gate-email-inbox", "gate-email-nurture", "gate-email-links", "gate-partner-tracking", "gate-security", "gate-live-purchase"]);
   let reject: string | null = null;
+
+  if (req.method === "POST") {
+    let certBody: Record<string, unknown> = {};
+    try { certBody = await req.clone().json(); } catch { /* handled below */ }
+    if (certBody.action === "issue_certificate") {
+      const fullName = clean(certBody.full_name, 80).replace(/\s+/g, " ");
+      if (fullName.length < 3 || !/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(fullName)) {
+        return json({ ok: false, error: "Enter your full name exactly as you want it printed on your certificate." }, 400, origin);
+      }
+      const requiredIds = [...lessonModule.keys()];
+      const [{ data: progressRows }, { data: watchedRows }] = await Promise.all([
+        client.from("course_progress").select("module_id").eq("email", email).in("module_id", requiredIds),
+        client.from("video_progress").select("video_id").eq("email", email).eq("completed", true).in("video_id", requiredIds),
+      ]);
+      const done = new Set<string>([
+        ...((progressRows ?? []).map((r: { module_id: string }) => r.module_id)),
+        ...((watchedRows ?? []).map((r: { video_id: string }) => r.video_id)),
+      ]);
+      const missing = requiredIds.filter((id) => !done.has(id));
+      const ownerTest = access.source === "owner" || access.status === "test";
+      if (missing.length && !ownerTest) {
+        return json({
+          ok: false, code: "course_incomplete",
+          error: `Your certificate unlocks when every lesson is complete. You have ${requiredIds.length - missing.length} of ${requiredIds.length} lessons complete — finish the remaining ${missing.length}, then come back and claim it.`,
+          completed_lessons: requiredIds.length - missing.length, total_lessons: requiredIds.length,
+        }, 403, origin);
+      }
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const suffix = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => alphabet[b % alphabet.length]).join("");
+      const proposedId = `MFM-${new Date().getFullYear()}-${suffix}`;
+      const { data: claimRows, error: claimError } = await client.rpc("claim_certificate_request", {
+        p_email: email, p_user_id: user.id, p_full_name: fullName,
+        p_certificate_id: proposedId, p_is_test: ownerTest && missing.length > 0,
+      });
+      if (claimError || !claimRows?.length) {
+        console.error("certificate claim failed", claimError?.message);
+        return json({ ok: false, error: "We could not prepare your certificate just now. Please try again in a minute." }, 500, origin);
+      }
+      const claim = claimRows[0];
+      if (!claim.claimed) {
+        return json({
+          ok: false, code: "rate_limited", certificate_id: claim.certificate_id,
+          error: "Your certificate was just sent — check your account inbox (and spam/promotions). If you need it resent, wait a minute and try again.",
+        }, 429, origin);
+      }
+      const issuedDate = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York", month: "long", day: "numeric", year: "numeric",
+      }).format(new Date(claim.issued_at));
+      const pdf = certificatePdf(fullName, issuedDate, claim.certificate_id);
+      const firstName = esc(fullName.split(" ")[0]);
+      const subject = "Congratulations — your Certified MPS certificate is here";
+      const html = `<div style="font-family:Arial,sans-serif;color:#16233a;line-height:1.6;max-width:640px;margin:0 auto;padding:24px">
+        <p style="letter-spacing:2px;color:#c68f23;font-weight:bold;font-size:12px">MORTGAGE FREE MOVEMENT</p>
+        <h1 style="font-family:Georgia,serif;font-size:30px;margin:8px 0">Congratulations, ${firstName} — you did it.</h1>
+        <p>You finished the <strong>Remote MPS Certification Training + Launch Kit</strong>, built your system, and stayed with it. Your personalized certificate is attached as a PDF.</p>
+        <p>You are now recognized as a <strong>Certified Remote Mortgage Payoff Specialist (MPS)</strong> with Mortgage Free Movement.</p>
+        <p>Print it. Frame it. Then take the next step today: position the book, stay connected in the Partner Community, and let consistency compound over your next 90 days.</p>
+        <p style="color:#5c687c">Certificate ID: ${esc(claim.certificate_id)}<br>Date of completion: ${esc(issuedDate)}</p>
+        <p>We are proud of you.<br><strong>Larry Beacham</strong><br>Beacham Enterprises</p>
+      </div>`;
+      const sent = await sendEmail(email, subject, html, undefined, undefined, [{
+        name: "Mortgage-Free-Movement-Certified-MPS-Certificate.pdf", content: base64(pdf),
+      }]);
+      if (!sent.ok) {
+        await client.from("certificate_issuances").update({
+          email_status: "failed", last_email_at: new Date(Date.now() - 61_000).toISOString(),
+          updated_at: new Date().toISOString(),
+        }).eq("email", email);
+        return json({ ok: false, error: "Your certificate is ready, but the email did not go through. Please try again." }, 502, origin);
+      }
+      await client.from("certificate_issuances").update({
+        email_status: "sent", brevo_message_id: sent.messageId || null,
+        updated_at: new Date().toISOString(),
+      }).eq("email", email);
+      return json({
+        ok: true, certificate_id: claim.certificate_id, issued_date: issuedDate,
+        email, subject, sender: "Mortgage Free Movement <hello@mortgagefreemovement.com>",
+        message: `Congratulations! Your certificate was emailed to ${email}.`,
+      }, 200, origin);
+    }
+  }
 
   if (req.method === "POST") {
     let body: Record<string, unknown> = {};
