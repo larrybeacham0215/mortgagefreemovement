@@ -375,21 +375,21 @@ export function deliveryEmail(opts: {
   const has = (k: string) => items.includes(k);
   const parts: string[] = [];
   if (has("ebook")) parts.push(`
-    <p><strong>Your ebook — The FLIP Method</strong> is ready on your private download page.</p>
+    <p><strong>Your The FLIP Method - eBook</strong> is ready on your private download page.</p>
     ${button("Download your ebook", accessUrl(token, "ebook"))}
     <p><strong>On a phone:</strong> tap the button, open the PDF, then tap Share and choose Save to Files (iPhone) or Download (Android). <strong>On a computer:</strong> click and save the PDF to your desktop or documents.</p>
     <p><strong>Where to start tonight:</strong> Chapter 2. Find your Loan Estimate (page 3) or Closing Disclosure (page 5) and write down two numbers — Total of Payments and TIP. Most homeowners have never looked at them.</p>`);
   if (has("audiobook")) parts.push(`
-    <p><strong>Your audiobook</strong> is ready on the same private page, right under your ebook. Press play to listen chapter by chapter in your browser, or download the whole audiobook as one file with chapters.</p>
+    <p><strong>Your The FLIP Method - Audiobook</strong> is ready on the same private page, right under your eBook. Press play to listen chapter by chapter in your browser, or download the whole audiobook as one file with chapters.</p>
     ${button("Play your audiobook", accessUrl(token, "audiobook"))}`);
   if (has("course")) parts.push(`
-    <p><strong>Your FLIP Method Companion Course</strong> is open — no login needed, your private page is the key. There are 11 video lessons following the book, each with a one-page worksheet. If you watch one lesson this week, make it Lesson 6, Why Your Paycheck Timing Matters (it matches Chapter 8).</p>
+    <p><strong>Your The FLIP Method - Companion Course</strong> is open — no login needed, your private page is the key. There are 11 video lessons following the book, each with a one-page worksheet. If you watch one lesson this week, make it Lesson 6, Why Your Paycheck Timing Matters (it matches Chapter 8).</p>
     ${button("Start your companion course", accessUrl(token, "course"))}`);
   const subject = has("course") && !has("ebook")
-    ? "Your FLIP Method Companion Course is open"
+    ? "Your The FLIP Method - Companion Course is open"
     : has("audiobook")
-    ? "Your FLIP Method ebook + audiobook are ready"
-    : "Your copy of The FLIP Method is ready";
+    ? "Your The FLIP Method - eBook + The FLIP Method - Audiobook are ready"
+    : "Your copy of The FLIP Method - eBook is ready";
   const html = shell(`
     <p>Hi ${hi(firstName)},</p>
     <p>Thank you — your order is confirmed and everything you bought is below, in this one email.</p>

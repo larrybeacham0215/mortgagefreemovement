@@ -1,7 +1,7 @@
 // Files in the private "mfm-products" storage bucket. The access function signs these.
 export const BUCKET = "mfm-products";
 
-export const EBOOK = { title: "The FLIP Method", path: "ebook/The-FLIP-Method-Larry-Beacham.pdf" };
+export const EBOOK = { title: "The FLIP Method - eBook", path: "ebook/The-FLIP-Method-Larry-Beacham.pdf" };
 
 // Clean student clone master (2026-12-18): 103 pages, ZERO QR codes and ZERO
 // printed URLs (callouts keep the Scan text; generic "Scan the code..." line).
@@ -17,7 +17,7 @@ export const CLONE_MASTER_EBOOK = {
   qr_slots: 18,
 };
 
-export const AUDIOBOOK_FULL = { title: "The FLIP Method audiobook", path: "audiobook/The-FLIP-Method-Audiobook.m4b", size_mb: 48 };
+export const AUDIOBOOK_FULL = { title: "The FLIP Method - Audiobook", path: "audiobook/The-FLIP-Method-Audiobook.m4b", size_mb: 48 };
 
 export const CHAPTERS: { n: number; title: string; seconds: number; path: string }[] = [
   {

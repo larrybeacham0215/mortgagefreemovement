@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     success_url: SITE_URL + "/upsell/?session_id={CHECKOUT_SESSION_ID}",
     cancel_url: SITE_URL + "/checkout/",
     "payment_intent_data[setup_future_usage]": "off_session",
-    "payment_intent_data[description]": "Mortgage Free Movement: The FLIP Method",
+    "payment_intent_data[description]": "Mortgage Free Movement: The FLIP Method - eBook" + (audiobook ? " + The FLIP Method - Audiobook" : ""),
     "payment_intent_data[metadata][app]": "mfm",
     "metadata[app]": "mfm",
     "metadata[kind]": "ebook",
@@ -41,13 +41,13 @@ Deno.serve(async (req) => {
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(ebook),
-    "line_items[0][price_data][product_data][name]": "The FLIP Method (digital download)",
+    "line_items[0][price_data][product_data][name]": "The FLIP Method - eBook",
   };
   if (audiobook) {
     params["line_items[1][quantity]"] = "1";
     params["line_items[1][price_data][currency]"] = "usd";
     params["line_items[1][price_data][unit_amount]"] = String(audio);
-    params["line_items[1][price_data][product_data][name]"] = "The FLIP Method audiobook (digital download)";
+    params["line_items[1][price_data][product_data][name]"] = "The FLIP Method - Audiobook";
   }
   try {
     const session = await createCheckout(params);

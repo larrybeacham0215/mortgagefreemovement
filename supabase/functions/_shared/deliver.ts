@@ -35,7 +35,7 @@ function hi(firstName: string) {
 export function ebookEmail(firstName: string, token: string) {
   return shell(`
     <p>Hi ${hi(firstName)},</p>
-    <p>Thank you for getting The FLIP Method. Your ebook is ready on your private download page.</p>
+    <p>Thank you for getting The FLIP Method - eBook. Your eBook is ready on your private download page.</p>
     ${button("Download your ebook", accessUrl(token, "ebook"))}
     <p><strong>On a phone:</strong> tap the button, open the PDF, then tap Share and choose Save to Files (iPhone) or Download (Android).<br><strong>On a computer:</strong> click the button and save the PDF to your desktop or documents.</p>
     <p><strong>Where to start tonight:</strong> turn to Chapter 2. Find your Loan Estimate (page 3) or Closing Disclosure (page 5) and write down two numbers, Total of Payments and TIP. Most homeowners have never looked at them.</p>
@@ -48,7 +48,7 @@ export function ebookEmail(firstName: string, token: string) {
 export function audiobookEmail(firstName: string, token: string) {
   return shell(`
     <p>Hi ${hi(firstName)},</p>
-    <p>Thank you for adding the audiobook. It's ready on your private page, right under your ebook.</p>
+    <p>Thank you for adding The FLIP Method - Audiobook. It's ready on your private page, right under your eBook.</p>
     ${button("Play your audiobook", accessUrl(token, "audiobook"))}
     <p>Press play to listen right in your browser, chapter by chapter. Prefer an app? Download the whole audiobook as one file with chapters, or save the chapters one at a time.</p>
     ${keep()}
@@ -59,7 +59,7 @@ export function audiobookEmail(firstName: string, token: string) {
 export function courseEmail(firstName: string, token: string) {
   return shell(`
     <p>Hi ${hi(firstName)},</p>
-    <p>Your FLIP Method Companion Course is open. No login needed. Your private page is the key.</p>
+    <p>Your The FLIP Method - Companion Course is open. No login needed. Your private page is the key.</p>
     ${button("Start your course", accessUrl(token, "course"))}
     <p>There are 11 video lessons, and each one follows part of the book, with a one-page worksheet to print for every lesson. Read a chapter, then watch its lesson to see the numbers move. Or watch first, then read to go deeper.</p>
     <p>If you only watch one lesson this week, make it Lesson 6, Why Your Paycheck Timing Matters. It matches Chapter 8, where the whole idea clicks for most people.</p>
@@ -70,15 +70,15 @@ export function courseEmail(firstName: string, token: string) {
 }
 
 export function sendEbook(to: string, firstName: string, token: string) {
-  return sendEmail(to, "Your copy of The FLIP Method is ready", ebookEmail(firstName, token));
+  return sendEmail(to, "Your copy of The FLIP Method - eBook is ready", ebookEmail(firstName, token));
 }
 
 export function sendAudiobook(to: string, firstName: string, token: string) {
-  return sendEmail(to, "Your FLIP Method audiobook is ready", audiobookEmail(firstName, token));
+  return sendEmail(to, "Your The FLIP Method - Audiobook is ready", audiobookEmail(firstName, token));
 }
 
 export function sendCourse(to: string, firstName: string, token: string) {
-  return sendEmail(to, "Your FLIP Method Companion Course is open", courseEmail(firstName, token));
+  return sendEmail(to, "Your The FLIP Method - Companion Course is open", courseEmail(firstName, token));
 }
 
 export function remoteMpsCourseEmail(firstName: string, setPasswordUrl?: string) {

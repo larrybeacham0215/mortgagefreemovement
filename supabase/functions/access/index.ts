@@ -143,7 +143,7 @@ Deno.serve(async (req) => {
     if (!(await paymentsOn())) return json({ ok: false, error: "Payments are switched off." }, 403, origin);
     const site = await refreshSiteUrl();
     const amount = prices[unlockItem as keyof typeof prices];
-    const name = unlockItem === "audiobook" ? "The FLIP Method audiobook (digital download)" : "FLIP Method Companion Course (digital access)";
+    const name = unlockItem === "audiobook" ? "The FLIP Method - Audiobook" : "The FLIP Method - Companion Course";
     try {
       const session = await createCheckout({
         mode: "payment",
