@@ -393,6 +393,11 @@ export function deliveryEmail(opts: {
   const html = shell(`
     <p>Hi ${hi(firstName)},</p>
     <p>Thank you — your order is confirmed and everything you bought is below, in this one email.</p>
+    <div style="background:#eef2f9;border:2px solid #0a1f3d;border-radius:12px;padding:16px 18px;margin:18px 0">
+      <p style="margin:0 0 8px"><strong>⭐ Bookmark your private access page</strong> when you open it, so you can come back to your purchases anytime.</p>
+      <p style="margin:0 0 6px"><strong>On a computer:</strong> press <strong>Ctrl + D</strong> (Windows) or <strong>Command + D</strong> (Mac).</p>
+      <p style="margin:0"><strong>On a phone:</strong> tap <strong>Share</strong> or the browser menu, then choose <strong>Add Bookmark</strong> or <strong>Add to Home Screen</strong>.</p>
+    </div>
     ${parts.join("\n")}
     <p style="font-size:14px;color:#4d5660">Keep this email. Your private page link works anytime and is just for you, so please don't share it. If you can't find this email later, check your spam or promotions folder. Questions? Email <a href="mailto:${HELP_EMAIL}">${HELP_EMAIL}</a> with the email you used at checkout.</p>
     <p>Over the next 30 days I'll send one short email a day walking through the book's biggest ideas — and each one carries the same next step for when you're ready: see your own projected payoff timeline with our specialist team.</p>
