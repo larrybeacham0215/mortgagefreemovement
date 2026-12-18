@@ -49,8 +49,8 @@ const QA_BANK: QA[] = [
   id: 5,
   patterns: [/(make|earn|get paid|paid|money|income|sales?|commission).{0,40}\b(today|same[- ]day|right away|immediately)\b/i, /\b(today|same[- ]day)\b.{0,40}(make|earn|paid|money|income|sales?)/i, /how soon can i (earn|make|get paid)/i, /first (sale|dollar)/i, /make money fast/i],
   replies: [
-   "It is possible to make money the same day — depending on how fast you get set up, what time of day you start your marketing, and a few other details you'll learn in the training.",
-   "It's really up to you, your effort, and how well you follow the instructions in your training. Isn't that exciting? 😊",
+   "A first sale could happen quickly for some people after setup and marketing begin, but there is no promised timeline. Payout timing for front-end sales follows your payment processor’s schedule.",
+   "It depends on setup, consistent activity, buyer decisions, and market response.",
    "Just so I'm straight with you: possible isn't promised — no income or timeline is guaranteed, and results vary. Some people may earn little or nothing."
   ],
   noFollow: false
@@ -59,8 +59,8 @@ const QA_BANK: QA[] = [
   id: 8,
   patterns: [/\$1,?000\b/i, /\b1,?000 (dollars|per|a week)\b/i, /back[- ]end (pay|money|commission)/i, /per homeowner/i],
   replies: [
-   "When a homeowner reads the book and wants the next step, they're led right from the book to our preferred partner — tracked back to you. You don't participate in that process. You watch the journey: homeowner says yes, onboarding, enrollment — and each enrolled homeowner is $1,000 to you, paid weekly.",
-   "Our preferred partner has helped over 2,000 homeowners this year alone and has been in business nearly 15 years. Enrollment isn't guaranteed, so that $1,000 is per enrolled homeowner — not per lead."
+   "When a homeowner reads the book and wants the next step, they're led right from the book to our preferred partner — tracked back to you. You don't participate in that process. You watch the journey: homeowner says yes, onboarding, enrollment — and each homeowner who qualifies and enrolls under the partner’s written terms is $1,000 to you, paid weekly.",
+   "Enrollment isn't guaranteed, so that $1,000 is only per qualifying enrolled homeowner — not per lead, book sale, or booked call."
   ],
   noFollow: false
  },
@@ -68,7 +68,7 @@ const QA_BANK: QA[] = [
   id: 9,
   patterns: [/keep(ing)? 100/i, /100\s?%/i, /revenue split/i, /what cut/i, /your cut/i, /keep everything/i],
   replies: [
-   "On front-end add-on and upsell sales through your own checkout, you keep 100% of the sale price. We don't take a cut of those sales.",
+   "On front-end add-on and upsell sales through your own checkout, you keep 100% of the sale price before processor fees, refunds/chargebacks, taxes, and your costs. We don't take a cut of those sales.",
    "And we show you how to set all of this up in your training."
   ],
   noFollow: false
@@ -113,8 +113,8 @@ const QA_BANK: QA[] = [
   id: 11,
   patterns: [/hidden (fees|costs|charges)/i, /other costs/i, /what else.*pay/i, /ongoing (expenses|costs)/i, /all[- ]in price/i, /upsells? i must buy/i, /must buy/i],
   replies: [
-   "No hidden training fees and no required upsell to access what you bought. Even the system setup is free — we show you how to set all of this up in your training, so you'll have a free site in place.",
-   "Setup is free. Like any small business, you may later choose optional tools as you grow, and the training shows what's needed vs. optional before you spend."
+   "No hidden training fees and no required upsell to access what you bought. We charge no setup fee — we show you how to build in accounts you own; your own third-party costs (domain, email, processor fees) may apply.",
+   "Optional services/tools may be offered, but none is required to access the training. Like any small business, budget for your own domain, email, processor fees, taxes, and any tools you choose."
   ],
   noFollow: false
  },
@@ -122,7 +122,7 @@ const QA_BANK: QA[] = [
   id: 12,
   patterns: [/monthly (fee|payment|charge|cost)/i, /is (it|there) (a )?monthly/i, /pay monthly/i, /subscription/i, /\brenew(al|s)?\b/i, /membership fee/i, /annual fee/i, /every month/i],
   replies: [
-   "No subscription, no monthly fee, no renewal on the training. $100 one-time, and the course is yours to work through. Even the system setup is free, so you'll have a free site in place."
+   "No subscription, no monthly fee, no renewal on the training. $100 one-time, and the course is yours to work through. We charge no setup fee; you build in accounts you own and your own third-party costs may apply."
   ],
   noFollow: false
  },
@@ -131,7 +131,7 @@ const QA_BANK: QA[] = [
   patterns: [/why (charge|isn'?t it free|not free|so cheap|sell)/i, /what'?s the catch/i, /why \$?100/i],
   replies: [
    "Two reasons: training, support, and the Launch Kit cost real time to build and deliver — and people who invest something tend to actually do the work.",
-   "$100 keeps it reachable while still being a real commitment, and the conditional guarantee means you're protected while you prove it to yourself."
+   "$100 keeps it reachable while still being a real commitment, and the written conditional refund terms are spelled out before you buy."
   ],
   noFollow: false
  },
@@ -164,7 +164,7 @@ const QA_BANK: QA[] = [
   id: 29,
   patterns: [/\bmlm\b/i, /pyramid/i, /\brecruit/i, /\bdownline\b/i, /network marketing/i],
   replies: [
-   "No — there's no downline and your income isn't built on recruiting. You earn from your own front-end sales (keep 100% of add-on/upsell sale prices) and $1,000 per homeowner who enrolls through the back-end partner, paid weekly.",
+   "No — there's no downline, recruiting is not required, and the earnings described here are not built on recruiting. They come from your own front-end product sales (keep 100% of add-on/upsell sale prices before fees/taxes) and $1,000 per homeowner who qualifies and enrolls through our preferred partner, paid weekly under the partner’s terms.",
    "The MPS training itself is not yours to resell or share; your resell rights cover the book, add-on, and homeowner companion-course upsell."
   ],
   noFollow: false
@@ -217,7 +217,7 @@ const QA_BANK: QA[] = [
   id: 10,
   patterns: [/how much (is it|does it cost|do i pay)/i, /what('s| is) the (price|cost)/i, /(what|how much|total|training|course|program|it|this).{0,20}\b(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /^\s*(cost|price)\b(?!\s+of (living|gas|food|rent|groceries|eggs))/i, /\$100\b/i, /what do i pay/i],
   replies: [
-   "Here's the distinction: setting up your business doesn't cost you — system setup is free and you'll have a free site in place. What costs is the professional training and real human support: Remote MPS Certification Training + Launch Kit, $100 one-time. You're not paying for a website; you're paying to be trained properly and supported.",
+   "Here's the distinction: we charge no setup fee and you build in accounts you own; your own third-party costs may apply. What costs is the professional training and real human support: Remote MPS Certification Training + Launch Kit, $100 one-time. You're not paying for a website; you're paying to be trained properly and supported.",
    "Checkout is through Stripe, so your card details go to Stripe — never to us or this chat."
   ],
   noFollow: false
@@ -226,7 +226,7 @@ const QA_BANK: QA[] = [
   id: 1,
   patterns: [/\bscam\b/i, /\blegit(imate)?\b/i, /is (this|it) real\b/i, /real (company|business|training)/i, /\btrust (you|this|it|larry|the company)\b/i, /can i trust/i, /\btrustworthy\b/i],
   replies: [
-   "No — and I'm glad you asked straight out. 😊 This is Mortgage Free Movement, run by Larry Beacham through Beacham Enterprises here in Odessa, Florida. What you're buying is real training: the Remote MPS Certification Training + Launch Kit for $100 one-time, with a written guarantee — complete the training, put it to work for 90 days with documented effort, and if you haven't earned income from it, you can request a full refund within 90 days of completing the course. What I won't do is promise you'll make money, because nobody honest can. Your results depend on your effort and how well you follow the training. That's exactly why the guarantee is there — so you're not taking Larry's word for it, you're protected while you prove it to yourself. Sound fair?"
+   "No — and I'm glad you asked straight out. 😊 This is Mortgage Free Movement, run by Larry Beacham through Beacham Enterprises here in Odessa, Florida. What you're buying is real training: the Remote MPS Certification Training + Launch Kit for $100 one-time, with a written guarantee — complete the training, put it to work for 90 days with documented effort, and if you haven't earned income from it, you can request a full refund within 90 days of completing the course. What I won't do is promise you'll make money, because nobody honest can. Your results depend on your effort and how well you follow the training. That's exactly why the guarantee is there — so the refund terms are in writing before you decide. Sound fair?"
   ],
   noFollow: true
  },
@@ -235,7 +235,7 @@ const QA_BANK: QA[] = [
   patterns: [/\breviews?\b/i, /\btestimonials?\b/i, /success stor/i, /show me (proof|results)/i, /anyone (actually )?(made|making) money/i, /(any|have|got) proof/i, /proof (it|this) works/i],
   replies: [
    "Fair question. I won't point you to cherry-picked income screenshots — those don't prove what YOU would do, and results vary with effort. Some people may earn little or nothing.",
-   "What protects you is the written guarantee: complete the training, apply it 90 days with documented activity, and if you've earned no income from it, request your $100 back within 90 days of completing the course. Judge it by doing it, protected."
+   "The written conditional refund terms are: complete the training, apply it 90 days with documented activity, and if you've earned no income from it, request your $100 back within 90 days of completing the course. Judge it by those written terms."
   ],
   noFollow: false
  },
@@ -252,7 +252,7 @@ const QA_BANK: QA[] = [
   patterns: [/how much (can|will|do|does).*(make|earn)/i, /average (income|earnings)/i, /realistically make/i, /make \$?1,?000 a week/i, /what will i earn/i],
   replies: [
    "I can't promise an amount — anyone who does isn't being straight with you. Earnings depend on your daily activity, follow-through, and market response, and many participants may earn little or nothing.",
-   "The structure is: front-end daily book/add-on/upsell sales through your own checkout (keep 100% of add-on/upsell sale prices), plus $1,000 per homeowner who enrolls through our back-end partner, paid weekly. What you do with that structure is up to you."
+   "The structure is: front-end book/add-on/upsell sales through your own checkout when they occur (keep 100% of add-on/upsell sale prices before fees/taxes), plus $1,000 per homeowner who qualifies and enrolls through our preferred partner, paid weekly. What you do with that structure is up to you."
   ],
   noFollow: false
  },
@@ -260,7 +260,7 @@ const QA_BANK: QA[] = [
   id: 6,
   patterns: [/how long (until|before).*(result|earn|paid|money)/i, /first (check|paycheck|payment)/i, /\btimeline\b/i, /how quickly does this pay/i, /how long does it take/i],
   replies: [
-   "There's no guaranteed timeline — setup speed, daily activity, and follow-through decide it. The front end can produce daily sales once your site and marketing are live; the back end pays weekly per enrolled homeowner.",
+   "There's no guaranteed timeline — setup speed, daily activity, and follow-through decide it. Front-end sales can occur on any day after your site and marketing are live, with payout timing set by your processor; the back end pays weekly only per qualifying enrolled homeowner.",
    "That's why the guarantee window is built around 90 days of documented application: enough time to actually work it."
   ],
   noFollow: false
@@ -269,7 +269,7 @@ const QA_BANK: QA[] = [
   id: 7,
   patterns: [/paid daily/i, /pay(s|ing)? (me )?daily/i, /daily (pay|sales|income)/i, /who pays me/i, /front[- ]end money/i],
   replies: [
-   "Front-end sales happen through your own checkout — and we show you how to set all of this up in your training — so daily sales land in your account on your payment processor's payout schedule, not ours. You keep 100% of add-on/upsell sale prices.",
+   "Front-end sales happen through your own checkout — and we show you how to set all of this up in your training — so any front-end sale proceeds are paid out on your payment processor’s schedule, not ours and not necessarily the same day. You keep 100% of add-on/upsell sale prices before fees, refunds/chargebacks, taxes, and your costs.",
    "The back end is different: $1,000 per homeowner who enrolls through our partner, paid weekly. Daily front end, weekly back end — and neither is guaranteed; both depend on your activity."
   ],
   noFollow: false
@@ -304,7 +304,7 @@ const QA_BANK: QA[] = [
   id: 20,
   patterns: [/how much time/i, /hours (a|per) (day|week)/i, /hour a day/i, /time commitment/i, /how much work/i],
   replies: [
-   "You set the pace. Many people start part-time around a job — what matters is consistent daily activity: learning, posting, and positioning the bait.",
+   "You set the pace. Many people start part-time around a job — what matters is consistent daily activity: learning, posting, and positioning the front door.",
    "More focused time generally means faster setup and more conversations, but no hours-to-income formula is guaranteed."
   ],
   noFollow: false
@@ -321,7 +321,7 @@ const QA_BANK: QA[] = [
   id: 23,
   patterns: [/not technical/i, /bad with computers/i, /setup hard/i, /tech skills/i, /stuck technically/i],
   replies: [
-   "Yes — the modules spell out every step in plain language, and we show you how to set all of this up in your training. The system setup itself is free, so you'll have a free site in place.",
+   "Yes — the modules spell out every step in plain language, and we show you how to set all of this up in your training. We charge no setup fee; you build in accounts you own and your own third-party costs may apply.",
    "You own your accounts, and the training walks you through each step in order."
   ],
   noFollow: false
@@ -330,7 +330,7 @@ const QA_BANK: QA[] = [
   id: 24,
   patterns: [/\bequipment\b/i, /need a laptop/i, /from my phone/i, /\binternet\b/i, /what tools/i],
   replies: [
-   "A phone or laptop and internet access. That's the starting kit — the course walks you through every account and page, and the system setup is free."
+   "A phone or laptop and internet access. That's the starting kit — the course walks you through every account and page, and we charge no setup fee (your own third-party costs may apply)."
   ],
   noFollow: false
  },
@@ -338,7 +338,7 @@ const QA_BANK: QA[] = [
   id: 26,
   patterns: [/what exactly (will|do) i/i, /actual work/i, /day in the life/i, /daily tasks/i, /walk me through the job/i],
   replies: [
-   "Daily, it's simple: put the FLIP Method book in front of motivated homeowners. We call it bait for hungry fish — homeowners already seeking payoff without extra payments. The book gives them clarity on what their mortgage really costs and a path designed to accelerate payoff without extra payments or a lifestyle change.",
+   "Daily, it's simple: put the FLIP Method book in front of motivated homeowners. We call the book the front door — homeowners can educate themselves without a sales pitch. It explains what their mortgage really costs and introduces a cash-flow approach that, for qualifying homeowners, may shorten payoff; timelines and savings vary and are not promised.",
    "The book, site, and chat do the talking. Homeowners who want more are led to our preferred partner, tracked back to you, while you watch the journey."
   ],
   noFollow: false
@@ -347,7 +347,7 @@ const QA_BANK: QA[] = [
   id: 28,
   patterns: [/friends and family/i, /friends \/ family/i, /cold call/i, /knock on doors/i, /face to face/i, /telemarketing/i, /talk to homeowners/i, /phone sales/i],
   replies: [
-   "No chasing friends and family, no bothering strangers, no cold calling, no door-knocking. The training teaches you to find motivated homeowners who are already looking — and let the book, site, and chat position the bait.",
+   "No chasing friends and family, no bothering strangers, no cold calling, no door-knocking. The training teaches you to find motivated homeowners who are already looking — and let the book, site, and chat position the front door.",
    "That's the beauty of the system: you may never have to speak to anyone at all. No awkward holidays, no burned relationships."
   ],
   noFollow: false
@@ -392,7 +392,7 @@ const QA_BANK: QA[] = [
   patterns: [/where do i get (leads|customers)/i, /find homeowners/i, /\bcraigslist\b/i, /lead generation/i, /customers come from/i],
   replies: [
    "The training teaches lead generation step by step — including the same channels that likely brought you here, like Craigslist sections, social posts, and your book site as the front door.",
-   "You're learning to position the bait daily, not buying mystery lead lists. Results depend on your activity."
+   "You're learning to position the front door daily, not buying mystery lead lists. Results depend on your activity."
   ],
   noFollow: false
  },
@@ -400,7 +400,7 @@ const QA_BANK: QA[] = [
   id: 45,
   patterns: [/spend.*ads/i, /advertising budget/i, /free marketing/i, /ad (costs|spend)/i, /no ad spend/i],
   replies: [
-   "You can start with free/organic activity — posts, listings, conversations — and the training shows those first. Even the system setup is free, so you'll have a free site in place. Paid ads are optional later, at a budget you choose; nobody requires ad spend to begin.",
+   "You can start with free/organic activity — posts, listings, conversations — and the training shows those first. We charge no setup fee; you build in accounts you own and your own third-party costs may apply. Paid ads are optional later, at a budget you choose; nobody requires ad spend to begin.",
    "Any marketing spend is your business decision, and returns aren't guaranteed, so start lean and test."
   ],
   noFollow: false
@@ -436,8 +436,8 @@ const QA_BANK: QA[] = [
   patterns: [/how do i earn/i, /how (do|can|will) i (make|earn) (money|income)?/i, /how does (the )?(money|pay|compensation|earning) work/i, /where does the money come from/i, /how do i get paid/i, /when do i get paid/i, /income streams/i, /how am i compensated/i, /explain (the )?(compensation|pay|earnings)/i, /^\s*(earn|earnings?|money|pay|compensation)\s*\??\s*$/i, /what do i sell/i, /how do you make money/i, /tell me how i earn/i, /weekly pay/i, /front[- ]end.*back[- ]end/i, /two ways.*earn/i],
   replies: [
    "Great question — there are two ways you can earn, and I'll walk you through both. 💰",
-   "1) Front end, daily: you share the book/education front end through your own site and checkout. On add-on and upsell sales you keep 100% of the sale price — we show you how to set all of this up in your training, and the system setup itself is free.",
-   "2) Back end, weekly: when a homeowner you connected actually enrolls through our back-end partner, you earn $1,000 for that enrollment, paid weekly.",
+   "1) Front end: you share the book/education front door through your own site and checkout. When add-on and upsell sales occur, you keep 100% of the sale price before fees/taxes — we show you how to set this up in your training, and we charge no setup fee (your own third-party costs may apply).",
+   "2) Back end, weekly: when a homeowner you connected actually enrolls through our back-end partner, you can earn $1,000 for that qualifying enrollment, paid weekly under the partner’s terms.",
    "Straight with you: neither is guaranteed. What you earn depends on your daily activity and how well you follow the training, and many participants may earn little or nothing. That's exactly why the $100 training carries the written conditional guarantee."
   ],
   noFollow: false
@@ -447,7 +447,7 @@ const QA_BANK: QA[] = [
   patterns: [/agency setup/i, /done[- ]for[- ]you/i, /build (it|everything|the site|my site) for me/i, /can you build/i, /setup (cost|price|fee)/i, /\$67\b/i, /build everything/i],
   replies: [
    "That's covered inside the training in Orientation, right after you enroll.",
-   "We show you how to set all of this up in your training, and the system setup is free — so you'll have a free site in place. You own your accounts."
+   "We show you how to set all of this up in your training, and we charge no setup fee — you build in accounts you own; your own third-party costs may apply."
   ],
   noFollow: false
  },
@@ -455,8 +455,8 @@ const QA_BANK: QA[] = [
   id: 54,
   patterns: [/free site/i, /free setup/i, /is (the )?setup free/i, /website (included|cost)/i, /need a website/i],
   replies: [
-   "Yes — even the system setup is free. We show you how to set all of this up in your training, so you'll have a free site in place, in your own accounts.",
-   "There is no setup charge to get your free site in place."
+   "We charge no setup fee. We show you how to build in accounts you own; a free GitHub Pages address is one option, while a domain, email, and processor fees are your own costs if you choose/use them.",
+   "There is no setup charge from us; third-party costs are yours."
   ],
   noFollow: false
  },
@@ -464,8 +464,8 @@ const QA_BANK: QA[] = [
   id: 55,
   patterns: [/is it worth/i, /worth (it|the money|\$100)/i, /good investment/i],
   replies: [
-   "Only you can decide that — and I won't hype you. For $100 one-time you get the full training, Launch Kit, free system setup, and a written conditional guarantee: complete it, apply it 90 days with documented effort, earn no income, and you can request your $100 back within 90 days of completing the course.",
-   "If you'll actually do the daily work, that's a protected way to find out. If you won't, save your money — no training works sitting unopened. Sound fair?"
+   "Only you can decide that — and I won't hype you. For $100 one-time you get the full training, Launch Kit, no setup fee from us (your third-party costs may apply), and a written conditional refund guarantee: complete it, apply it 90 days with documented effort, earn no income, and you can request your $100 back within 90 days of completing the course.",
+   "If you'll actually do the daily work, that's a defined way to find out. If you won't, save your money — no training works sitting unopened. Sound fair?"
   ],
   noFollow: false
  },
@@ -482,8 +482,8 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/how does it work/i, /how it works/i, /what is this/i, /\bexplain\b/i],
   replies: [
-   "Here's exactly how it works, step by step: (1) You enroll and we show you how to set everything up — business setup is free, free site in place, real human support behind you. (2) You put the FLIP Method book in front of motivated homeowners — no chasing friends and family, no cold calling. (3) The book, your site, and the chat do the educating; front-end book/add-on/upsell sales through your own checkout are yours, keep 100% of add-on/upsell sale prices. (4) Homeowners who want the next step are led right from the book to our preferred partner, tracked back to you — you don't participate in that process. (5) You watch the journey: yes, onboarding, enrollment — $1,000 per enrolled homeowner, paid weekly.",
-   "Simple, honest, and built for ordinary people. No sale or enrollment is guaranteed — that's why there's a written guarantee while you prove it to yourself."
+   "Here's exactly how it works, step by step: (1) You enroll and we show you how to set everything up — we charge no setup fee, you build in accounts you own (third-party costs may apply), real human support behind you. (2) You put the FLIP Method book in front of motivated homeowners — no chasing friends and family, no cold calling. (3) The book, your site, and the chat do the educating; front-end book/add-on/upsell sales through your own checkout are yours, keep 100% of add-on/upsell sale prices. (4) Homeowners who want the next step are led right from the book to our preferred partner, tracked back to you — you don't participate in that process. (5) You watch the journey: yes, onboarding, enrollment — $1,000 per enrolled homeowner, paid weekly.",
+   "Simple, honest, and built for ordinary people. No sale or enrollment is guaranteed — that's why the conditional refund terms are written out."
   ],
   noFollow: false
  },
@@ -491,7 +491,7 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/what do i get/i, /what'?s included/i, /what is included/i, /whats included/i, /^\s*included\s*\??\s*$/i, /course include/i, /\bmodules\b/i, /training include/i, /what (do i|will i) learn/i],
   replies: [
-   "You get Remote MPS Certification Training + Launch Kit: Orientation + Modules 1–9, and we show you how to set all of this up in your training — the system setup is free, so you'll have a free site in place — plus positioning guides, checklists, and community support.",
+   "You get Remote MPS Certification Training + Launch Kit: Orientation + Modules 1–9, and we show you how to set all of this up in your training — we charge no setup fee and you build in accounts you own (third-party costs may apply) — plus positioning guides, checklists, and community support.",
    "One-time $100, with the conditional guarantee I can walk you through."
   ],
   noFollow: false
@@ -501,7 +501,7 @@ const QA_BANK: QA[] = [
   patterns: [/\bhomeowners?\b.*(pay|interest|mortgage)/i, /pay ?off.*mortgage/i, /\bheloc\b/i],
   replies: [
    "For homeowners, the approach helps families see their true interest cost and build a payoff plan using cash flow more efficiently — education, not lending, and no payoff timeline is guaranteed.",
-   "You learn to start those conversations and connect qualified homeowners into the back-end process ($1,000 per enrolled homeowner, paid weekly)."
+   "You position the education facelessly; interested homeowners connect themselves into the partner process ($1,000 only per qualifying enrolled homeowner, paid weekly)."
   ],
   noFollow: false
  }
@@ -864,9 +864,9 @@ const MODULES: Record<string, string> = {
   "0": "Orientation — You Are Opening a Business. Start with the Welcome tour, then the Done For You decision, before any setup lesson.",
   "1": "Module 1 — Foundations: the homeowner problem and your lane as an educator/connector (not a lender or advisor).",
   "2": "Module 2 — Positioning: the homeowner message — who the book is for, what to say, and clean profile basics, all faceless.",
-  "3": "Module 3 — Build your book site with Muse: the offer, front-end funnel, and Launch Kit setup step by step. Setup is free.",
-  "4": "Module 4 — Lead Generation I: sphere and social content.",
-  "5": "Module 5 — Lead Generation II: partners and outreach.",
+  "3": "Module 3 — Build your book site with Muse: the offer, front-end funnel, and Launch Kit setup step by step. No setup fee from us; your third-party costs may apply.",
+  "4": "Module 4 — Lead Generation I: faceless placements and social content.",
+  "5": "Module 5 — Lead Generation II: written/link-only placements.",
   "6": "Module 6 — Capture and nurture: the follow-up machine, including the email sequence.",
   "7": "Module 7 — Your RYU Partner Back Office (Trackdesk): Dashboard, Affiliates, Offers, Reports, Tools, Marketplace, Integrations, Walkthrough Steps 1–2, and Settings — including which sections are unused.",
   "8": "Module 8 — The operating system: numbers and weekly rhythm, including tracking sales and enrollments.",
@@ -1053,7 +1053,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.progress, MB.openCourse]);
   }
   if (has("resell", "rights", "sell the course", "sell the book")) {
-    return home(["Your resell rights are spelled out in Lesson 0.8: you may resell the book, add-on, and homeowner companion-course upsell through your own Stripe — not the Remote MPS training course and keep 100% of front-end sale prices, with the required disclaimers, no endorsement or income-guarantee claims, and no sublicensing or free giveaways. The final legal terms in the lesson govern.",
+    return home(["Your resell rights are spelled out in Lesson 0.8: you may resell the book, add-on, and homeowner companion-course upsell through your own Stripe — not the Remote MPS training course and keep 100% of front-end sale prices before fees/taxes, with the required disclaimers, no endorsement or income-guarantee claims, and no sublicensing or free giveaways. The final legal terms in the lesson govern.",
       "Want me to point you to the setup module next?"], [MB.openCourse]);
   }
   if (has("homeowner", "handoff", "hand off", "enroll a homeowner", "qualify")) {

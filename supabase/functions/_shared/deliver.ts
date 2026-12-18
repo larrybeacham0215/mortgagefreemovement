@@ -93,7 +93,7 @@ export function remoteMpsCourseEmail(firstName: string, setPasswordUrl?: string)
     ${action}
     <p>Start with Orientation — the Welcome tour is Lesson 1 — work in order, and check off each module as you finish it — your completion checklist is how we track your progress for the guarantee below.</p>
     <p><strong>Our 90-day guarantee:</strong> Complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 90 days of completing the course. To claim, email hello@mortgagefreemovement.com or use live chat on this site with your documentation. Approved refunds go back to your original payment method within 10 business days.</p>
-    <p style="font-size:14px;color:#4d5660">This training is education only. Mortgage Free Movement is not a lender, mortgage broker, or bank, and does not provide personalized financial, legal, or tax advice. No income is guaranteed; results vary and depend on effort, experience, and market conditions.</p>
+    <p style="font-size:14px;color:#4d5660">This training is education only. Mortgage Free Movement is not a lender, mortgage broker, bank, debt-relief company, or credit-repair service, and does not provide personalized financial, legal, or tax advice. No income is guaranteed; results vary and depend on effort, experience, and market conditions.</p>
     <p>Larry Beacham<br>Mortgage Free Movement</p>
   `);
 }

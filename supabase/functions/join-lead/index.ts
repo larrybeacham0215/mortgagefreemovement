@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
 <p>Step One and Step Two walk through the opportunity, how the training works, and what your next step looks like. Watch both in full:</p><p><a href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-one-mps-v14-cc.mp4">Watch Step One</a><br><a href="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/step-two-mps-v13-cc.mp4">Watch Step Two</a></p><p>Or watch them on the page at <a href="https://join.mortgagefreemovement.com/#inside">join.mortgagefreemovement.com</a>. When you have watched both, click the button on the page to purchase the training + launch kit — or open the live chat and ask Debra, Larry's assistant, your questions, then decide.</p>
 <p>Talk soon,<br>Larry Beacham<br>Mortgage Free Movement</p>
 <p style="color:#666;font-size:12px">${esc(POSTAL_ADDRESS)}<br>
-Education only. Mortgage Free Movement is not a lender, broker or bank, and does not give financial, legal or tax advice. Any income examples are illustrative only; results vary and depend on effort and market conditions. Nothing here guarantees income or a mortgage payoff timeline.</p>`;
+Education only. Mortgage Free Movement is not a lender, broker, bank, debt-relief company, or credit-repair service, and does not give financial, legal or tax advice. Any income examples are illustrative only; results vary and depend on effort and market conditions. Nothing here guarantees income or a mortgage payoff timeline.</p>`;
     await sendEmail(email, "You're in — Step One & Step Two are next", html, undefined, brevoKey);
   }
 
