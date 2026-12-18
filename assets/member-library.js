@@ -151,18 +151,18 @@
       + "receive are installed in your own system during setup, with your own partner link inside.</p></div>";
 
     h += '<div class="lib-cards">'
-      + '<div class="lib-card"><div class="lib-ic">📖</div><h3>The FLIP Method ebook</h3>'
+      + '<div class="lib-card"><div class="lib-ic">📖</div><h3>The FLIP Method - eBook</h3>'
       + "<p>The book itself. Read it online or save the PDF to your phone or computer.</p>"
       + '<a class="lib-btn" target="_blank" rel="noopener" href="' + safeUrl(DATA.ebook && DATA.ebook.view) + '">Read online</a>'
       + '<a class="lib-btn secondary" href="' + safeUrl(DATA.ebook && DATA.ebook.download) + '">Download PDF</a></div>'
-      + '<div class="lib-card"><div class="lib-ic">🎧</div><h3>Audiobook</h3>'
+      + '<div class="lib-card"><div class="lib-ic">🎧</div><h3>The FLIP Method - Audiobook</h3>'
       + "<p>" + chapters.length + " chapters · " + esc(fmtTime(totalAudio)) + " total. Listen here, chapter by chapter, or download the whole audiobook.</p>"
       + '<a class="lib-btn" href="#lib-audiobook">Listen now</a>'
       + (DATA.audiobook && DATA.audiobook.full && DATA.audiobook.full.download
           ? '<a class="lib-btn secondary" href="' + safeUrl(DATA.audiobook.full.download) + '">Download full audiobook'
             + (DATA.audiobook.full.size_mb ? " (" + esc(DATA.audiobook.full.size_mb) + " MB)" : "") + "</a>" : "")
       + "</div>"
-      + '<div class="lib-card"><div class="lib-ic">🎬</div><h3>Companion Course</h3>'
+      + '<div class="lib-card"><div class="lib-ic">🎬</div><h3>The FLIP Method - Companion Course</h3>'
       + "<p>" + lessons.length + " video lessons with a one-page worksheet each — the course your buyers can add after the book.</p>"
       + '<a class="lib-btn" href="#lib-companion">Watch lessons</a></div>'
       + "</div>";
@@ -181,7 +181,7 @@
     }
 
     /* Audiobook */
-    h += '<section class="lib-section" id="lib-audiobook"><h2>🎧 Audiobook</h2>'
+    h += '<section class="lib-section" id="lib-audiobook"><h2>🎧 The FLIP Method - Audiobook</h2>'
       + '<p class="lib-sub">Press play on any chapter. We remember where you left off on this device.</p>';
     if (resume && resume.n && chapters.some(function (c) { return c.n === resume.n; })) {
       var rc = chapters.filter(function (c) { return c.n === resume.n; })[0];
@@ -199,7 +199,7 @@
     h += "</section>";
 
     /* Companion course */
-    h += '<section class="lib-section" id="lib-companion"><h2>🎬 FLIP Method Companion Course</h2>'
+    h += '<section class="lib-section" id="lib-companion"><h2>🎬 The FLIP Method - Companion Course</h2>'
       + '<p class="lib-sub">' + watchedCount + " of " + lessons.length
       + " lessons watched on this device. Each lesson follows part of the book — read a chapter, then watch its lesson.</p>";
     lessons.forEach(function (l) {
@@ -329,7 +329,7 @@
     nav.className = "lib-nav";
     nav.id = "mfm-library-nav";
     nav.innerHTML = "<h3>📚 Your Product Library</h3>"
-      + "<p>Ebook · Audiobook · Companion Course · clean setup master — included with your membership.</p>"
+      + "<p>The FLIP Method - eBook · The FLIP Method - Audiobook · The FLIP Method - Companion Course · clean setup master — included with your membership.</p>"
       + '<button type="button" id="mfm-library-open">Open my library →</button>';
     head.insertAdjacentElement("afterend", nav);
     nav.querySelector("#mfm-library-open").onclick = function () { openLibrary(false); };

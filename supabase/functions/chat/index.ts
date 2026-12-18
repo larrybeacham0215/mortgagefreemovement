@@ -1054,7 +1054,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.progress, MB.openCourse]);
   }
   if (has("resell", "rights", "sell the course", "sell the book")) {
-    return home(["Your resell rights are spelled out in Lesson 0.8: you may resell the book, add-on, and homeowner companion-course upsell through your own Stripe — not the Remote MPS training course and keep 100% of front-end sale prices before fees/taxes, with the required disclaimers, no endorsement or income-guarantee claims, and no sublicensing or free giveaways. The final legal terms in the lesson govern.",
+    return home(["Your resell rights are spelled out in Lesson 0.8: you may resell The FLIP Method - eBook, The FLIP Method - Audiobook, and The FLIP Method - Companion Course as the upsell through your own Stripe — not the Remote MPS training course and keep 100% of front-end sale prices before fees/taxes, with the required disclaimers, no endorsement or income-guarantee claims, and no sublicensing or free giveaways. The final legal terms in the lesson govern.",
       "Want me to point you to the setup module next?"], [MB.openCourse]);
   }
   if (has("homeowner", "handoff", "hand off", "enroll a homeowner", "qualify")) {

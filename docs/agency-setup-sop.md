@@ -45,8 +45,8 @@ intake (`/agency-intake.html`) → order queue (`/agency-admin.html`, Larry only
 
 Not collected because the client-owned clone is standard: brand colors, logo, bio, market,
 socials, site headline, book/audio/upsell prices, refund-policy drafting, course
-resell price. Standard prices clone Larry's setup exactly: book **$4.99**, audiobook
-add-on **$12**, companion-course upsell **$37**. Any change is a separate written
+resell price. Standard prices clone Larry's setup exactly: The FLIP Method - eBook **$4.99**, The FLIP Method - Audiobook
+add-on **$12**, The FLIP Method - Companion Course upsell **$37**. Any change is a separate written
 decision by Larry, not an intake customization.
 
 Muse and Telegram are training/setup tools for the MPS; the agency does **not**
@@ -75,10 +75,10 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
    `app_config`, storage/access delivery, lead/order/chat/video functions as
    applicable, publishable key in site config only; service/secret keys stay
    server-side.
-5. **Delivery assets** — finished FLIP Method book PDF — client's QR code added by Muse to Larry's clean master
+5. **Delivery assets** — finished The FLIP Method - eBook PDF — client's QR code added by Muse to Larry's clean master
    (blank 69.4pt square left of each of the 18 Scan callouts, PDF pages
    6,10,15,20,25,29,34,40,52,58,63,68,74,78,82,87,91,92), pointing to the
-   client's RYU appointment link, audiobook files/access, companion-course
+   client's RYU appointment link, The FLIP Method - Audiobook files/access, The FLIP Method - Companion Course
    access/delivery with the same RYU next-step link, checkout/access/thank-you
    next steps. Audiobook/course content itself needs no client customization.
 6. **Debra live chat clone** — widget/function configured to the client's
@@ -126,9 +126,9 @@ Do not work around it with shared credentials.
 - [ ] Clone Supabase schema/functions/storage/config into client's project
 - [ ] Finished book PDF from Larry's clean master (`clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf`, 103pp, zero QR/zero printed URLs): QR placed in all 18 blank callout squares → client's RYU link, clickable annotations; decode-verify all 18 + test scan first/middle/last
 - [ ] Checkout/access/thank-you/course next steps → same RYU link, tracked
-- [ ] Stripe: $4.99 book, $12 audio add-on, $37 companion-course upsell, webhook
+- [ ] Stripe: The FLIP Method - eBook $4.99, The FLIP Method - Audiobook add-on $12, The FLIP Method - Companion Course upsell $37, webhook
 - [ ] Brevo: list/tags, sender/reply-to, lead/welcome/delivery emails, auth DNS
-- [ ] Audiobook + companion-course delivery/access wired and tested
+- [ ] The FLIP Method - Audiobook + The FLIP Method - Companion Course delivery/access wired and tested
 - [ ] Debra chat cloned to client checkout/support/escalation
 - [ ] Privacy/terms/refund/contact with client legal/support details
 - [ ] GitHub Pages live on free address or approved custom domain + HTTPS
@@ -180,10 +180,10 @@ Clone of Larry's system: Stripe webhook records paid items → buyer row with
 private access token → Day-1 delivery email links to `/access/?t=…` on the
 student's own site → access function verifies token + paid items and returns
 **6-hour signed URLs** from the student's own private Supabase bucket
-`mfm-products`. Ebook = PDF download. Audiobook = 21 chapter MP3s
-(play in browser or download) + full M4B download. Companion course =
-11 streamed MP4 lessons + 11 worksheet PDFs. Purchased items are unlocked; unpurchased audiobook ($12) /
-companion course ($37) show locked with unlock buttons to Stripe checkout
+`mfm-products`. The FLIP Method - eBook = PDF download. The FLIP Method - Audiobook = 21 chapter MP3s
+(play in browser or download) + full M4B download. The FLIP Method - Companion Course =
+11 streamed MP4 lessons + 11 worksheet PDFs. Purchased items are unlocked; unpurchased The FLIP Method - Audiobook ($12) /
+The FLIP Method - Companion Course ($37) show locked with unlock buttons to Stripe checkout
 tied to the buyer token/email. After payment the buyer returns to the same
 access page unlocked (webhook merges items, nurture never restarts). Never
 serve signed links for unpurchased items. Student never emails files by hand.
