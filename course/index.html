@@ -323,6 +323,14 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var curLid=lessonIdOf(item.l),curDone=!!doneLessons()[curLid];
    var markLocked=!curDone&&!!lv&&!(WATCHED[curLid]&&WATCHED[curLid].completed);
    html+='<div class="mark-row"><button type="button" class="mark-btn'+(curDone?' done':'')+'" id="mark-complete"'+(markLocked?' disabled':'')+'>'+(curDone?'✓ Lesson complete — tap to undo':(markLocked?'Mark complete — watch the video in full first':'Mark lesson complete'))+'</button><span class="mark-note" id="mark-note">'+(markLocked?'The button unlocks when the tracker confirms you watched the video in full.':'Finishing the video marks it complete automatically.')+'</span></div>';
+   if(curLid==='lesson-4-5'){
+     html+='<div class="check" style="background:#eef6ff;border-color:#2456a6"><h3>Optional deeper dive — two videos worth your time</h3>'
+       +'<p style="margin:0 0 10px">Not required to finish this lesson. If you want to go deeper, these are the two we recommend: one on SEO (getting found in search) and one on planning social posts without starting from scratch every week. Apply what fits the faceless model — signposts to your book page, batched in advance, judged by clicks and sales.</p>'
+       +'<div style="display:flex;gap:12px;flex-wrap:wrap">'
+       +'<a href="https://www.youtube.com/watch?v=EJj4CpzawPI" target="_blank" rel="noopener" style="flex:1 1 260px;display:flex;text-decoration:none"><button type="button" style="width:100%;text-align:left;line-height:1.35">▶ SEO: Learn 80% of SEO in 14 Minutes<br><span style="font-weight:600;font-size:13px">Ahrefs · about 14 minutes · search intent, keywords, on-page basics</span></button></a>'
+       +'<a href="https://www.youtube.com/watch?v=wmkUM2Edm6A" target="_blank" rel="noopener" style="flex:1 1 260px;display:flex;text-decoration:none"><button type="button" class="secondary" style="width:100%;text-align:left;line-height:1.35">▶ Social: The Social Content Planning System<br><span style="font-weight:600;font-size:13px">HubSpot Marketing · about 11 minutes · pillars, calendar, batching</span></button></a>'
+       +'</div></div>';
+   }
    if(curLid==='lesson-orientation-agency'){
      html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Optional: Done For You agency setup — $67 one-time</h3>'
        +'<p style="margin:0 0 6px">Not required — you set up your accounts and your own Muse builds everything from the master prompt. This is for MPSs who are scared of the tech, non-technical, or want to leverage their time selling. We build everything on your own accounts and test it end to end, so your site goes live working.</p>'
