@@ -1,5 +1,6 @@
 import { UA } from "./http.ts";
 import { cfg } from "./config.ts";
+import { MFM_BRANDING, MFM_STRIPE_VERSION } from "./stripe-branding.ts";
 
 export async function paymentsOn() {
   return (await cfg("STRIPE_ENABLED")) === "true";
@@ -23,6 +24,7 @@ async function stripe(path: string, params: Record<string, string>, method = "PO
       Authorization: "Bearer " + key,
       "Content-Type": "application/x-www-form-urlencoded",
       "User-Agent": UA,
+      "Stripe-Version": MFM_STRIPE_VERSION,
     },
     body: method === "GET" ? undefined : new URLSearchParams(params),
   });
@@ -35,7 +37,7 @@ async function stripe(path: string, params: Record<string, string>, method = "PO
 }
 
 export function createCheckout(params: Record<string, string>) {
-  return stripe("checkout/sessions", params, "POST");
+  return stripe("checkout/sessions", { ...params, ...MFM_BRANDING }, "POST");
 }
 
 export function getSession(id: string) {
