@@ -147,3 +147,54 @@ guarantee. DFY refund terms remain as set by Larry in writing.
 
 Escalate payment disputes, locked-out buyers, legal/compliance questions, RYU-link
 problems, or anything outside this SOP to Larry.
+
+## 7. Timeline + customer notifications (Larry, 2026-12-18)
+
+- **Promise:** up to **2 business days** to complete, counted from when ALL of
+  these are in: submitted intake, verified exact RYU homeowner link, account
+  invites accepted, and Stripe activated. Waiting-on-customer time pauses the
+  clock. Disclosed in the intake Debra video, intake page, acknowledgment,
+  buyer intake-confirmation email, and course agency card/notes.
+- **Automatic customer emails** (agency Edge Function, Brevo): intake received
+  → in progress → awaiting customer → in final review → **ready**. Admin queue
+  status change triggers the matching email; no change = no email.
+- **Ready email:** marking `delivered` in `/agency-admin.html` requires the
+  customer's live https site URL and sends “Your Done For You site is ready”
+  with the live link, delivery explanation, RYU-tracking confirmation, and
+  optional handover note. Sent once (`completion_email_sent_at` audit);
+  explicit “Resend customer email” tick re-sends. If Brevo fails, admin UI
+  says so — fix and resend, do not assume delivery.
+
+## 8. How buyers receive products (delivery manifest)
+
+Clone of Larry's system: Stripe webhook records paid items → buyer row with
+private access token → Day-1 delivery email links to `/access/?t=…` on the
+student's own site → access function verifies token + paid items and returns
+**6-hour signed URLs** from the student's own private Supabase bucket
+`mfm-products`. Ebook = PDF download. Audiobook = 21 chapter MP3s
+(play in browser or download) + full M4B download. Companion course =
+11 streamed MP4 lessons + 11 worksheet PDFs. Buyers see only paid items;
+student never emails files by hand.
+
+Asset copy checklist (Larry master → student bucket, verify name/size/hash):
+`ebook/The-FLIP-Method-*.pdf` (student edition: clean no-QR master + student's
+RYU QR at every chapter end, decode-verified — never Larry's QR edition),
+`audiobook/chapters/01–21*.mp3`, `audiobook/The-FLIP-Method-Audiobook.m4b`,
+`course/v2/lesson-01–11.mp4`, `course/v2/worksheets/lesson-01–11-worksheet.pdf`.
+Audio/course masters live in Larry's private `mfm-products` bucket (verified
+2026-12-18); clean no-QR book master is still the blocker — do not substitute
+Larry's QR edition. Test every purchase combination's access page before
+marking delivered.
+
+## 9. Intake sufficiency audit (2026-12-18)
+
+Form is sufficient for an exact clone once these enforced fields are present:
+identity/legal/support/postal, support-email forwarding destination,
+existing-domain-email/MX preservation answer, domain/registrar or free GitHub
+address, **exact tracked RYU homeowner link** (server-validated:
+replaceyouruniversity.com/ryupartners.com host + sourceId/linkId tracking,
+customer test-and-confirm checkbox), account status **plus** account
+email/username for every created account (GitHub username required for free
+address), acknowledgments incl. 2-business-day/email-when-ready. No colors,
+logo, bio, prices, or copy choices — standard clone. Still owner-only during
+build: Stripe identity/bank/tax, invite acceptances, DNS/go-live approval.

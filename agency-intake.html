@@ -17,6 +17,9 @@ button.secondary{background:#eef3fa;color:#0d1b2e}button:disabled{opacity:.5;cur
 .status{display:none;margin:18px 0;padding:14px 16px;border-radius:10px;background:#eef3fa}.status.err{background:#fdecec;color:#8a1f1f}.status.ok{background:#e7f4ec;color:#14532d}
 .hidden{display:none!important}.pill{display:inline-block;background:#fff3d6;color:#7a5200;border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px}
 .warn{background:#fff8e6;border:1px solid #f5a300;border-radius:12px;padding:16px 18px;margin:18px 0}
+.video{margin:22px 0}.video video{width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:14px;display:block}
+.ryu{background:#fff1f1;border:2px solid #c0392b;border-radius:12px;padding:16px 18px;margin:18px 0}.ryu strong{color:#8a1f1f}
+.timeline{background:#eef6ff;border:1px solid #9db9dd;border-radius:12px;padding:16px 18px;margin:18px 0}
 footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
 </style></head>
 <body>
@@ -26,6 +29,11 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
   <span class="pill" id="order-pill">Done For You Agency Setup</span>
   <h1 id="headline">Thank you — you're in! 🎉</h1>
   <p class="sub" id="intro">Your agency setup is paid. We copy Larry’s proven Mortgage Free Movement book-site setup exactly onto <strong>your own structure</strong> — your GitHub, Supabase, Brevo, Stripe, and domain/address — and edit only your details. No custom redesign, and <strong>not a subdomain of Larry’s site</strong>: your business stands on its own accounts, independent of Larry’s. Complete this short form once and your order enters our queue.</p>
+  <div class="video">
+   <video controls playsinline preload="metadata" poster="/assets/debra-avatar.webp" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/agency-intake-debra1.mp4"></video>
+   <p class="fine" style="margin:8px 2px 0">▶ Watch Debra first (about 3½ minutes): exactly what we need from you, why your RYU link is critical, how your buyers receive their purchase, and the timeline.</p>
+  </div>
+  <div class="timeline"><strong>Timeline:</strong> once your intake, account invites, verified RYU link, and Stripe activation are all complete, please allow <strong>up to 2 business days</strong> for us to complete your order. <strong>You will receive an email when your site is ready</strong>, with your live link and next steps.</div>
   <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We will email you the exact invite/collaborator steps for GitHub, Supabase, Brevo, Stripe, and DNS if you use your own domain — access is by invite/delegate only, never by sharing a login, and you can remove it any time.</div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 
@@ -58,6 +66,14 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <div><label>Phone *</label><input name="phone" type="tel" required autocomplete="tel"></div>
     <div><label>Support email shown to buyers *</label><input name="support_email" type="email" required></div>
    </div>
+   <div class="grid">
+    <div><label>Existing inbox support email forwards to *</label><input name="forwarding_destination" type="email" required placeholder="The inbox you already check"></div>
+    <div><label>Does your domain already receive email? *</label><select name="existing_domain_email" required>
+      <option value="">Choose…</option><option value="no">No email on this domain yet</option>
+      <option value="yes">Yes — preserve my existing email/MX records</option>
+      <option value="unsure">Not sure — check before changing DNS</option>
+      <option value="free_github">Using free GitHub address for now</option></select></div>
+   </div>
    <label>Business mailing address for footer / privacy &amp; terms *</label>
    <input name="postal_address" required placeholder="Street, city, state, ZIP (a business mailbox is fine)">
 
@@ -70,12 +86,17 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
       <option value="register_domain">I will register a domain in my name</option></select></div>
     <div><label>Domain <span class="opt">(required unless free GitHub address)</span></label><input name="domain" placeholder="e.g. yournamebooks.com"></div>
     <div><label>Registrar / DNS host <span class="opt">(GoDaddy, Cloudflare…)</span></label><input name="registrar"></div>
-    <div><label>Your RYU appointment link *</label><input name="ryu_appointment_link" type="url" required placeholder="https://…"></div>
+    <div><label>Your RYU homeowner link * — critical</label><input name="ryu_appointment_link" type="url" required placeholder="https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=…&amp;sourceId=…"></div>
    </div>
+   <div class="ryu"><strong>⚠ Your RYU link is critical — this is how homeowners track back to you.</strong>
+   Paste the <strong>exact homeowner link from your own RYU partner account</strong> (the payoff-strategy link). Do not shorten it, retype it, or remove anything after the “?” — that tracking credits enrollments to you. We place this exact link behind the QR code in your finished book and throughout your site, checkout, thank-you page, and buyer emails. If this link is wrong, your tracking is wrong.
+   <p style="margin:12px 0 4px"><button type="button" class="secondary" id="test-ryu">Test my RYU link ↗</button> <span class="fine" id="ryu-test-note">Opens your link in a new tab — confirm your payoff-strategy page loads.</span></p>
+   <label class="check" style="margin-bottom:2px"><input type="checkbox" name="acknowledge_ryu_link_tested" value="yes" required> I tested this exact link, my payoff-strategy page opened, and the tracking after the “?” is still attached. *</label></div>
    <p class="fine">Free option: your clone can launch on the free <strong>username.github.io</strong> address inside <strong>your own GitHub account</strong> — still your structure, never a subdomain of Larry’s. You do not own the github.io address and buyer email cannot be authenticated to it, so your own domain is recommended when you are ready. Your RYU link is placed behind the QR code added to Larry's clean no-QR book edition to make your finished book and in checkout/access/course next steps.</p>
 
+   <div class="timeline"><strong>How your buyers receive their purchase (we build and test this):</strong> they pay through <strong>your</strong> Stripe account, then the system emails them a <strong>private access-page link</strong>. The ebook downloads as a PDF from that page; the audiobook plays chapter by chapter in the browser or downloads as files; companion-course lessons stream on the same private page with worksheets. Buyers only see what they paid for — you never email files by hand.</div>
    <h2>3 · Your accounts — invites only, never logins/passwords</h2>
-   <p class="fine">Create and own each account. Give us only its status and account email/username; we email the exact invite steps. Stripe identity, bank, and tax verification can only be completed by you. Muse and Telegram are for your training, not needed for this agency build.</p>
+   <p class="fine">Create and own each account. Give us only its status and account email/username; we email the exact invite steps. Stripe identity, bank, and tax verification can only be completed by you. If an account is created, its email/username is required so we invite the right account. Muse and Telegram are for your training, not needed for this agency build.</p>
    <div class="grid">
     <div><label>Stripe *</label><select name="stripe_status" required><option value="">Choose…</option>
       <option>Activated — can take payments</option><option>Started, verification pending</option><option>Not created yet</option></select></div>
@@ -97,7 +118,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> I will never send logins, passwords, secret keys, or recovery codes. Access is by invite/delegate only. *</label>
    <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> I own my accounts/domain and pay third-party costs (domain if chosen, email, Stripe/processor fees, taxes). *</label>
    <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> This is an exact client-owned clone of Larry’s standard setup on my own accounts/structure, edited with my details — not a subdomain of Larry’s site, not a custom website, and not custom pricing/features. *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> Nothing goes live and no DNS changes without my approval. Timeline starts when intake, RYU link, invites, and Stripe activation are complete.</label>
+   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> Nothing goes live and no DNS changes without my approval. Allow up to 2 business days once intake, verified RYU link, invites, and Stripe activation are complete; I will receive an email when my site is ready.</label>
    <label class="check"><input type="checkbox" name="acknowledge_refund_policy" value="yes" required> Refund policy: once my site has been built, the $67 fee is non-refundable, because custom setup work has been performed specifically for my business and accounts, and that completed work cannot be returned or resold. *</label>
    <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> Setup removes the technical build; it does not guarantee sales, income, enrollments, or payoff results.</label>
 
@@ -108,7 +129,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
   <div id="done" class="hidden">
    <h2>✅ Your order is in the queue</h2>
    <p class="sub" id="done-text"></p>
-   <p class="sub"><strong>Next steps:</strong> (1) Watch your inbox for the exact account-invite steps. (2) Complete any Stripe verification only you can do. (3) Approve your draft site, prices, and go-live. We test everything end to end before handover, so your site goes live working.</p>
+   <p class="sub"><strong>Next steps:</strong> (1) Watch your inbox for the exact account-invite steps. (2) Complete any Stripe verification only you can do. (3) Approve your draft site, prices, and go-live. Once intake, invites, verified RYU link, and Stripe activation are complete, allow up to <strong>2 business days</strong> — <strong>you will receive an email when your site is ready</strong> with your live link. We test everything end to end before handover, so your site goes live working.</p>
    <p><button type="button" class="secondary" id="edit-again">Review / update my answers</button>
    <a href="/course/"><button type="button">Back to my course</button></a></p>
   </div>
@@ -228,6 +249,16 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      if(r.data.field&&form.elements[r.data.field])form.elements[r.data.field].focus();
    }
  });
+ document.getElementById('test-ryu').onclick=function(){
+   var v=(document.querySelector('[name=ryu_appointment_link]').value||'').trim();
+   var note=document.getElementById('ryu-test-note');
+   try{var u=new URL(v);if(u.protocol!=='https:')throw 0;
+     if(!/(^|\.)(replaceyouruniversity|ryupartners)\.com$/i.test(u.hostname))throw 1;
+     if(!(u.searchParams.get('sourceId')||u.searchParams.get('linkId')))throw 2;
+     note.textContent='Opening your link — confirm the payoff-strategy page loads, then tick the box below.';
+     window.open(v,'_blank','noopener');
+   }catch(e){note.textContent='That does not look like your tracked RYU homeowner link yet — paste the exact https replaceyouruniversity.com / ryupartners.com link with its tracking still attached.';}
+ };
  load();
 })();
 </script>

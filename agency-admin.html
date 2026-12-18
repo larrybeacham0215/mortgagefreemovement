@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
 <div class="top"><b>Mortgage Free <span>Movement</span></b></div>
 <div class="wrap">
  <h1>Agency setup order queue</h1>
- <p class="sub">Done For You orders, oldest first. Paid → intake → build → test → handover. SOP: <em>docs/agency-setup-sop.md</em> in the repo.</p>
+ <p class="sub">Done For You orders, oldest first. Paid → intake → build → test → handover. Status changes email the customer automatically; marking <strong>delivered</strong> requires the live site URL and sends the “your site is ready” email (once — tick resend to send again). Completion promise: up to 2 business days after intake + invites + verified RYU link + Stripe activation. SOP: <em>docs/agency-setup-sop.md</em> in the repo.</p>
  <p class="status" id="status" role="status"></p>
  <form id="signin-form" class="card hidden">
   <h2 style="margin-top:0">Sign in</h2>
@@ -84,8 +84,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
      }
      html+='<div class="row"><div><label>Status</label><select id="st-'+o.id+'">'
        +STATUSES.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>';}).join('')
-       +'</select></div><div style="flex:2"><label>Admin notes</label><input id="nt-'+o.id+'" value="'+esc(o.admin_notes||'')+'" placeholder="Invites sent, waiting on Stripe verification…"></div>'
-       +'<div style="flex:0"><button type="button" data-save="'+o.id+'">Save</button></div></div></div>';
+       +'</select></div><div style="flex:2"><label>Live site URL (required to mark delivered)</label><input id="url-'+o.id+'" value="'+esc(o.delivered_site_url||'')+'" placeholder="https://theirsite.com"></div></div>'
+       +'<div class="row"><div style="flex:2"><label>Admin notes (internal)</label><input id="nt-'+o.id+'" value="'+esc(o.admin_notes||'')+'" placeholder="Invites sent, waiting on Stripe verification…"></div>'
+       +'<div style="flex:2"><label>Handover note (included in ready email, optional)</label><input id="hn-'+o.id+'" placeholder="e.g. Domain connected; remove our access anytime"></div></div>'
+       +'<div class="row"><div><label style="font-weight:600"><input type="checkbox" id="rs-'+o.id+'" style="width:auto"> Resend customer email</label>'
+       +(o.completion_email_sent_at?'<p class="fine">Ready email sent '+esc(o.completion_email_sent_at.slice(0,16).replace('T',' '))+' UTC</p>':'<p class="fine">Ready email not sent yet</p>')
+       +'</div><div style="flex:0"><button type="button" data-save="'+o.id+'">Save + notify</button></div></div></div>';
    });
    document.getElementById('queue').innerHTML=html;
    document.querySelectorAll('[data-save]').forEach(function(b){
@@ -93,8 +97,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
        var id=b.getAttribute('data-save');
        var r2=await agency({action:'admin_update',id:id,
          status:document.getElementById('st-'+id).value,
+         delivered_site_url:document.getElementById('url-'+id).value,
+         handover_notes:document.getElementById('hn-'+id).value,
+         resend_email:document.getElementById('rs-'+id).checked,
          admin_notes:document.getElementById('nt-'+id).value});
-       if(r2.data.ok){show('Order updated.','ok');load();}
+       if(r2.data.ok){show('Order updated.'+(r2.data.email&&r2.data.email.ok?' Customer email sent.':(r2.data.email&&r2.data.email.skipped?' No email sent ('+r2.data.email.skipped+').':' Customer email FAILED — check Brevo and resend.')),r2.data.email&&!r2.data.email.ok&&!r2.data.email.skipped?'err':'ok');load();}
        else show(r2.data.error||'Update failed.','err');
      };
    });
