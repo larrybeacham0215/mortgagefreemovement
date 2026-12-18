@@ -27,7 +27,7 @@ export async function refreshSiteUrl(): Promise<string> {
 // Mailing address for every email footer. Set the POSTAL_ADDRESS secret to override.
 // Change it with: supabase secrets set POSTAL_ADDRESS="..."
 export const POSTAL_ADDRESS = Deno.env.get("POSTAL_ADDRESS") ||
-  "Mortgage Free Movement, 15985 Preserve Marketplace #1111, Odessa, FL 33556";
+  "Mortgage Free Movement, 15985 Preserve Marketplace Blvd, Odessa, FL 33556";
 
 export const FROM_EMAIL = Deno.env.get("FROM_EMAIL") || "hello@mortgagefreemovement.com";
 export const FROM_NAME = Deno.env.get("FROM_NAME") || "Mortgage Free Movement";
