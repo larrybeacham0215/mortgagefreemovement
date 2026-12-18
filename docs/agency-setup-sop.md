@@ -155,11 +155,16 @@ problems, or anything outside this SOP to Larry.
   invites accepted, and Stripe activated. Waiting-on-customer time pauses the
   clock. Disclosed in the intake Debra video, intake page, acknowledgment,
   buyer intake-confirmation email, and course agency card/notes.
-- **Automatic customer emails** (agency Edge Function, Brevo): intake received
-  → in progress → awaiting customer → in final review → **ready**. Admin queue
-  status change triggers the matching email; no change = no email.
+- **Automatic customer emails** (agency Edge Function, Brevo): paid →
+  “You're in, [name] — one quick form and we start building your site”;
+  intake received → “Got it, [name] — your form is in and your build is in
+  line”; in progress → “Good news — we're building your site now”; awaiting
+  customer → “Quick pause — we need one thing from you to keep building”;
+  final review → “Almost there — your site is in final testing”; ready →
+  “🎉 Your site is live, [name] — come take a look”. Admin queue status
+  change triggers the matching email; no change = no email.
 - **Ready email:** marking `delivered` in `/agency-admin.html` requires the
-  customer's live https site URL and sends “Your Done For You site is ready”
+  customer's live https site URL and sends the ready email above
   with the live link, delivery explanation, RYU-tracking confirmation, and
   optional handover note. Sent once (`completion_email_sent_at` audit);
   explicit “Resend customer email” tick re-sends. If Brevo fails, admin UI
@@ -173,8 +178,11 @@ student's own site → access function verifies token + paid items and returns
 **6-hour signed URLs** from the student's own private Supabase bucket
 `mfm-products`. Ebook = PDF download. Audiobook = 21 chapter MP3s
 (play in browser or download) + full M4B download. Companion course =
-11 streamed MP4 lessons + 11 worksheet PDFs. Buyers see only paid items;
-student never emails files by hand.
+11 streamed MP4 lessons + 11 worksheet PDFs. Purchased items are unlocked; unpurchased audiobook ($12) /
+companion course ($37) show locked with unlock buttons to Stripe checkout
+tied to the buyer token/email. After payment the buyer returns to the same
+access page unlocked (webhook merges items, nurture never restarts). Never
+serve signed links for unpurchased items. Student never emails files by hand.
 
 Asset copy checklist (Larry master → student bucket, verify name/size/hash):
 `ebook/The-FLIP-Method-*.pdf` (student edition: clean no-QR master + student's
@@ -183,8 +191,8 @@ RYU QR at every chapter end, decode-verified — never Larry's QR edition),
 `course/v2/lesson-01–11.mp4`, `course/v2/worksheets/lesson-01–11-worksheet.pdf`.
 Audio/course masters live in Larry's private `mfm-products` bucket (verified
 2026-12-18); clean no-QR book master is still the blocker — do not substitute
-Larry's QR edition. Test every purchase combination's access page before
-marking delivered.
+Larry's QR edition. Test every purchase combination's access page, including locked
+unlock purchase returning unlocked, before marking delivered.
 
 ## 9. Intake sufficiency audit (2026-12-18)
 
