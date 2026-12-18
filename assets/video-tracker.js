@@ -26,7 +26,7 @@
      video.getAttribute("data-inline-video-id"));
    if(state)inlineStates.push(state);
  });
- // Modal player remains only where a page still provides one (gamified preview).
+ // Modal player remains only where a page still provides one.
  var modalState=makeState(modalVideo,document.getElementById("videoProgressBar"),
    document.getElementById("videoProgressLabel"));
 
@@ -141,7 +141,7 @@
  setTimeout(applyCC,300);
  applyCC();
 
- // Legacy modal triggers (gamified preview only; main page is fully inline).
+ // Legacy modal triggers (main page is fully inline).
  if(modal&&modalVideo&&modalState){
    document.querySelectorAll("[data-video]").forEach(function(a){
      a.addEventListener("click",function(e){
