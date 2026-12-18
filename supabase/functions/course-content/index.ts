@@ -21,7 +21,7 @@ const MODULES = [
    {
     "id": "lesson-orientation-welcome",
     "title": "Welcome — your tour of the training",
-    "point": "Welcome in — I'm Debra, your guide through every lesson. This tour shows you what you are building (a faceless business: position The FLIP Method book as the front door, make conditional front-end product sales, $1,000 per homeowner who qualifies and enrolls with our preferred partner on the back end), how the classroom works (modules and lessons on the left, video and notes on the right, mark each lesson complete and watch your progress bar move, checklist at the end of every module), and what is coming: Orientation (your build decision, how you get paid, your first 7 days, the guarantee, tools, resell rights), Module 1 Foundations, Module 2 Positioning: Position the Book, Stay Faceless, Module 3 Your Accounts, Muse Builds Everything, Test Green, Launch, Module 4 Classifieds First and Faceless Content, Module 5 Partner Placements (written and link only), Module 6 Buyer Capture and Nurture: Day 1 delivery, 30 days of buyer email, then at least twice weekly, closing with your RYU back office walkthrough and the partner community where you meet Larry and can DM him, Module 7 Run the Business, and Module 8 Graduation: Certification and System Audit. Start today: finish Orientation, make your build decision, start your dated activity log, and block your calendar. You are never alone — Larry and Debra are with you every step."
+    "point": "Welcome in — I'm Debra, your guide through every lesson. This tour shows you what you are building (a faceless business: position The FLIP Method book as the front door, make conditional front-end product sales, $1,000 per homeowner who qualifies and enrolls with our preferred partner on the back end), how the classroom works (modules and lessons on the left, video and notes on the right, mark each lesson complete and watch your progress bar move, checklist at the end of every module), and what is coming: Orientation (your build decision, how you get paid, your first 7 days, the guarantee, tools, resell rights), Module 1 Foundations, Module 2 Positioning: Position the Book, Stay Faceless, Module 3 Your Accounts, Muse Builds Everything, Test Green, Launch, Module 4 Classifieds First and Faceless Content, Module 5 Partner Placements (written and link only), Module 6 Buyer Capture and Nurture: Day 1 delivery, 30 days of buyer email, then at least twice weekly, closing with your RYU back office walkthrough and the partner community where you meet Larry and can DM him, Module 7 Run the Business, and Module 8 Graduation: Certification and System Audit. YOUR FINISH LINE: Larry’s actual Certified MPS certificate is shown below this video — yours will look just like it, with your name on it. Final Lesson 8.5 stays locked while you work; complete every lesson above it and that section automatically opens. Then enter your full name exactly as you want it printed and your personalized PDF certificate is emailed to your account email. Picture that email arriving — then keep going, lesson by lesson. Start today: finish Orientation, make your build decision, start your dated activity log, and block your calendar. You are never alone — Larry and Debra are with you every step."
    },
    {
     "id": "lesson-orientation-agency",
@@ -468,6 +468,24 @@ Deno.serve(async (req) => {
     moduleLessons.set(mod.id, ids);
     ids.forEach((id) => lessonModule.set(id, mod.id));
   }
+  const FINAL_LESSON_ID = "lesson-9-5";
+  const FINAL_MODULE_ID = lessonModule.get(FINAL_LESSON_ID) as string;
+  const PRIOR_LESSON_IDS = [...lessonModule.keys()].filter((id) => id !== FINAL_LESSON_ID);
+  const ownerTest = access.source === "owner" || access.status === "test";
+  const completionState = async () => {
+    const [{ data: progressRows }, { data: watchedRows }] = await Promise.all([
+      client.from("course_progress").select("module_id").eq("email", email).in("module_id", [...lessonModule.keys()]),
+      client.from("video_progress").select("video_id").eq("email", email).eq("completed", true).in("video_id", [...lessonModule.keys()]),
+    ]);
+    const done = new Set<string>([
+      ...((progressRows ?? []).map((r: { module_id: string }) => r.module_id)),
+      ...((watchedRows ?? []).map((r: { video_id: string }) => r.video_id)),
+    ]);
+    const priorDone = PRIOR_LESSON_IDS.filter((id) => done.has(id)).length;
+    return { done, priorDone, priorTotal: PRIOR_LESSON_IDS.length,
+      remaining: PRIOR_LESSON_IDS.length - priorDone,
+      finalUnlocked: ownerTest || priorDone >= PRIOR_LESSON_IDS.length };
+  };
   const nowIso = () => new Date().toISOString();
   const markRows = async (ids: string[]) => {
     if (!ids.length) return;
@@ -495,6 +513,7 @@ Deno.serve(async (req) => {
   // as "gate-<id>" rows. Muse never checks these; the student does.
   const GATE_IDS = new Set<string>(["gate-site-pages", "gate-site-domain", "gate-site-identity", "gate-optin-form", "gate-optin-unsubscribe", "gate-chat-works", "gate-checkout-book", "gate-checkout-audio", "gate-checkout-course", "gate-checkout-all", "gate-pay-decline", "gate-pay-duplicate", "gate-pay-refund", "gate-delivery-exact", "gate-delivery-qr", "gate-delivery-access", "gate-email-inbox", "gate-email-nurture", "gate-email-links", "gate-partner-tracking", "gate-security", "gate-live-purchase"]);
   let reject: string | null = null;
+  let rejectCode: string | null = null;
 
   if (req.method === "POST") {
     let certBody: Record<string, unknown> = {};
@@ -514,7 +533,6 @@ Deno.serve(async (req) => {
         ...((watchedRows ?? []).map((r: { video_id: string }) => r.video_id)),
       ]);
       const missing = requiredIds.filter((id) => !done.has(id));
-      const ownerTest = access.source === "owner" || access.status === "test";
       if (missing.length && !ownerTest) {
         return json({
           ok: false, code: "course_incomplete",
@@ -582,7 +600,12 @@ Deno.serve(async (req) => {
     try { body = await req.json(); } catch { /* fall through to read */ }
     const moduleId = clean(body.module_id, 40);
     const lessonId = clean(body.lesson_id, 40);
-    if (body.action === "complete_lesson" && lessonModule.has(lessonId)) {
+    const gate = await completionState();
+    if (!gate.finalUnlocked && ((body.action === "complete_lesson" && lessonId === FINAL_LESSON_ID) ||
+        (body.action === "complete" && moduleId === FINAL_MODULE_ID))) {
+      rejectCode = "final_lesson_locked";
+      reject = `Keep going — Lesson 8.5 is locked until you complete everything above it. You have ${gate.priorDone} of ${gate.priorTotal} lessons complete; finish the remaining ${gate.remaining} and that section will automatically open.`;
+    } else if (body.action === "complete_lesson" && lessonModule.has(lessonId)) {
       if (!(await watchedComplete([lessonId]))) {
         reject = "Watch the lesson video in full before marking it complete.";
       } else {
@@ -616,9 +639,10 @@ Deno.serve(async (req) => {
   // fully watched count as complete, even if finished before this shipped.
   const { data: watched } = await client.from("video_progress")
     .select("video_id").eq("email", email).eq("completed", true).like("video_id", "lesson-%");
+  const gateBeforeRetro = await completionState();
   const watchedIds = (watched ?? [])
     .map((r: { video_id: string }) => r.video_id)
-    .filter((id: string) => lessonModule.has(id));
+    .filter((id: string) => lessonModule.has(id) && (gateBeforeRetro.finalUnlocked || id !== FINAL_LESSON_ID));
   if (watchedIds.length) {
     await markRows(watchedIds);
     for (const modId of new Set(watchedIds.map((id) => lessonModule.get(id) as string))) {
@@ -631,13 +655,25 @@ Deno.serve(async (req) => {
 
   const { data: progress } = await client.from("course_progress").select("module_id, completed_at").eq("email", email);
   const doneIds = (progress ?? []).map((p: { module_id: string }) => p.module_id);
+  const gate = await completionState();
+  const visibleModules = gate.finalUnlocked ? MODULES : (MODULES as { id: string; title: string; lessons: { id?: string; title: string; point: string }[]; checklist?: string[] }[]).map((mod) => ({
+    ...mod,
+    lessons: mod.lessons.map((lesson) => lessonIdOf(lesson) === FINAL_LESSON_ID ? {
+      ...lesson, locked: true,
+      point: `🔒 Keep going — this final section is locked until you complete everything above it. You have ${gate.priorDone} of ${gate.priorTotal} lessons complete. Finish the remaining ${gate.remaining} lesson${gate.remaining === 1 ? "" : "s"} and Lesson 8.5 will automatically open so you can claim your personalized Certified MPS certificate by email.`,
+    } : lesson),
+  }));
   return json({
-    ok: !reject, ...(reject ? { error: reject } : {}),
+    ok: !reject, ...(reject ? { error: reject, code: rejectCode || undefined } : {}),
     email, access_status: access.status,
     course: "Remote MPS Certification Training + Launch Kit",
-    modules: MODULES,
-    completed: doneIds.filter((id: string) => moduleLessons.has(id)),
-    completed_lessons: doneIds.filter((id: string) => lessonModule.has(id)),
+    modules: visibleModules,
+    final_lesson_id: FINAL_LESSON_ID,
+    final_lesson_locked: !gate.finalUnlocked,
+    final_lesson_owner_bypass: ownerTest && gate.priorDone < gate.priorTotal,
+    final_unlock: { completed_prior: gate.priorDone, total_prior: gate.priorTotal, remaining: gate.remaining },
+    completed: doneIds.filter((id: string) => moduleLessons.has(id) && (gate.finalUnlocked || id !== FINAL_MODULE_ID)),
+    completed_lessons: doneIds.filter((id: string) => lessonModule.has(id) && (gate.finalUnlocked || id !== FINAL_LESSON_ID)),
     gate_checked: doneIds.filter((id: string) => GATE_IDS.has(id)).map((id: string) => id.slice(5)),
   }, reject ? 409 : 200, origin);
 });

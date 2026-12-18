@@ -12,7 +12,9 @@ import { clean, cors, db, json, UA } from "../_shared/http.ts";
 // True lesson durations (seconds), probed from the hosted files. The
 // client-supplied duration is ignored for these so percent/completion
 // cannot be inflated by claiming a shorter video.
-const LESSON_DURATIONS: Record<string, number> = {"step-one": 578.4, "step-two": 1647.2, "lesson-0-2": 280.6, "lesson-0-3": 54.0, "lesson-0-4": 70.7, "lesson-0-5": 50.8, "lesson-0-6": 58.0, "lesson-0-7": 64.3, "lesson-0-8": 106.8, "lesson-1-1": 106.6, "lesson-1-2": 67.7, "lesson-1-3": 80.3, "lesson-1-4": 70.5, "lesson-1-5": 57.2, "lesson-2-1": 106.6, "lesson-2-2": 60.0, "lesson-2-3": 58.5, "lesson-2-4": 54.9, "lesson-3-1": 60.7, "lesson-3-ryu": 115.8, "lesson-3-10": 91.3, "lesson-3-13": 97.3, "lesson-3-14": 128.2, "lesson-3-2": 90.5, "lesson-3-muse-intro": 187.0, "lesson-3-3": 130.3, "lesson-3-4": 121.6, "lesson-3-5": 285.8, "lesson-3-email": 166.0, "lesson-3-7": 96.8, "lesson-3-8": 89.7, "lesson-3-9": 70.2, "lesson-4-1": 141.2, "lesson-4-2": 199.3, "lesson-4-3": 108.3, "lesson-4-4": 193.8, "lesson-4-5": 67.7, "lesson-4-6": 59.2, "lesson-4-7": 146.1, "lesson-4-8": 117.7, "lesson-5-1": 102.9, "lesson-5-2": 87.4, "lesson-5-3": 71.3, "lesson-5-4": 89.3, "lesson-5-5": 150.2, "lesson-6-1": 118.7, "lesson-6-2": 97.8, "lesson-6-3": 107.6, "lesson-6-4": 102.1, "lesson-6-5": 101.7, "lesson-6-6": 112.2, "lesson-8-1": 123.8, "lesson-8-4": 122.2, "lesson-8-5": 120.5, "lesson-9-1": 96.2, "lesson-9-2": 64.2, "lesson-9-3": 42.8, "lesson-9-4": 114.0, "lesson-9-5": 115.7, "lesson-orientation-agency": 410.2, "lesson-orientation-ryu": 337.1, "lesson-orientation-welcome": 416.9, "lesson-6-7": 118.0};
+const LESSON_DURATIONS: Record<string, number> = {"step-one": 578.4, "step-two": 1647.2, "lesson-0-2": 280.6, "lesson-0-3": 54.0, "lesson-0-4": 70.7, "lesson-0-5": 50.8, "lesson-0-6": 58.0, "lesson-0-7": 64.3, "lesson-0-8": 106.8, "lesson-1-1": 106.6, "lesson-1-2": 67.7, "lesson-1-3": 80.3, "lesson-1-4": 70.5, "lesson-1-5": 57.2, "lesson-2-1": 106.6, "lesson-2-2": 60.0, "lesson-2-3": 58.5, "lesson-2-4": 54.9, "lesson-3-1": 60.7, "lesson-3-ryu": 115.8, "lesson-3-10": 91.3, "lesson-3-13": 97.3, "lesson-3-14": 128.2, "lesson-3-2": 90.5, "lesson-3-muse-intro": 187.0, "lesson-3-3": 130.3, "lesson-3-4": 121.6, "lesson-3-5": 285.8, "lesson-3-email": 166.0, "lesson-3-7": 96.8, "lesson-3-8": 89.7, "lesson-3-9": 70.2, "lesson-4-1": 141.2, "lesson-4-2": 199.3, "lesson-4-3": 108.3, "lesson-4-4": 193.8, "lesson-4-5": 67.7, "lesson-4-6": 59.2, "lesson-4-7": 146.1, "lesson-4-8": 117.7, "lesson-5-1": 102.9, "lesson-5-2": 87.4, "lesson-5-3": 71.3, "lesson-5-4": 89.3, "lesson-5-5": 150.2, "lesson-6-1": 118.7, "lesson-6-2": 97.8, "lesson-6-3": 107.6, "lesson-6-4": 102.1, "lesson-6-5": 101.7, "lesson-6-6": 112.2, "lesson-8-1": 123.8, "lesson-8-4": 122.2, "lesson-8-5": 120.5, "lesson-9-1": 96.2, "lesson-9-2": 64.2, "lesson-9-3": 42.8, "lesson-9-4": 114.0, "lesson-9-5": 133.4, "lesson-orientation-agency": 410.2, "lesson-orientation-ryu": 337.1, "lesson-orientation-welcome": 440.1, "lesson-6-7": 118.0};
+const FINAL_LESSON_ID = "lesson-9-5";
+const PRIOR_LESSON_IDS = ["lesson-orientation-welcome", "lesson-orientation-agency", "lesson-0-2", "lesson-orientation-ryu", "lesson-0-3", "lesson-0-4", "lesson-0-5", "lesson-0-6", "lesson-0-7", "lesson-0-8", "lesson-1-1", "lesson-1-2", "lesson-1-3", "lesson-1-4", "lesson-1-5", "lesson-2-1", "lesson-2-2", "lesson-2-3", "lesson-2-4", "lesson-3-1", "lesson-3-2", "lesson-3-muse-intro", "lesson-3-3", "lesson-3-5", "lesson-3-email", "lesson-3-7", "lesson-3-8", "lesson-3-9", "lesson-3-10", "lesson-3-ryu", "lesson-3-4", "lesson-3-13", "lesson-3-14", "lesson-4-1", "lesson-4-7", "lesson-4-2", "lesson-4-8", "lesson-4-3", "lesson-4-4", "lesson-4-5", "lesson-4-6", "lesson-5-1", "lesson-5-2", "lesson-5-3", "lesson-5-4", "lesson-5-5", "lesson-6-1", "lesson-6-2", "lesson-6-3", "lesson-6-4", "lesson-6-5", "lesson-6-6", "lesson-6-7", "lesson-8-1", "lesson-8-4", "lesson-8-5", "lesson-9-1", "lesson-9-2", "lesson-9-3", "lesson-9-4"];
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
@@ -44,9 +46,30 @@ Deno.serve(async (req) => {
   }
   if (!visitor) return json({ ok: false }, 400, origin);
 
+  const client = db();
+  if (videoId === FINAL_LESSON_ID) {
+    const { data: access } = await client.from("course_access").select("status, source").eq("email", email).maybeSingle();
+    const ownerTest = access?.source === "owner" || access?.status === "test";
+    if (!ownerTest) {
+      const [{ data: progressRows }, { data: watchedRows }] = await Promise.all([
+        client.from("course_progress").select("module_id").eq("email", email).in("module_id", PRIOR_LESSON_IDS),
+        client.from("video_progress").select("video_id").eq("email", email).eq("completed", true).in("video_id", PRIOR_LESSON_IDS),
+      ]);
+      const done = new Set<string>([
+        ...((progressRows ?? []).map((r: { module_id: string }) => r.module_id)),
+        ...((watchedRows ?? []).map((r: { video_id: string }) => r.video_id)),
+      ]);
+      const priorDone = PRIOR_LESSON_IDS.filter((id) => done.has(id)).length;
+      if (priorDone < PRIOR_LESSON_IDS.length) {
+        const remaining = PRIOR_LESSON_IDS.length - priorDone;
+        const message = `Keep going — Lesson 8.5 is locked until you complete everything above it. You have ${priorDone} of ${PRIOR_LESSON_IDS.length} lessons complete; finish the remaining ${remaining} and that section will automatically open.`;
+        if (action === "status") return json({ ok: true, locked: true, code: "final_lesson_locked", error: message, percent: 0, max_contiguous_seconds: 0, completed: false, watched_seconds: 0, completed_prior: priorDone, total_prior: PRIOR_LESSON_IDS.length, remaining }, 200, origin);
+        return json({ ok: false, locked: true, code: "final_lesson_locked", error: message, completed_prior: priorDone, total_prior: PRIOR_LESSON_IDS.length, remaining }, 403, origin);
+      }
+    }
+  }
   const duration = Math.max(0, Number(b.duration || b.duration_seconds) || 0);
   const position = Math.max(0, Number(b.position) || 0);
-  const client = db();
   const { data: row } = await client.from("video_progress").select("*")
     .eq("visitor_id", visitor).eq("video_id", videoId).maybeSingle();
   const dur = LESSON_DURATIONS[videoId] || duration || Number(row?.duration_seconds) || 0;
