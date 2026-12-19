@@ -474,7 +474,7 @@ const QA_BANK: QA[] = [
   id: 56,
   patterns: [/certificate/i, /certified/i, /certification/i],
   replies: [
-   "The training is Remote MPS Certification Training + Launch Kit — you work through Orientation + Modules 1–9 with completion checklists as you go, and the final module covers your completion record, which is also what you'd use for the guarantee documentation.",
+   "The training is Remote MPS Certification Training + Launch Kit — you work through Orientation + Modules 1–8 with completion checklists as you go, and the final module covers your completion record, which is also what you'd use for the guarantee documentation.",
    "Your role after training is educator/connector — no license is required for that role, and the training covers the boundaries clearly."
   ],
   noFollow: false
@@ -492,7 +492,7 @@ const QA_BANK: QA[] = [
   id: 0,
   patterns: [/what do i get/i, /what'?s included/i, /what is included/i, /whats included/i, /^\s*included\s*\??\s*$/i, /course include/i, /\bmodules\b/i, /training include/i, /what (do i|will i) learn/i],
   replies: [
-   "You get Remote MPS Certification Training + Launch Kit: Orientation + Modules 1–9, and we show you how to set all of this up in your training — we charge no setup fee and you build in accounts you own (third-party costs may apply) — plus positioning guides, checklists, and community support.",
+   "You get Remote MPS Certification Training + Launch Kit: Orientation + Modules 1–8, and we show you how to set all of this up in your training — we charge no setup fee and you build in accounts you own (third-party costs may apply) — plus positioning guides, checklists, and community support.",
    "One-time $100, with the conditional guarantee I can walk you through."
   ],
   noFollow: false
@@ -871,7 +871,6 @@ const MODULES: Record<string, string> = {
   "6": "Module 6 — Capture and nurture: the follow-up machine, including the email sequence.",
   "7": "Module 7 — Your RYU Partner Back Office (Trackdesk): Dashboard, Affiliates, Offers, Reports, Tools, Marketplace, Integrations, Walkthrough Steps 1–2, and Settings — including which sections are unused.",
   "8": "Module 8 — The operating system: numbers and weekly rhythm, including tracking sales and enrollments.",
-  "9": "Module 9 — Completion: checklist, certification steps, and documenting your 90 days of activity for the guarantee.",
 };
 
 function memberGreeting(pageKind: string, conv: any): Out {
@@ -1005,7 +1004,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.openCourse, MB.module0, MB.stillLocked]);
   }
   if (has("open my course", "open course", "course link", "where is the course", "where's the course", "link to the course", "go to course")) {
-    return home(["Your course lives here: " + COURSE + " — sign in with your checkout email and password, work Orientation + Modules 1–9 in order, and check off each module as you complete it."],
+    return home(["Your course lives here: " + COURSE + " — sign in with your checkout email and password, work Orientation + Modules 1–8 in order, and check off each module as you complete it."],
       [MB.openCourse, MB.module0]);
   }
   if (has("module 0", "orientation", "where do i start", "where to start", "first lesson", "lesson 1", "get started", "start training", "begin")) {
@@ -1019,7 +1018,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
       [MB.openCourse, MB.module0, MB.tech]);
   }
   if (has("progress", "next step", "checklist", "certificate", "certification", "completed", "completion", "how far", "track", "document", "90 days", "guarantee claim")) {
-    return home(["Your progress lives in the course: work Orientation + Modules 1–9 in order and check off each module/lesson as you complete it — that completion record is your proof of finishing.",
+    return home(["Your progress lives in the course: work Orientation + Modules 1–8 in order and check off each module/lesson as you complete it — that completion record is your proof of finishing.",
       "For the guarantee, keep documenting your activity as you go: complete all modules and the completion checklist, apply the training for 90 days with a documented activity log, and if you've earned no income from it, you may request your $100 back within 90 days of completing the course. Email hello@mortgagefreemovement.com with your documentation to claim.",
       "Next step right now: finish the module you're on, check it off, and move to the next. Want me to point you to a specific module?"],
       [MB.openCourse, MB.module0]);
@@ -1029,7 +1028,7 @@ function flowMember(msg: string, conv: any, pageKind: string): Out {
     return home([MODULES[modMatch[1]], "Open your course and pick it up right there — and ask me anything as you work through it."], [MB.openCourse]);
   }
   if (has("what's in the course", "whats in the course", "curriculum", "modules", "what will i learn", "course content", "lessons")) {
-    return home(["Here's your map: Orientation · 1 foundations · 2 positioning · 3 build your site & Launch Kit · 4–5 lead generation · 6 capture & nurture · 7 conversations & handoff · 8 numbers & weekly rhythm · 9 completion & certification.",
+    return home(["Here's your map: Orientation · 1 foundations · 2 positioning · 3 build your site & Launch Kit · 4–5 lead generation · 6 capture & nurture · 7 run the business · 8 graduation, certification & system audit.",
       "Work them in order and check each off. Which module are you on?"], [MB.openCourse, MB.progress]);
   }
   if (has("tech help", "not working", "won't play", "wont play", "video", "blank page", "error", "broken", "glitch", "stuck", "confused", "don't understand", "dont understand")) {
