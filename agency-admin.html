@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
 (function(){
  var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
  var statusEl=document.getElementById('status');
- var STATUSES=['paid_awaiting_intake','intake_submitted','in_progress','awaiting_customer','in_review','delivered','cancelled'];
+ var STATUSES=['paid_awaiting_intake','awaiting_accounts','intake_submitted','ready_to_build','in_progress','awaiting_customer','in_review','delivered','cancelled'];
  function show(m,k){statusEl.style.display='block';statusEl.className='status '+(k||'');statusEl.textContent=m;}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function session(){return window.MFMAuth.session();}

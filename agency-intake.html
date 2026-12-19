@@ -2,41 +2,75 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Thank You — Agency Setup Intake | Mortgage Free Movement</title>
+<title>Thank You: Your Done-For-You Setup | Mortgage Free Movement</title>
 <meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.55}
 .top{background:#0d1b2e;border-bottom:3px solid #f5a300;padding:14px 20px}.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase}.top span{color:#f5a300}
-.wrap{max-width:860px;margin:0 auto;padding:32px 18px 56px}.card{background:#fff;border-radius:16px;padding:30px clamp(20px,4vw,40px);box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:20px}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.12;margin:0 0 10px}h2{font-size:20px;margin:30px 0 4px;padding-top:22px;border-top:2px solid #eef3fa}h2:first-of-type{border:0;padding-top:0}
+.wrap{max-width:820px;margin:0 auto;padding:24px 14px 56px}.card{background:#fff;border-radius:16px;padding:26px clamp(16px,4vw,38px);box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:20px}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.12;margin:0 0 10px}h2{font-size:21px;margin:8px 0 6px}h3{font-size:18px;margin:0}
 .sub{color:#43566e}.fine{font-size:13px;color:#5a6b7f}.gold{color:#b97a00;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}label .opt{font-weight:400;color:#5a6b7f}
-input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd6e2;border-radius:8px;font:inherit;background:#fff}
-textarea{min-height:84px}.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:14px 0}.check input{width:auto;margin-top:4px;transform:scale(1.25)}
-button{background:#f5a300;color:#1a1200;border:0;border-radius:10px;padding:15px 26px;font:inherit;font-weight:800;cursor:pointer;font-size:17px}
-button.secondary{background:#eef3fa;color:#0d1b2e}button:disabled{opacity:.5;cursor:default}
-.status{display:none;margin:18px 0;padding:14px 16px;border-radius:10px;background:#eef3fa}.status.err{background:#fdecec;color:#8a1f1f}.status.ok{background:#e7f4ec;color:#14532d}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}label .opt{font-weight:400;color:#5a6b7f}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd6e2;border-radius:8px;font:inherit;background:#fff;font-size:16px}
+textarea{min-height:84px}.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:12px 0}.check input{width:auto;margin-top:4px;transform:scale(1.25);flex:none}
+button,.btn{background:#f5a300;color:#1a1200;border:0;border-radius:10px;padding:15px 24px;font:inherit;font-weight:800;cursor:pointer;font-size:17px;text-decoration:none;display:inline-block;text-align:center}
+button.secondary,.btn.secondary{background:#eef3fa;color:#0d1b2e}button.small{padding:9px 14px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}.full{width:100%}
+.status{display:none;margin:16px 0;padding:14px 16px;border-radius:10px;background:#eef3fa}.status.err{background:#fdecec;color:#8a1f1f}.status.ok{background:#e7f4ec;color:#14532d}
 .hidden{display:none!important}.pill{display:inline-block;background:#fff3d6;color:#7a5200;border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px}
-.warn{background:#fff8e6;border:1px solid #f5a300;border-radius:12px;padding:16px 18px;margin:18px 0}
-.video{margin:22px 0}.video video{width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:14px;display:block}
-.ryu{background:#fff1f1;border:2px solid #c0392b;border-radius:12px;padding:16px 18px;margin:18px 0}.ryu strong{color:#8a1f1f}
-.timeline{background:#eef6ff;border:1px solid #9db9dd;border-radius:12px;padding:16px 18px;margin:18px 0}
+.warn{background:#fff8e6;border:1px solid #f5a300;border-radius:12px;padding:14px 16px;margin:16px 0}
+.video{margin:18px 0}.video video,.walk video{width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:14px;display:block}
+.ryu{background:#fff1f1;border:2px solid #c0392b;border-radius:12px;padding:14px 16px;margin:16px 0}.ryu strong.crit{color:#8a1f1f}
+.timeline{background:#eef6ff;border:1px solid #9db9dd;border-radius:12px;padding:14px 16px;margin:16px 0}
+.steps{display:flex;gap:6px;margin:18px 0 6px;padding:0;list-style:none}
+.steps li{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:#5a6b7f;position:relative;padding-top:34px;line-height:1.25}
+.steps li .n{position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#e3e9f2;color:#43566e;display:flex;align-items:center;justify-content:center;font-weight:800;z-index:1}
+.steps li:before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:#e3e9f2}
+.steps li:first-child:before{left:50%}.steps li:last-child:before{right:50%}
+.steps li.active{color:#0d1b2e}.steps li.active .n{background:#f5a300;color:#1a1200}
+.steps li.done .n{background:#1f8a4c;color:#fff}.steps li.done:before,.steps li.active:before{background:#1f8a4c}
+.saved{font-size:13px;color:#1f8a4c;font-weight:700;min-height:18px}
+details.opt-block,details.walk{border:1px solid #dde5ef;border-radius:10px;padding:10px 14px;margin:14px 0;background:#f8fafd}
+details summary{cursor:pointer;font-weight:700;color:#0d1b2e}
+details.walk summary{color:#b97a00}
+.acct{border:2px solid #e3e9f2;border-radius:14px;padding:16px;margin:16px 0;background:#fff}
+.acct.ready{border-color:#1f8a4c;background:#f4fbf6}
+.acct-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.acct-head .num{width:34px;height:34px;border-radius:50%;background:#0d1b2e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.acct.ready .acct-head .num{background:#1f8a4c}
+.acct-head .what{font-size:13.5px;color:#5a6b7f;width:100%;margin-left:46px;margin-top:-8px}
+.acct .btn{margin:12px 0 4px}
+ol.invite{padding-left:22px;margin:8px 0}ol.invite li{margin:6px 0}
+.copybox{display:inline-flex;align-items:center;gap:8px;background:#0d1b2e;color:#fff;border-radius:8px;padding:4px 6px 4px 10px;font-weight:700;margin:2px 0}
+.copybox button{padding:5px 10px;font-size:13px;border-radius:6px}
+.prog{margin:10px 0 4px}.prog .bar{height:12px;background:#e3e9f2;border-radius:99px;overflow:hidden}.prog .bar span{display:block;height:100%;width:0;background:#1f8a4c;transition:width .3s}
+.prog .lbl{font-weight:800;margin-bottom:6px}
+.celebrate{background:#e7f4ec;border:2px solid #1f8a4c;border-radius:14px;padding:20px;margin:16px 0}
+.missing{background:#fff8e6;border:1px solid #f5a300;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}
+.editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#eef3fa;border-radius:10px;padding:10px 14px;margin:0 0 14px}
 footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
 </style></head>
 <body>
 <div class="top"><b>Mortgage Free <span>Movement</span></b></div>
 <div class="wrap">
  <div class="card">
-  <span class="pill" id="order-pill">Done For You Agency Setup</span>
-  <h1 id="headline">Thank you — you're in! 🎉</h1>
-  <p class="sub" id="intro">Your agency setup is paid. We copy Larry’s proven Mortgage Free Movement book-site setup exactly onto <strong>your own structure</strong> — your GitHub, Supabase, Brevo, Stripe, and domain/address — and edit only your details. No custom redesign, and <strong>not a subdomain of Larry’s site</strong>: your business stands on its own accounts, independent of Larry’s. Complete this short form once and your order enters our queue.</p>
-  <div class="video">
+  <span class="pill" id="order-pill">Done-For-You Agency Setup</span>
+  <h1 id="headline">Thank you, you're in! 🎉</h1>
+  <p class="sub" id="intro">Two short steps and we start building. <strong>Step 1:</strong> your details (about 60 seconds). <strong>Step 2:</strong> a 4-account checklist you can save as you go. We copy Larry's proven Mortgage Free Movement book-site setup exactly onto <strong>your own accounts</strong> (your GitHub, Supabase, Brevo, Stripe, and domain or free address) and edit only your details.</p>
+
+  <ol class="steps" id="steps" aria-label="Setup progress">
+   <li id="st-1"><span class="n">1</span>Step 1<br>Your details (60 sec)</li>
+   <li id="st-2"><span class="n">2</span>Step 2<br>4-account checklist</li>
+   <li id="st-3"><span class="n">3</span>Build starts</li>
+  </ol>
+
+  <div class="video" id="welcome-video">
    <video controls playsinline preload="metadata" poster="/assets/debra-avatar.webp" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/agency-intake-debra1.mp4"></video>
-   <p class="fine" style="margin:8px 2px 0">▶ Watch Debra first (about 3½ minutes): exactly what we need from you, why your RYU link is critical, how your buyers receive their purchase, and the timeline.</p>
+   <p class="fine" style="margin:8px 2px 0">▶ Watch Debra first (about 3½ minutes): why your RYU link is critical, how your buyers receive their purchase, and the timeline. <em>Note:</em> Debra mentions one long form. This page now splits it into 2 easy steps, and Step 2 shows the invite steps right on each card, so there is nothing to wait for.</p>
   </div>
-  <div class="timeline"><strong>Timeline:</strong> once your intake, account invites, verified RYU link, and Stripe activation are all complete, please allow <strong>up to 2 business days</strong> for us to complete your order. <strong>You will receive an email when your site is ready</strong>, with your live link and next steps.</div>
-  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We will email you the exact invite/collaborator steps for GitHub, Supabase, Brevo, Stripe, and DNS if you use your own domain — access is by invite/delegate only, never by sharing a login, and you can remove it any time.</div>
+  <div class="timeline"><strong>Timeline:</strong> once all 4 accounts are created and our build team is invited, your RYU link is verified, and Stripe is activated, please allow <strong>up to 2 business days</strong>. <strong>You will receive an email when your site is ready.</strong></div>
+  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We only ever get in by invite, and you can remove our access any time.</div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 
   <form id="signin-form" class="hidden">
@@ -46,93 +80,178 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <div><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div>
     <div><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password" required></div>
    </div>
-   <p style="margin-top:20px"><button type="submit">Sign in &amp; open my intake form</button></p>
+   <p style="margin-top:20px"><button type="submit">Sign in &amp; open my setup</button></p>
    <p class="fine">Never saved a password, or it is not accepted? Enter your course email above and tap <button type="button" id="forgot" style="background:none;color:#b97a00;padding:0;font-size:inherit;text-decoration:underline">Forgot password</button>. We will email a fresh Mortgage Free Movement link; save the new password and you will be returned here.</p>
   </form>
 
   <div id="not-purchased" class="hidden">
    <h2>One step first</h2>
-   <p class="sub">We could not find a paid agency-setup order for this account yet. The intake form opens right after purchase — head to Orientation, Lesson 2 in your course and use the checkout button below the video.</p>
+   <p class="sub">We could not find a paid Done-For-You order for this account yet. This page opens right after purchase. Head to Orientation, Lesson 2 in your course and use the checkout button below the video.</p>
    <p><a href="/course/"><button type="button">Open my course</button></a></p>
   </div>
 
-  <form id="intake-form" class="hidden" novalidate>
-   <div class="warn"><strong>Client-owned clone:</strong> an exact copy of Larry’s site, offers, prices, emails, delivery, and Debra chat, installed on your own GitHub/Supabase/Brevo/Stripe and your domain or your free GitHub Pages address, edited with your details and RYU appointment link. It is not hosted under Larry’s domain and does not depend on Larry’s accounts staying up. No custom colors, copy, pricing, or features in this $67 setup.</div>
-
-   <h2>1 · Details we edit into your copy</h2>
+  <!-- STEP 1 -->
+  <form id="step1-form" class="hidden" novalidate>
+   <h2>Step 1: Lock in your build (about 60 seconds)</h2>
+   <p class="sub">Just the details you already know today. You can edit them later.</p>
    <div class="grid">
-    <div><label>Full name *</label><input name="full_name" required autocomplete="name"></div>
-    <div><label>Business name shown on site/legal pages <span class="opt">(optional — leave blank to use your full name)</span></label><input name="business_name"></div>
-    <div><label>Legal entity name <span class="opt">(if different)</span></label><input name="legal_name"></div>
-    <div><label>Contact email *</label><input name="contact_email" type="email" required autocomplete="email"></div>
-    <div><label>Phone *</label><input name="phone" type="tel" required autocomplete="tel"></div>
-    <div><label>Support email shown to buyers *</label><input name="support_email" type="email" required></div>
+    <div><label for="f-full_name">Full name *</label><input id="f-full_name" name="full_name" required autocomplete="name"></div>
+    <div><label for="f-business_name">Business or legal name <span class="opt">(optional, leave blank to use your full name)</span></label><input id="f-business_name" name="business_name" autocomplete="organization"></div>
+    <div><label for="f-contact_email">Contact email *</label><input id="f-contact_email" name="contact_email" type="email" required autocomplete="email"></div>
+    <div><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
    </div>
-   <div class="grid">
-    <div><label>Existing inbox support email forwards to *</label><input name="forwarding_destination" type="email" required placeholder="The inbox you already check"></div>
-    <div><label>Does your domain already receive email? *</label><select name="existing_domain_email" required>
-      <option value="">Choose…</option><option value="no">No email on this domain yet</option>
-      <option value="yes">Yes — preserve my existing email/MX records</option>
-      <option value="unsure">Not sure — check before changing DNS</option>
-      <option value="free_github">Using free GitHub address for now</option></select></div>
+   <label for="f-postal_address">Business mailing address for your footer and legal pages *</label>
+   <input id="f-postal_address" name="postal_address" required autocomplete="street-address" placeholder="Street, city, state, ZIP (a business mailbox is fine)">
+
+   <div class="ryu">
+    <label for="f-ryu" style="margin-top:0"><strong class="crit">⚠ Your RYU homeowner link *</strong> (this is how homeowners track back to you)</label>
+    <input id="f-ryu" name="ryu_appointment_link" type="url" required placeholder="https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=...&amp;sourceId=...">
+    <p class="fine" style="margin:8px 0">Paste the <strong>exact homeowner link from your own RYU partner account</strong>. Do not shorten it, retype it, or remove anything after the "?". We place this exact link behind the QR code in your finished book and throughout your site, checkout, thank-you page, and buyer emails.</p>
+    <p style="margin:10px 0 4px"><button type="button" class="secondary" id="test-ryu">Test my RYU link ↗</button> <span class="fine" id="ryu-test-note">Opens your link in a new tab. Confirm your payoff-strategy page loads.</span></p>
+    <label class="check" style="margin-bottom:4px"><input type="checkbox" name="acknowledge_ryu_link_tested" value="yes" required> I tested this exact link, my payoff-strategy page opened, and the tracking after the "?" is still attached. *</label>
+    <details class="walk"><summary>Watch: how to find and copy your RYU homeowner link (about 2 min)</summary>
+     <video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-ryu-simple1.mp4"></video>
+     <p class="fine">Inside your RYU partner account, find your personal homeowner link and copy it exactly as shown. Not an RYU partner yet? Join free through Larry's partner link in your course (Module 3, Partner step), then come back here.</p>
+    </details>
    </div>
-   <label>Business mailing address for footer / privacy &amp; terms *</label>
-   <input name="postal_address" required placeholder="Street, city, state, ZIP (a business mailbox is fine)">
 
-   <h2>2 · Domain and RYU link</h2>
-   <div class="grid">
-    <div><label>Domain choice *</label><select name="domain_status" required>
-      <option value="">Choose…</option>
-      <option value="own_domain">I own a domain — I will grant DNS/delegate access</option>
-      <option value="free_github">Use the free GitHub Pages address for now</option>
-      <option value="register_domain">I will register a domain in my name</option></select></div>
-    <div><label>Domain <span class="opt">(required unless free GitHub address)</span></label><input name="domain" placeholder="e.g. yournamebooks.com"></div>
-    <div><label>Registrar / DNS host <span class="opt">(GoDaddy, Cloudflare…)</span></label><input name="registrar"></div>
-    <div><label>Your RYU homeowner link * — critical</label><input name="ryu_appointment_link" type="url" required placeholder="https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=…&amp;sourceId=…"></div>
+   <label for="f-domain_status">Where should your site live? *</label>
+   <select id="f-domain_status" name="domain_status" required>
+    <option value="">Choose...</option>
+    <option value="free_github">Start on the free GitHub Pages address</option>
+    <option value="own_domain">I own a domain</option>
+    <option value="register_domain">I will buy a domain</option>
+   </select>
+   <p class="fine" id="domain-note" style="margin:6px 0 0"></p>
+
+   <div id="domain-fields" class="hidden">
+    <div class="grid">
+     <div><label for="f-domain">Domain name *</label><input id="f-domain" name="domain" placeholder="yournamebooks.com"></div>
+     <div><label for="f-registrar">Where you bought it <span class="opt">(GoDaddy, Porkbun, Cloudflare...)</span></label><input id="f-registrar" name="registrar"></div>
+     <div><label for="f-support_email">Support email shown to buyers</label><input id="f-support_email" name="support_email" type="email" placeholder="Defaults to your contact email"></div>
+     <div><label for="f-forwarding">Inbox that support email forwards to</label><input id="f-forwarding" name="forwarding_destination" type="email" placeholder="Defaults to your contact email"></div>
+    </div>
+    <label for="f-existing">Does your domain already receive email?</label>
+    <select id="f-existing" name="existing_domain_email">
+     <option value="">Choose...</option>
+     <option value="no">No email on this domain yet</option>
+     <option value="yes">Yes, keep my existing email working</option>
+     <option value="unsure">Not sure, please check before changing anything</option>
+    </select>
+    <p class="fine">We never change your domain settings without your approval.</p>
    </div>
-   <div class="ryu"><strong>⚠ Your RYU link is critical — this is how homeowners track back to you.</strong>
-   Paste the <strong>exact homeowner link from your own RYU partner account</strong> (the payoff-strategy link). Do not shorten it, retype it, or remove anything after the “?” — that tracking credits enrollments to you. We place this exact link behind the QR code in your finished book and throughout your site, checkout, thank-you page, and buyer emails. If this link is wrong, your tracking is wrong.
-   <p style="margin:12px 0 4px"><button type="button" class="secondary" id="test-ryu">Test my RYU link ↗</button> <span class="fine" id="ryu-test-note">Opens your link in a new tab — confirm your payoff-strategy page loads.</span></p>
-   <label class="check" style="margin-bottom:2px"><input type="checkbox" name="acknowledge_ryu_link_tested" value="yes" required> I tested this exact link, my payoff-strategy page opened, and the tracking after the “?” is still attached. *</label></div>
-   <p class="fine">Free option: your clone can launch on the free <strong>username.github.io</strong> address inside <strong>your own GitHub account</strong> — still your structure, never a subdomain of Larry’s. You do not own the github.io address and buyer email cannot be authenticated to it, so your own domain is recommended when you are ready. Your RYU link is placed behind the QR code added to Larry's clean no-QR book edition to make your finished book and in checkout/access/course next steps.</p>
 
-   <div class="timeline"><strong>How your buyers receive their purchase (we build and test this):</strong> they pay through <strong>your</strong> Stripe account, then the system emails them a <strong>private access-page link</strong>. The ebook downloads as a PDF from that page; the audiobook plays chapter by chapter in the browser or downloads as files; companion-course lessons stream on the same private page with worksheets. Buyers only see what they paid for — you never email files by hand.</div>
-   <h2>3 · Your accounts — invites only, never logins/passwords</h2>
-   <p class="fine">Create and own each account. Give us only its status and account email/username; we email the exact invite steps. Stripe identity, bank, and tax verification can only be completed by you. If an account is created, its email/username is required so we invite the right account. Muse and Telegram are for your training, not needed for this agency build.</p>
-   <div class="grid">
-    <div><label>Stripe *</label><select name="stripe_status" required><option value="">Choose…</option>
-      <option>Activated — can take payments</option><option>Started, verification pending</option><option>Not created yet</option></select></div>
-    <div><label>Stripe account email</label><input name="stripe_email" type="email"></div>
-    <div><label>GitHub *</label><select name="github_status" required><option value="">Choose…</option>
-      <option>Account created</option><option>Not created yet</option></select></div>
-    <div><label>GitHub username</label><input name="github_username"></div>
-    <div><label>Supabase *</label><select name="supabase_status" required><option value="">Choose…</option>
-      <option>Account created</option><option>Not created yet</option></select></div>
-    <div><label>Supabase account email</label><input name="supabase_email" type="email"></div>
-    <div><label>Brevo (email) *</label><select name="brevo_status" required><option value="">Choose…</option>
-      <option>Account created</option><option>Not created yet</option></select></div>
-    <div><label>Brevo account email</label><input name="brevo_email" type="email"></div>
-   </div>
-   <label>Anything blocking setup? <span class="opt">(optional)</span></label>
-   <textarea name="notes" placeholder="Example: Stripe verification pending, domain not purchased yet"></textarea>
+   <h2 style="margin-top:26px">Quick acknowledgments</h2>
+   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> <span>I will never send passwords or secret keys. Access is by invite only. *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> <span>I own my accounts and domain, and I pay any third-party costs (domain, Stripe fees, taxes). *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> <span>This is an exact copy of Larry's standard setup on my own accounts, edited with my details. It is not a custom website. *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_refund_policy" value="yes" required> <span>Once my site has been built, the $67 fee is non-refundable, because custom setup work was performed for my business and accounts. *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> <span>Nothing goes live and no domain changes happen without my approval.</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> <span>Setup handles the technical build. It does not guarantee sales, income, or enrollments.</span></label>
 
-   <h2>4 · Acknowledgments</h2>
-   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> I will never send logins, passwords, secret keys, or recovery codes. Access is by invite/delegate only. *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> I own my accounts/domain and pay third-party costs (domain if chosen, email, Stripe/processor fees, taxes). *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> This is an exact client-owned clone of Larry’s standard setup on my own accounts/structure, edited with my details — not a subdomain of Larry’s site, not a custom website, and not custom pricing/features. *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> Nothing goes live and no DNS changes without my approval. Allow up to 2 business days once intake, verified RYU link, invites, and Stripe activation are complete; I will receive an email when my site is ready.</label>
-   <label class="check"><input type="checkbox" name="acknowledge_refund_policy" value="yes" required> Refund policy: once my site has been built, the $67 fee is non-refundable, because custom setup work has been performed specifically for my business and accounts, and that completed work cannot be returned or resold. *</label>
-   <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> Setup removes the technical build; it does not guarantee sales, income, enrollments, or payoff results.</label>
-
-   <p style="margin-top:26px"><button type="submit" id="submit-btn">Submit my intake — put my order in the queue</button></p>
-   <p class="fine">Standard offers/prices are cloned exactly from Larry’s setup: The FLIP Method - eBook $4.99, The FLIP Method - Audiobook add-on $12, The FLIP Method - Companion Course upsell $37. Questions: hello@mortgagefreemovement.com or live chat.</p>
+   <p style="margin-top:22px"><button type="submit" id="step1-btn" class="full">Save &amp; Open My Setup Checklist</button></p>
+   <p class="fine">We will email you a link to your checklist so you can finish on a laptop anytime. Questions: hello@mortgagefreemovement.com or live chat.</p>
   </form>
 
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden">
+   <div class="editbar"><span><strong>Step 1 details saved</strong> <span class="fine" id="step1-summary"></span></span><button type="button" class="secondary small" id="edit-step1">Edit Step 1 details</button></div>
+   <h2>Step 2: Your 4-account checklist</h2>
+   <p class="sub">Do these in order. For each one: create the account, invite our build team, then mark it done. Your progress saves automatically, so you can stop and come back anytime, even on another device.</p>
+   <div class="prog"><div class="lbl" id="prog-label">0 of 4 accounts ready</div><div class="bar"><span id="prog-bar"></span></div></div>
+   <p class="saved" id="save-state" aria-live="polite"></p>
+   <p class="fine">Invites go to our build team: GitHub username <strong>larrybeacham0215</strong>, and email <strong>hello@mortgagefreemovement.com</strong> for Supabase, Brevo, and Stripe. Never share a password.</p>
+
+   <div class="acct" id="card-github">
+    <div class="acct-head"><span class="num">1</span><h3>GitHub</h3><span class="what">Hosts your website for free.</span></div>
+    <p><a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">Create free GitHub account ↗</a></p>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>After we create your site repository, open it and go to <strong>Settings</strong>, then <strong>Collaborators</strong>. (No repository yet? That is fine. Mark "Created, need help inviting" and we will send the exact link.)</li>
+     <li>Click <strong>Add people</strong> and enter <span class="copybox">larrybeacham0215 <button type="button" class="small" data-copy="larrybeacham0215">Copy</button></span></li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <details class="walk"><summary>Watch: how to create your GitHub account (about 1½ min)</summary>
+     <video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-7-simple1.mp4"></video></details>
+    <div class="grid">
+     <div><label for="f-github_username">Your GitHub username</label><input id="f-github_username" name="github_username" autocapitalize="none" placeholder="your-business-name"></div>
+     <div><label for="f-github_checklist">Status</label><select id="f-github_checklist" name="github_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help inviting</option><option value="done_invited">Done and invited</option></select></div>
+    </div>
+    <p style="margin:12px 0 0"><button type="button" class="secondary small" data-save="github">Save progress</button></p>
+   </div>
+
+   <div class="acct" id="card-supabase">
+    <div class="acct-head"><span class="num">2</span><h3>Supabase</h3><span class="what">Runs your checkout, database, and automatic delivery.</span></div>
+    <p><a class="btn" href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">Create free Supabase account ↗</a></p>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>In Supabase, open your <strong>Organization</strong>, then <strong>Team</strong>.</li>
+     <li>Click <strong>Invite member</strong> and enter <span class="copybox">hello@mortgagefreemovement.com <button type="button" class="small" data-copy="hello@mortgagefreemovement.com">Copy</button></span></li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <details class="walk"><summary>Watch: how to create your Supabase account (about 1½ min)</summary>
+     <video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-8-simple1.mp4"></video></details>
+    <div class="grid">
+     <div><label for="f-supabase_email">Your Supabase account email</label><input id="f-supabase_email" name="supabase_email" type="email"></div>
+     <div><label for="f-supabase_checklist">Status</label><select id="f-supabase_checklist" name="supabase_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help inviting</option><option value="done_invited">Done and invited</option></select></div>
+    </div>
+    <p style="margin:12px 0 0"><button type="button" class="secondary small" data-save="supabase">Save progress</button></p>
+   </div>
+
+   <div class="acct" id="card-brevo">
+    <div class="acct-head"><span class="num">3</span><h3>Brevo</h3><span class="what">Sends your buyer welcome and access emails.</span></div>
+    <p><a class="btn" href="https://onboarding.brevo.com/account/register" target="_blank" rel="noopener">Create free Brevo account ↗</a></p>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>In Brevo, open <strong>Settings</strong>, then <strong>Users</strong>.</li>
+     <li>Click <strong>Invite a user</strong> and enter <span class="copybox">hello@mortgagefreemovement.com <button type="button" class="small" data-copy="hello@mortgagefreemovement.com">Copy</button></span></li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <details class="walk"><summary>Watch: how to create your Brevo account (about 1 min)</summary>
+     <video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-9-simple1.mp4"></video></details>
+    <div class="grid">
+     <div><label for="f-brevo_email">Your Brevo account email</label><input id="f-brevo_email" name="brevo_email" type="email"></div>
+     <div><label for="f-brevo_checklist">Status</label><select id="f-brevo_checklist" name="brevo_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help inviting</option><option value="done_invited">Done and invited</option></select></div>
+    </div>
+    <p style="margin:12px 0 0"><button type="button" class="secondary small" data-save="brevo">Save progress</button></p>
+   </div>
+
+   <div class="acct" id="card-stripe">
+    <div class="acct-head"><span class="num">4</span><h3>Stripe</h3><span class="what">Deposits sales straight to your bank.</span></div>
+    <p><a class="btn" href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">Create Stripe account ↗</a></p>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>In Stripe, open <strong>Settings</strong>, then <strong>Team and security</strong>.</li>
+     <li>Click <strong>New member</strong>, enter <span class="copybox">hello@mortgagefreemovement.com <button type="button" class="small" data-copy="hello@mortgagefreemovement.com">Copy</button></span> and choose <strong>Administrator</strong>.</li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <p class="fine">Only you can complete Stripe's identity, bank, and tax verification (click <strong>Activate payments</strong>). Please finish it so your checkout can take live payments.</p>
+    <details class="walk"><summary>Watch: how to create and activate your Stripe account (about 1½ min)</summary>
+     <video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-10-simple1.mp4"></video></details>
+    <div class="grid">
+     <div><label for="f-stripe_email">Your Stripe account email</label><input id="f-stripe_email" name="stripe_email" type="email"></div>
+     <div><label for="f-stripe_checklist">Status</label><select id="f-stripe_checklist" name="stripe_checklist"><option value="not_started">Not started</option><option value="verification_pending">Created, verification pending</option><option value="need_help">Created, need help inviting</option><option value="activated_invited">Activated and invited</option></select></div>
+    </div>
+    <p style="margin:12px 0 0"><button type="button" class="secondary small" data-save="stripe">Save progress</button></p>
+   </div>
+
+   <label for="f-help_notes">Need help or stuck on a step? <span class="opt">(optional)</span></label>
+   <textarea id="f-help_notes" name="help_notes" placeholder="Tell us which step and what you are seeing. We will help."></textarea>
+   <p class="fine">Or ask Debra in the live chat at the bottom right, or email <a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a>. <button type="button" class="secondary small" data-save="notes">Save note</button></p>
+
+   <div class="missing hidden" id="missing"></div>
+   <p style="margin-top:18px"><button type="button" id="ready-btn" class="full">All 4 Done! Start My 2-Day Build</button></p>
+   <p class="fine">Your 2-business-day build starts when all 4 accounts are marked done and invited. Nothing goes live and no domain changes happen without your approval.</p>
+  </div>
+
+  <!-- DONE -->
   <div id="done" class="hidden">
-   <h2>✅ Your order is in the queue</h2>
-   <p class="sub" id="done-text"></p>
-   <p class="sub"><strong>Next steps:</strong> (1) Watch your inbox for the exact account-invite steps. (2) Complete any Stripe verification only you can do. (3) Approve your draft site, prices, and go-live. Once intake, invites, verified RYU link, and Stripe activation are complete, allow up to <strong>2 business days</strong> — <strong>you will receive an email when your site is ready</strong> with your live link. We test everything end to end before handover, so your site goes live working.</p>
-   <p><button type="button" class="secondary" id="edit-again">Review / update my answers</button>
+   <div class="celebrate">
+    <h2 id="done-title">🎉 All 4 done! Your build is starting</h2>
+    <p class="sub" id="done-text"></p>
+   </div>
+   <p class="sub" id="done-next"><strong>What happens next:</strong> we build your site on your accounts, connect checkout, delivery, email, and chat, and test everything end to end. Please allow up to <strong>2 business days</strong>. Nothing goes live and no domain changes happen without your approval. <strong>You will receive an email when your site is ready</strong>, with your live link.</p>
+   <p><button type="button" class="secondary" id="review-answers">Review my answers</button>
    <a href="/course/"><button type="button">Back to my course</button></a></p>
   </div>
  </div>
@@ -147,8 +266,13 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
  var statusEl=document.getElementById('status');
  var sessionId=new URLSearchParams(location.search).get('session_id')||'';
+ var ORDER=null, previewOnly=false, saveTimer=null, saving=false, dirty=false;
+ var ACCTS=['github','supabase','brevo','stripe'];
+ var READY={github:'done_invited',supabase:'done_invited',brevo:'done_invited',stripe:'activated_invited'};
+ var LABEL={github:'GitHub',supabase:'Supabase',brevo:'Brevo',stripe:'Stripe'};
+ function $(id){return document.getElementById(id);}
  function show(m,kind){statusEl.style.display='block';statusEl.className='status '+(kind||'');statusEl.textContent=m;}
- function session(){return window.MFMAuth.session();}
+ function hideStatus(){statusEl.style.display='none';}
  var AUTH_HASH=window.MFMAuth.parseAuthHash();
  async function agency(payload,retried){
    var s=await window.MFMAuth.ensureSession(false);
@@ -160,107 +284,216 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var d=await r.json().catch(function(){return{};});
    return {ok:r.ok,status:r.status,data:d};
  }
- function prefill(intake){
-   if(!intake)return;
-   var form=document.getElementById('intake-form');
-   Object.keys(intake).forEach(function(k){
-     var el=form.elements[k]; if(!el)return;
-     if(el.type==='checkbox')el.checked=(intake[k]==='yes'||intake[k]==='true');
-     else el.value=intake[k];
-   });
+ function setSteps(n){ // n = current step 1..3, 4 = all done
+   for(var i=1;i<=3;i++){var el=$('st-'+i);el.className=(i<n||n===4)?'done':(i===n?'active':'');}
  }
+ function hideAll(){['step1-form','step2','done','not-purchased','signin-form'].forEach(function(id){$(id).classList.add('hidden');});}
+ function intake(){return (ORDER&&ORDER.intake)||{};}
+ function field(name){return document.querySelector('[name="'+name+'"]');}
+
+ function fillStep1(d){
+   var f=$('step1-form');
+   ['full_name','business_name','contact_email','phone','postal_address','ryu_appointment_link','domain_status','domain','registrar','support_email','forwarding_destination','existing_domain_email'].forEach(function(k){
+     var el=f.elements[k]; if(el&&d[k]!=null)el.value=d[k];
+   });
+   if(!d.business_name&&d.legal_name&&f.elements.business_name)f.elements.business_name.value=d.legal_name;
+   f.querySelectorAll('input[type=checkbox]').forEach(function(c){if(d[c.name]!=null)c.checked=(d[c.name]==='yes'||d[c.name]==='true');});
+   toggleDomain();
+ }
+ function fillChecklist(d){
+   ACCTS.forEach(function(k){
+     var idf=k==='github'?'github_username':k+'_email';
+     if(d[idf])field(idf).value=d[idf];
+     var st=d[k+'_checklist'];
+     if(!st){ // map answers from the older one-page form
+       var old=String(d[k+'_status']||'');
+       if(/not created/i.test(old))st='not_started';
+       else if(/pending/i.test(old))st='verification_pending';
+       else if(old)st='need_help';
+     }
+     if(st){var sel=field(k+'_checklist');if([].some.call(sel.options,function(o){return o.value===st;}))sel.value=st;}
+   });
+   if(d.help_notes||d.notes)field('help_notes').value=d.help_notes||d.notes;
+   refreshProgress();
+ }
+ function toggleDomain(){
+   var v=field('domain_status').value;
+   $('domain-fields').classList.toggle('hidden',v!=='own_domain');
+   $('domain-note').textContent=v==='free_github'?'Your site launches on a free username.github.io address inside your own GitHub account. You can connect your own domain later.':v==='register_domain'?'No problem. We start on the free GitHub address and connect your domain once you buy it.':v==='own_domain'?'Great. Tell us the domain below. We never change your domain settings without your approval.':'';
+ }
+ function step1Data(){
+   var f=$('step1-form'),d={};
+   new FormData(f).forEach(function(v,k){d[k]=String(v);});
+   f.querySelectorAll('input[type=checkbox]').forEach(function(c){d[c.name]=c.checked?'yes':'false';});
+   return d;
+ }
+ function checklistData(){
+   var d={help_notes:field('help_notes').value};
+   ACCTS.forEach(function(k){var idf=k==='github'?'github_username':k+'_email';d[idf]=field(idf).value.trim();d[k+'_checklist']=field(k+'_checklist').value;});
+   return d;
+ }
+ function acctReady(k,d){var idf=k==='github'?'github_username':k+'_email';return d[k+'_checklist']===READY[k]&&!!d[idf];}
+ function refreshProgress(){
+   var d=checklistData(),missing=[];
+   ACCTS.forEach(function(k){
+     var ok=acctReady(k,d);
+     $('card-'+k).classList.toggle('ready',ok);
+     $('card-'+k).querySelector('.num').textContent=ok?'✓':String(ACCTS.indexOf(k)+1);
+     if(!ok)missing.push(LABEL[k]);
+   });
+   var n=4-missing.length;
+   $('prog-label').textContent=n+' of 4 accounts ready';
+   $('prog-bar').style.width=(n*25)+'%';
+   var m=$('missing');
+   if(missing.length){m.classList.remove('hidden');m.textContent='Still to finish: '+missing.join(', ')+'. Mark each one done and invited, and add its username or account email.';}
+   else{m.classList.add('hidden');}
+   $('ready-btn').disabled=!!missing.length||previewOnly;
+   return missing;
+ }
+ function showStep1(){hideAll();$('step1-form').classList.remove('hidden');setSteps(1);window.scrollTo(0,0);}
+ function showStep2(){
+   hideAll();$('step2').classList.remove('hidden');setSteps(2);
+   var d=intake();$('step1-summary').textContent=d.full_name?('for '+d.full_name):'';
+   refreshProgress();window.scrollTo(0,0);
+ }
+ function showDone(){
+   hideAll();$('done').classList.remove('hidden');setSteps(4);
+   var st=ORDER?ORDER.status:'';
+   var map={in_progress:'Your build is in progress.',in_review:'Your site is in final review.',awaiting_customer:'We need one thing from you to keep building. Please check your email.',delivered:'Your site is ready.'};
+   $('done-text').textContent='Order '+(ORDER?ORDER.order_number:'')+'. '+(map[st]||'We have your details and all 4 accounts.');
+   if(ORDER&&ORDER.status==='delivered'&&ORDER.delivered_site_url){$('done-next').innerHTML='Your live site: <a href="'+ORDER.delivered_site_url.replace(/"/g,'')+'"></a>';$('done-next').querySelector('a').textContent=ORDER.delivered_site_url;}
+   window.scrollTo(0,0);
+ }
+
  async function load(){
    if(AUTH_HASH.error)show('That sign-in link has expired or was already used. Sign in below or request a fresh password link.','err');
    if(window.MFMAuth.passwordSetupRequired()){
-     document.getElementById('headline').textContent='Set your password first';
-     document.getElementById('intro').textContent='Your reset link signed you in temporarily, but no sign-in password has been saved yet.';
-     document.getElementById('signin-form').classList.remove('hidden');
-     show('Tap Forgot password below, open the newest email, and save a password. You will then return to this intake page.','err');
+     $('headline').textContent='Set your password first';
+     $('intro').textContent='Your reset link signed you in temporarily, but no sign-in password has been saved yet.';
+     $('signin-form').classList.remove('hidden');
+     show('Tap Forgot password below, open the newest email, and save a password. You will then return to this page.','err');
      return;
    }
    var s=await window.MFMAuth.ensureSession(false);
-   if(!s||!s.access_token){document.getElementById('headline').textContent='Sign in to your agency setup';document.getElementById('intro').textContent='Use the same email and saved password as your course account.';document.getElementById('signin-form').classList.remove('hidden');return;}
-   show('Checking your order…');
+   if(!s||!s.access_token){$('headline').textContent='Sign in to your Done-For-You setup';$('intro').textContent='Use the same email and saved password as your course account.';$('signin-form').classList.remove('hidden');setSteps(1);return;}
+   show('Checking your order...');
    var r=await agency({action:'status',session_id:sessionId});
-   if(r.status===401){window.MFMAuth.clearSession();document.getElementById('signin-form').classList.remove('hidden');show('Your session expired. Sign in again with your course email and saved password, or request a fresh password link below.','err');return;}
+   if(r.status===401){window.MFMAuth.clearSession();$('signin-form').classList.remove('hidden');show('Your session expired. Sign in again with your course email and saved password, or request a fresh password link below.','err');return;}
    if(!r.data.ok){show(r.data.error||'Something went wrong. Please try again.','err');return;}
-   statusEl.style.display='none';
-   var order=r.data.order;
-   if(!order||order.status==='cancelled'){
+   hideStatus();
+   ORDER=r.data.order;
+   if(!ORDER||ORDER.status==='cancelled'){
      if(r.data.is_admin){
-       document.getElementById('order-pill').textContent='Owner preview — not a customer order';
-       document.getElementById('headline').textContent='Agency setup intake — preview';
-       document.getElementById('intro').textContent='Larry, this is exactly what a paid customer sees after purchase. Preview only: submitting is disabled because there is no paid order on your account.';
-       document.getElementById('intake-form').classList.remove('hidden');
-       var btn=document.getElementById('submit-btn');btn.disabled=true;btn.textContent='Preview only — purchase required to submit';
+       previewOnly=true;
+       $('order-pill').textContent='Owner preview: not a customer order';
+       $('headline').textContent='Done-For-You setup: preview';
+       $('intro').textContent='Larry, this is exactly what a paid customer sees after purchase. Preview only: saving is disabled because there is no paid order on your account.';
+       showStep1();
+       var b=$('step1-btn');b.disabled=true;b.textContent='Preview only: purchase required to save';
        return;
      }
-     document.getElementById('headline').textContent='Almost there';
-     document.getElementById('intro').textContent='The intake form opens right after purchase.';
-     document.getElementById('not-purchased').classList.remove('hidden');
+     $('headline').textContent='Almost there';
+     $('intro').textContent='This page opens right after purchase.';
+     $('not-purchased').classList.remove('hidden');
      return;
    }
-   document.getElementById('order-pill').textContent='Order '+order.order_number+' · '+order.status.replace(/_/g,' ');
-   prefill(order.intake);
-   if(order.intake_submitted_at){
-     document.getElementById('done-text').textContent='Order '+order.order_number+' — intake received. Status: '+order.status.replace(/_/g,' ')+'.';
-     document.getElementById('done').classList.remove('hidden');
-   }else{
-     document.getElementById('intake-form').classList.remove('hidden');
-   }
+   var d=intake();
+   $('order-pill').textContent='Order '+ORDER.order_number+' · '+ORDER.status.replace(/_/g,' ');
+   fillStep1(d);fillChecklist(d);
+   if(!d.contact_email&&r.data.email&&!field('contact_email').value)field('contact_email').value=r.data.email;
+   var st=ORDER.status;
+   if(['ready_to_build','in_progress','awaiting_customer','in_review','delivered'].indexOf(st)>=0){showDone();return;}
+   if(d.step1_saved_at||ORDER.intake_submitted_at){showStep2();return;}
+   showStep1();
  }
- document.getElementById('edit-again').onclick=function(){
-   document.getElementById('done').classList.add('hidden');
-   document.getElementById('intake-form').classList.remove('hidden');
-   window.scrollTo(0,0);
+
+ $('step1-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   if(previewOnly)return;
+   var btn=$('step1-btn');btn.disabled=true;btn.textContent='Saving...';
+   var r=await agency({action:'save_step1',session_id:sessionId,intake:step1Data()});
+   btn.disabled=false;btn.textContent='Save & Open My Setup Checklist';
+   if(r.data.ok){
+     ORDER=r.data.order;fillChecklist(intake());showStep2();
+     show(r.data.email_sent?'Saved! We emailed you a link to this checklist so you can continue on a laptop anytime.':'Step 1 saved. Now your 4-account checklist.','ok');
+   }else{
+     show(r.data.error||'Could not save. Please check your details and try again.','err');
+     if(r.data.field){var el=field(r.data.field);if(el){el.focus();}}
+     window.scrollTo(0,0);
+   }
+ });
+ $('edit-step1').onclick=function(){fillStep1(intake());showStep1();};
+ field('domain_status').addEventListener('change',toggleDomain);
+
+ async function saveChecklist(manual){
+   if(previewOnly)return;
+   if(saving){dirty=true;return;}
+   saving=true;$('save-state').textContent='Saving...';$('save-state').style.color='#5a6b7f';
+   var r=await agency({action:'save_checklist',session_id:sessionId,intake:checklistData()});
+   saving=false;
+   if(r.data.ok){ORDER=r.data.order;var t=new Date();$('save-state').style.color='#1f8a4c';$('save-state').textContent='✓ Progress saved '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+   else{$('save-state').style.color='#8a1f1f';$('save-state').textContent=r.data.error||'Could not save. Please try again.';}
+   if(dirty){dirty=false;saveChecklist();}
+ }
+ function queueSave(){refreshProgress();clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveChecklist();},900);}
+ ACCTS.forEach(function(k){
+   var idf=k==='github'?'github_username':k+'_email';
+   field(idf).addEventListener('input',queueSave);
+   field(k+'_checklist').addEventListener('change',function(){refreshProgress();clearTimeout(saveTimer);saveChecklist(true);});
+ });
+ field('help_notes').addEventListener('input',function(){clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveChecklist();},1500);});
+ document.querySelectorAll('[data-save]').forEach(function(b){b.onclick=function(){clearTimeout(saveTimer);refreshProgress();saveChecklist(true);};});
+
+ $('ready-btn').onclick=async function(){
+   if(previewOnly)return;
+   var missing=refreshProgress();
+   if(missing.length)return;
+   clearTimeout(saveTimer);
+   var btn=$('ready-btn');btn.disabled=true;btn.textContent='Sending...';
+   var r=await agency({action:'ready_to_build',session_id:sessionId,intake:checklistData()});
+   btn.textContent='All 4 Done! Start My 2-Day Build';
+   if(r.data.ok){ORDER=r.data.order;$('order-pill').textContent='Order '+ORDER.order_number+' · '+ORDER.status.replace(/_/g,' ');hideStatus();showDone();}
+   else{btn.disabled=false;show(r.data.error||'Could not submit. Please try again.','err');window.scrollTo(0,0);}
  };
+ $('review-answers').onclick=function(){fillStep1(intake());fillChecklist(intake());showStep2();};
+
+ document.querySelectorAll('[data-copy]').forEach(function(b){
+   b.onclick=function(){
+     var v=b.getAttribute('data-copy');
+     var done=function(){var o=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=o;},1500);};
+     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){fallback();});}else fallback();
+     function fallback(){var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+   };
+ });
+
  document.getElementById('signin-form').addEventListener('submit',async function(e){
    e.preventDefault();
-   var email=window.MFMAuth.normalizeEmail(document.getElementById('si-email').value),pw=document.getElementById('si-pw').value;
+   var email=window.MFMAuth.normalizeEmail($('si-email').value),pw=$('si-pw').value;
    var r=await window.MFMAuth.signIn(email,pw);
-   if(r.ok&&r.data.access_token){document.getElementById('signin-form').classList.add('hidden');load();}
-   else show('Sign-in failed. Use your exact course email. If you opened a welcome/reset link but never saved a password, tap Forgot password below and save one — do not create a second account.','err');
+   if(r.ok&&r.data.access_token){$('signin-form').classList.add('hidden');load();}
+   else show('Sign-in failed. Use your exact course email. If you opened a welcome/reset link but never saved a password, tap Forgot password below and save one. Do not create a second account.','err');
  });
  document.getElementById('forgot').onclick=async function(){
-   var email=window.MFMAuth.normalizeEmail(document.getElementById('si-email').value);
+   var email=window.MFMAuth.normalizeEmail($('si-email').value);
    if(!email)return show('Enter your course email above first, then tap Forgot password.','err');
-   var btn=document.getElementById('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link…');
+   var btn=$('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link...');
    var redirect='https://join.mortgagefreemovement.com/course/?next='+encodeURIComponent('/agency-intake.html'+(sessionId?'?session_id='+encodeURIComponent(sessionId):''));
    var r=await window.MFMAuth.recover(email,redirect);btn.disabled=false;
    if(r.ok)show('If an account exists for that email, a fresh link is on its way from Mortgage Free Movement <hello@mortgagefreemovement.com>. Open the newest email and save your password; you will return here.','ok');
    else if(r.status===429)show('Too many reset emails were requested in a short time. Wait a few minutes and check spam/promotions for the newest one.','err');
    else show('That reset email could not be sent just now. Check the email and try again.','err');
  };
- document.getElementById('intake-form').addEventListener('submit',async function(e){
-   e.preventDefault();
-   var form=e.target,btn=document.getElementById('submit-btn');
-   var intake={};
-   new FormData(form).forEach(function(v,k){intake[k]=String(v);});
-   form.querySelectorAll('input[type=checkbox]').forEach(function(c){intake[c.name]=c.checked?'yes':'false';});
-   btn.disabled=true;btn.textContent='Submitting…';
-   var r=await agency({action:'submit_intake',session_id:sessionId,intake:intake});
-   btn.disabled=false;btn.textContent='Submit my intake — put my order in the queue';
-   if(r.data.ok){
-     form.classList.add('hidden');
-     document.getElementById('order-pill').textContent='Order '+r.data.order.order_number+' · intake submitted';
-     document.getElementById('done-text').textContent='Order '+r.data.order.order_number+' — intake received and emailed to Larry. A confirmation is on its way to your inbox.';
-     document.getElementById('done').classList.remove('hidden');
-     show('Thank you — your setup details are in.','ok');window.scrollTo(0,0);
-   }else{
-     show(r.data.error||'Could not submit. Please check the form and try again.','err');
-     if(r.data.field&&form.elements[r.data.field])form.elements[r.data.field].focus();
-   }
- });
  document.getElementById('test-ryu').onclick=function(){
-   var v=(document.querySelector('[name=ryu_appointment_link]').value||'').trim();
-   var note=document.getElementById('ryu-test-note');
+   var v=(field('ryu_appointment_link').value||'').trim();
+   var note=$('ryu-test-note');
    try{var u=new URL(v);if(u.protocol!=='https:')throw 0;
      if(!/(^|\.)(replaceyouruniversity|ryupartners)\.com$/i.test(u.hostname))throw 1;
      if(!(u.searchParams.get('sourceId')||u.searchParams.get('linkId')))throw 2;
-     note.textContent='Opening your link — confirm the payoff-strategy page loads, then tick the box below.';
+     note.textContent='Opening your link. Confirm the payoff-strategy page loads, then tick the box below.';
      window.open(v,'_blank','noopener');
-   }catch(e){note.textContent='That does not look like your tracked RYU homeowner link yet — paste the exact https replaceyouruniversity.com / ryupartners.com link with its tracking still attached.';}
+   }catch(e){note.textContent='That does not look like your tracked RYU homeowner link yet. Paste the exact https replaceyouruniversity.com / ryupartners.com link with its tracking still attached.';}
  };
+ setSteps(1);
  load();
 })();
 </script>
