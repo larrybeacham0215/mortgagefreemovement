@@ -1,7 +1,10 @@
 // Records a paid MFM Checkout session and emails the buyer their private page link.
 // Stripe Dashboard > Developers > Webhooks > endpoint:
 //   https://myanlehtftniumeemlhr.supabase.co/functions/v1/stripe-webhook
-// Event: checkout.session.completed
+// Events: checkout.session.completed, charge.refunded,
+// charge.dispute.created, charge.dispute.updated, charge.dispute.closed.
+// Full refund revokes that order's items only; a dispute suspends them until
+// won/closed in our favor; partial refunds keep access and flag Larry.
 // Mortgage Free Movement has its own Stripe account; its webhook secret is
 // STRIPE_WEBHOOK_SECRET_MFM. The legacy shared-account secret is also accepted
 // during the transition so in-flight old-account sessions still fulfill.
@@ -14,8 +17,15 @@ import { cfg } from "../_shared/config.ts";
 import { buyerToken } from "../_shared/buyers.ts";
 import { verifyStripeSignature } from "../_shared/stripe.ts";
 
+const ADMIN_EMAIL = "larrybeacham@gmail.com";
+
 const ok = (body: Record<string, unknown>) =>
   new Response(JSON.stringify({ received: true, ...body }), { headers: { "Content-Type": "application/json" } });
+
+function fmtUsd(cents: number | null | undefined): string {
+  const n = typeof cents === "number" && Number.isFinite(cents) ? cents : 0;
+  return "$" + (n / 100).toFixed(2);
+}
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("ok");
@@ -30,6 +40,15 @@ Deno.serve(async (req) => {
     return new Response("bad signature", { status: 400 });
   }
   const event = JSON.parse(raw);
+  if (event.type === "charge.refunded" || String(event.type || "").startsWith("charge.dispute.")) {
+    try {
+      return await handlePaymentEvent(event);
+    } catch (e) {
+      console.error("payment event failed", event.type, String(e).slice(0, 300));
+      return new Response(JSON.stringify({ received: false, error: String(e).slice(0, 300) }),
+        { status: 500, headers: { "Content-Type": "application/json" } });
+    }
+  }
   if (event.type !== "checkout.session.completed") return ok({ ignored: event.type });
 
   const session = event.data?.object || {};
@@ -97,16 +116,22 @@ Deno.serve(async (req) => {
         if (agencyError) failures.push("agency order create failed");
       }
       const intakeUrl = "https://join.mortgagefreemovement.com/agency-intake.html";
-      const buyer = await sendEmail(email, "You're in, " + (first || "there") + " — one quick form and we start building your site",
-        `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#1a2533;max-width:600px;margin:0 auto"><div style="background:#0d1b2e;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0"><strong>Mortgage Free <span style="color:#f5a300">Movement</span></strong></div><div style="border:1px solid #dde5ef;border-top:0;border-radius:0 0 12px 12px;padding:22px"><h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">You're in — let's build your site</h1><p>Hi ${esc(first || "there")},</p>` +
+      const buyer = await sendEmail(email, "You're in, " + (first || "there") + ": one quick form and we start building your site",
+        `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#1a2533;max-width:600px;margin:0 auto"><div style="background:#0d1b2e;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0"><strong>Mortgage Free <span style="color:#f5a300">Movement</span></strong></div><div style="border:1px solid #dde5ef;border-top:0;border-radius:0 0 12px 12px;padding:22px"><h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">You're in, let's build your site</h1><p>Hi ${esc(first || "there")},</p>` +
         `<p>Thank you! Your Done-For-You setup is paid (order <strong>${esc(orderNumber)}</strong>).</p>` +
         `<p><strong>One step left:</strong> sign in with this email and complete the intake form so we have everything needed to build your site.</p>` +
         `<p><a href="${intakeUrl}" style="background:#f5a300;color:#1a1200;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:10px;display:inline-block">Complete my intake form</a></p>` +
-        `<p>Never send us your passwords — account access is by invite only, and you own every account.</p>` +
+        `<p>Never send us your passwords. Account access is by invite only, and you own every account.</p>` +
         `<p>Larry Beacham<br>Mortgage Free Movement<br>hello@mortgagefreemovement.com</p></div></div>`);
       if (!buyer.ok) failures.push("agency intake email: " + (buyer.error || "send failed"));
-      await sendEmail("larrybeacham@gmail.com", "New $67 Done-For-You order — waiting on intake (" + orderNumber + ")",
-        `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>New $67 Done-For-You order</h2><p>${esc(email)} paid for Done-For-You setup, order ${esc(orderNumber)}. Waiting on their completed order form.</p><p><a href="https://join.mortgagefreemovement.com/agency-admin.html">Open the order queue</a></p></div>`);
+      // Admin sale alert wrapped in try/catch so it can never fail buyer fulfillment.
+      try {
+        const paidStr = fmtUsd(session.amount_total ?? 6700);
+        await sendEmail(ADMIN_EMAIL, "New Done-For-You order (" + paidStr + "): " + orderNumber,
+          `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>New Done-For-You Order (${esc(paidStr)})</h2><p><strong>Buyer:</strong> ${esc(first || "(no first name)")} &lt;${esc(email)}&gt;<br><strong>Order:</strong> ${esc(orderNumber)}<br><strong>Mode:</strong> ${event.livemode === true ? "Live" : "Test"}<br><strong>Stripe Session:</strong> ${esc(sessionId)}</p><p>Waiting on their completed intake form.</p><p><a href="https://join.mortgagefreemovement.com/agency-admin.html">Open the order queue</a></p></div>`);
+      } catch (alertErr) {
+        console.error("agency admin alert failed", String(alertErr).slice(0, 200));
+      }
     } else if (kind === "remote_mpa_course") {
       // Grant course access keyed to the checkout email (idempotent on retry).
       const { data: priorAccess } = await client.from("course_access").select("status").eq("email", email).maybeSingle();
@@ -120,6 +145,14 @@ Deno.serve(async (req) => {
       const setPasswordUrl = await ensureCourseAccount(email, first);
       const r = await sendRemoteMpsCourse(email, first, setPasswordUrl || undefined);
       if (!r.ok) failures.push("remote mpa course: " + (r.error || "send failed"));
+      // Admin sale alert wrapped in try/catch so an alert failure never blocks buyer delivery or webhook 200.
+      try {
+        const paidStr = fmtUsd(session.amount_total ?? 10000);
+        await sendEmail(ADMIN_EMAIL, "New Remote MPS Course Sale (" + paidStr + "): " + (first || email),
+          `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1a2533"><h2>New Remote MPS Course Sale (${esc(paidStr)})</h2><p><strong>Buyer:</strong> ${esc(first || "(no first name)")} &lt;${esc(email)}&gt;<br><strong>Amount:</strong> ${esc(paidStr)}<br><strong>Mode:</strong> ${event.livemode === true ? "Live" : "Test"}<br><strong>Welcome email sent:</strong> ${r.ok ? "Yes" : "No (" + esc(r.error || "error") + ")"}<br><strong>Set-password link generated:</strong> ${setPasswordUrl ? "Yes" : "No (fallback instructions sent)"}<br><strong>Stripe Session:</strong> ${esc(sessionId)}</p></div>`);
+      } catch (alertErr) {
+        console.error("course admin alert failed", String(alertErr).slice(0, 200));
+      }
     } else {
       // Book / audiobook / companion-course buyer: ONE Day 1 delivery email
       // containing exactly what they bought, then enroll in the 30-day
@@ -204,4 +237,152 @@ async function ensureCourseAccount(email: string, firstName: string): Promise<st
   } catch {
     return "";
   }
+}
+
+// Handles charge.refunded and charge.dispute.{created,updated,closed}.
+// Full refund revokes that order's items only; partial refunds keep access and
+// flag Larry; disputes suspend access until closed in our favor ("won").
+async function handlePaymentEvent(event: Record<string, unknown>): Promise<Response> {
+  const type = String(event.type || "");
+  const obj = ((event.data as Record<string, unknown>)?.object || {}) as Record<string, unknown>;
+  const paymentIntent = typeof obj.payment_intent === "string" ? obj.payment_intent : "";
+  if (!paymentIntent) return ok({ ignored: "no payment_intent", type });
+
+  const client = db();
+  const now = new Date().toISOString();
+  const { data: order } = await client
+    .from("orders")
+    .select("id, email, first_name, items, amount_cents, status, status_before_dispute, stripe_session_id")
+    .eq("stripe_payment_intent", paymentIntent)
+    .maybeSingle();
+
+  if (!order) return ok({ ignored: "order not found", type, payment_intent: paymentIntent });
+  const items: string[] = Array.isArray(order.items) ? order.items : [];
+
+  if (type === "charge.refunded") {
+    const amountTotal = typeof obj.amount === "number" ? obj.amount : (order.amount_cents ?? 0);
+    const amountRefunded = typeof obj.amount_refunded === "number" ? obj.amount_refunded : 0;
+    const fullRefund = amountTotal > 0 && amountRefunded >= amountTotal;
+    const nextStatus = fullRefund ? "refunded" : "partially_refunded";
+
+    await client.from("orders").update({
+      refunded_amount_cents: amountRefunded,
+      status: nextStatus,
+      payment_event_at: now,
+    }).eq("id", order.id);
+
+    if (fullRefund) {
+      if (items.includes("remote_mpa_course") && order.email) {
+        await client.from("course_access")
+          .update({ status: "refunded", updated_at: now })
+          .eq("email", order.email);
+      }
+      if (items.includes("agency_setup")) {
+        await client.from("agency_orders")
+          .update({ status: "cancelled", refunded_amount_cents: amountRefunded, updated_at: now })
+          .eq("stripe_payment_intent", paymentIntent);
+      }
+    } else if (items.includes("agency_setup")) {
+      await client.from("agency_orders")
+        .update({ refunded_amount_cents: amountRefunded, updated_at: now })
+        .eq("stripe_payment_intent", paymentIntent);
+    }
+
+    try {
+      await sendEmail(
+        ADMIN_EMAIL,
+        (fullRefund ? "Full refund processed: " : "Partial refund processed: ") + (order.email || paymentIntent),
+        `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>${fullRefund ? "Full Refund" : "Partial Refund"}</h2><p><strong>Buyer:</strong> ${esc(order.email || "-")}<br><strong>Items:</strong> ${esc(items.join(", ") || "-")}<br><strong>Refunded:</strong> ${esc(fmtUsd(amountRefunded))} of ${esc(fmtUsd(amountTotal))}<br><strong>Access action:</strong> ${fullRefund ? "Revoked for this order" : "Kept active (partial refund)"}</p></div>`,
+      );
+    } catch (e) {
+      console.error("refund alert failed", String(e).slice(0, 200));
+    }
+    return ok({ handled: type, full_refund: fullRefund, order_id: order.id });
+  }
+
+  // Dispute events: charge.dispute.created, charge.dispute.updated, charge.dispute.closed
+  const disputeId = String(obj.id || "");
+  const disputeStatus = String(obj.status || "");
+
+  if (type === "charge.dispute.closed") {
+    const won = disputeStatus === "won";
+    const nextOrderStatus = won ? (order.status_before_dispute || "paid") : "dispute_lost";
+    await client.from("orders").update({
+      status: nextOrderStatus,
+      dispute_id: disputeId || null,
+      dispute_status: disputeStatus || null,
+      payment_event_at: now,
+    }).eq("id", order.id);
+
+    if (items.includes("remote_mpa_course") && order.email) {
+      const { data: ca } = await client.from("course_access").select("status_before_dispute").eq("email", order.email).maybeSingle();
+      await client.from("course_access").update({
+        status: won ? (ca?.status_before_dispute || "active") : "revoked",
+        updated_at: now,
+      }).eq("email", order.email);
+    }
+    if (items.includes("agency_setup")) {
+      const { data: ao } = await client.from("agency_orders").select("status_before_dispute").eq("stripe_payment_intent", paymentIntent).maybeSingle();
+      await client.from("agency_orders").update({
+        status: won ? (ao?.status_before_dispute || "paid_awaiting_intake") : "cancelled",
+        dispute_id: disputeId || null,
+        dispute_status: disputeStatus || null,
+        updated_at: now,
+      }).eq("stripe_payment_intent", paymentIntent);
+    }
+
+    try {
+      await sendEmail(
+        ADMIN_EMAIL,
+        "Stripe dispute closed (" + disputeStatus + "): " + (order.email || paymentIntent),
+        `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>Stripe Dispute Closed (${esc(disputeStatus)})</h2><p><strong>Buyer:</strong> ${esc(order.email || "-")}<br><strong>Items:</strong> ${esc(items.join(", ") || "-")}<br><strong>Dispute ID:</strong> ${esc(disputeId)}<br><strong>Access action:</strong> ${won ? "Restored" : "Revoked"}</p></div>`,
+      );
+    } catch (e) {
+      console.error("dispute closed alert failed", String(e).slice(0, 200));
+    }
+    return ok({ handled: type, dispute_status: disputeStatus, order_id: order.id });
+  }
+
+  // charge.dispute.created or charge.dispute.updated (suspend until resolved)
+  await client.from("orders").update({
+    status_before_dispute: order.status_before_dispute || order.status || "paid",
+    status: "disputed",
+    dispute_id: disputeId || null,
+    dispute_status: disputeStatus || null,
+    payment_event_at: now,
+  }).eq("id", order.id);
+
+  if (items.includes("remote_mpa_course") && order.email) {
+    const { data: ca } = await client.from("course_access").select("status, status_before_dispute").eq("email", order.email).maybeSingle();
+    if (ca) {
+      await client.from("course_access").update({
+        status_before_dispute: ca.status_before_dispute || ca.status || "active",
+        status: "disputed",
+        updated_at: now,
+      }).eq("email", order.email);
+    }
+  }
+  if (items.includes("agency_setup")) {
+    const { data: ao } = await client.from("agency_orders").select("status, status_before_dispute").eq("stripe_payment_intent", paymentIntent).maybeSingle();
+    if (ao) {
+      await client.from("agency_orders").update({
+        status_before_dispute: ao.status_before_dispute || ao.status || "paid_awaiting_intake",
+        status: "disputed",
+        dispute_id: disputeId || null,
+        dispute_status: disputeStatus || null,
+        updated_at: now,
+      }).eq("stripe_payment_intent", paymentIntent);
+    }
+  }
+
+  try {
+    await sendEmail(
+      ADMIN_EMAIL,
+      "Stripe dispute opened (" + disputeStatus + "): " + (order.email || paymentIntent),
+      `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>Stripe Dispute Alert (${esc(type)})</h2><p><strong>Buyer:</strong> ${esc(order.email || "-")}<br><strong>Items:</strong> ${esc(items.join(", ") || "-")}<br><strong>Dispute ID:</strong> ${esc(disputeId)}<br><strong>Status:</strong> ${esc(disputeStatus)}<br><strong>Access action:</strong> Suspended pending resolution</p></div>`,
+    );
+  } catch (e) {
+    console.error("dispute alert failed", String(e).slice(0, 200));
+  }
+  return ok({ handled: type, dispute_status: disputeStatus, order_id: order.id });
 }

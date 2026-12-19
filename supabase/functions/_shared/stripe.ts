@@ -12,9 +12,16 @@ export async function priceCents(name: string, fallback: number) {
   return n;
 }
 
+// Mortgage Free Movement has its own Stripe account (STRIPE_SECRET_KEY_MFM,
+// Edge Function secret). Fall back to the legacy shared-account key only if
+// the MFM key is absent, so a missing secret never silently breaks checkout.
+export async function stripeSecretKey(): Promise<string> {
+  return (await cfg("STRIPE_SECRET_KEY_MFM")) || (await cfg("STRIPE_SECRET_KEY"));
+}
+
 async function stripe(path: string, params: Record<string, string>, method = "POST") {
-  const key = await cfg("STRIPE_SECRET_KEY");
-  if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
+  const key = await stripeSecretKey();
+  if (!key) throw new Error("Stripe secret key is not set");
   const url = method === "GET"
     ? "https://api.stripe.com/v1/" + path + "?" + new URLSearchParams(params).toString()
     : "https://api.stripe.com/v1/" + path;
