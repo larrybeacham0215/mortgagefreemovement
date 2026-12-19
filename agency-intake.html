@@ -22,6 +22,13 @@ button:disabled{opacity:.5;cursor:default}.full{width:100%}
 .warn{background:#fff8e6;border:1px solid #f5a300;border-radius:12px;padding:14px 16px;margin:16px 0}
 .video{margin:18px 0}.video video,.walk video{width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:14px;display:block}
 .ryu{background:#fff1f1;border:2px solid #c0392b;border-radius:12px;padding:14px 16px;margin:16px 0}.ryu strong.crit{color:#8a1f1f}
+.ryu{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease}.ryu strong.crit,.ryu .joincallout{transition:color .35s ease,background-color .35s ease,border-color .35s ease}
+.ryu .ryu-state{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:800;background:#c0392b;color:#fff;vertical-align:1px;transition:background-color .35s ease}
+.ryu.verified{background:#e8f7ee;border:3px solid #1f8a4c;box-shadow:0 0 0 4px rgba(31,138,76,.18)}
+.ryu.verified strong.crit{color:#14532d}
+.ryu.verified .ryu-state{background:#1f8a4c}
+.ryu.verified .joincallout{background:#f4fbf6;border-color:#9fd3b3}
+.ryu.verified input#f-ryu{border-color:#1f8a4c}
 .timeline{background:#eef6ff;border:1px solid #9db9dd;border-radius:12px;padding:14px 16px;margin:16px 0}
 .steps{display:flex;gap:6px;margin:18px 0 6px;padding:0;list-style:none}
 .steps li{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:#5a6b7f;position:relative;padding-top:34px;line-height:1.25}
@@ -147,7 +154,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      <p class="fine" style="margin:0">Sign up free in about 2 minutes, copy your homeowner payoff-strategy link from your new dashboard, then come right back to this page and paste it below. Whatever you already typed here is remembered on this device.</p>
      <!-- Signup walkthrough placeholder: a real screen recording of signing up through getting the homeowner link will go here once it is recorded. The generic lesson-3-ryu-simple1.mp4 video was removed at Larry's request. -->
     </div>
-    <label for="f-ryu" style="margin-top:0"><strong class="crit">⚠ Your RYU homeowner link *</strong> (this is how homeowners track back to you)</label>
+    <label for="f-ryu" style="margin-top:0"><strong class="crit"><span id="ryu-ico" aria-hidden="true">⚠</span> Your RYU homeowner link *</strong> <span class="ryu-state" id="ryu-state" role="status" aria-live="polite">Not verified yet</span> (this is how homeowners track back to you)</label>
     <input id="f-ryu" name="ryu_appointment_link" type="url" required placeholder="https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=...&amp;sourceId=...">
     <p class="fine" style="margin:8px 0">Paste the <strong>exact homeowner link from your own RYU partner account</strong>. Do not shorten it, retype it, or remove anything after the "?". We place this exact link behind the QR code in your finished book and throughout your site, checkout, thank-you page, and buyer emails.</p>
     <p style="margin:10px 0 4px"><button type="button" class="secondary" id="test-ryu">Test my RYU link ↗</button> <span class="fine" id="ryu-test-note">Opens your link in a new tab. Confirm your payoff-strategy page loads.</span></p>
@@ -342,6 +349,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var rb=f.querySelector('input[name=owns_domain][value="'+owns+'"]'); if(rb)rb.checked=true;
    f.querySelectorAll('input[type=checkbox]').forEach(function(c){if(d[c.name]!=null)c.checked=(d[c.name]==='yes'||d[c.name]==='true');});
    toggleDomain();
+   if(typeof updateRyuState==='function')updateRyuState();
  }
  function fillChecklist(d){
    ACCTS.forEach(function(k){
@@ -566,7 +574,8 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      var v=box.querySelector('video');
      if(open){try{v.play();}catch(e){}}
      else if(v){v.pause();}
-     b.querySelector('span').textContent=open?'Hide walkthrough video':'Watch walkthrough video';
+     var sp=b.querySelector('span');if(!b.getAttribute('data-label'))b.setAttribute('data-label',sp.textContent);
+     sp.textContent=open?'Hide walkthrough video':b.getAttribute('data-label');
      if(open){try{box.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}}
    };
  });
@@ -620,6 +629,27 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      window.open(v,'_blank','noopener');
    }catch(e){note.textContent='That does not look like your tracked RYU homeowner link yet. Paste the exact https replaceyouruniversity.com / ryupartners.com link with its tracking still attached.';}
  };
+ // RYU link section: red until a link is pasted AND the tested box is ticked, then green
+ function updateRyuState(){
+   var box=document.querySelector('#step1-form .ryu'); if(!box)return;
+   var linkEl=field('ryu_appointment_link'),cb=field('acknowledge_ryu_link_tested');
+   var ok=!!(linkEl&&String(linkEl.value||'').trim())&&!!(cb&&cb.checked);
+   box.classList.toggle('verified',ok);
+   box.setAttribute('data-state',ok?'verified':'unverified');
+   var ico=$('ryu-ico'),st=$('ryu-state');
+   if(ico)ico.textContent=ok?'\u2713':'\u26a0';
+   if(st)st.textContent=ok?'Verified':'Not verified yet';
+ }
+ (function(){
+   var linkEl=field('ryu_appointment_link'),cb=field('acknowledge_ryu_link_tested');
+   ['input','change','keyup','paste','blur'].forEach(function(ev){
+     if(linkEl)linkEl.addEventListener(ev,function(){setTimeout(updateRyuState,0);});
+   });
+   if(cb)cb.addEventListener('change',updateRyuState);
+   var tb=$('test-ryu'); if(tb)tb.addEventListener('click',function(){setTimeout(updateRyuState,0);});
+   updateRyuState();
+ })();
+
  setSteps(1);
 
  // ===== Debra tag-along helper =====
