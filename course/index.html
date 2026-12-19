@@ -632,7 +632,7 @@ if(curLid==='lesson-4-2'){
    }
    html+='<div class="notes">'+paragraphs(item.l.point)+'</div>';
    if(isLastOfModule){
-     html+='<div class="check"><h3>'+esc(item.m.title.split('—')[0].trim())+' checklist</h3><ul>'
+     html+='<div class="check"><h3>'+esc(item.m.title.split(/[:]/)[0].trim())+' checklist</h3><ul>'
        +(item.m.checklist||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
        +'<div class="complete-row"><label><input type="checkbox" id="mod-complete" '+(done[item.m.id]?'checked':'')+((!done[item.m.id]&&item.m.lessons.some(function(l){return !doneLessons()[lessonIdOf(l)];}))?' disabled':'')+'> I completed this module and its checklist</label>'+((!done[item.m.id]&&item.m.lessons.some(function(l){return !doneLessons()[lessonIdOf(l)];}))?' <span class="fine">(unlocks when every lesson in this module is complete)</span>':'')+'</div></div>';
    }

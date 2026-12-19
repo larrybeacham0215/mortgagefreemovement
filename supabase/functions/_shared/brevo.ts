@@ -38,7 +38,7 @@ export async function sendEmail(to: string, subject: string, html: string, extra
 }
 
 export async function addBrevoContact(email: string, firstName: string, lastName: string, tags: string[], listIdOverride?: number, keyOverride?: string, extraAttributes?: Record<string, string>) {
-  // Key lives in private app_config (env only as an override) — same as sendEmail.
+  // Key lives in private app_config (env only as an override): same as sendEmail.
   const key = (keyOverride || Deno.env.get("BREVO_API_KEY") || (await cfg("BREVO_API_KEY")) || "").trim();
   const listId = listIdOverride ? String(listIdOverride) : (Deno.env.get("BREVO_LIST_ID") || (await cfg("BREVO_BOOK_BUYERS_LIST_ID")));
   if (!key) return;
