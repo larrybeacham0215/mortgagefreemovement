@@ -35,9 +35,9 @@
    if(state.bar)state.bar.style.width=Math.min(100,state.percent)+"%";
    if(state.label){
      var fallback=state.label.getAttribute("data-default-label")||
-       "Watch in full — your progress is tracked";
-     state.label.textContent=state.completed?("✓ Completed — "+state.percent+"% watched")
-       :(state.percent>0?state.percent+"% watched — watch in full to complete":fallback);
+       "Watch in full: your progress is tracked";
+     state.label.textContent=state.completed?("✓ Completed: "+state.percent+"% watched")
+       :(state.percent>0?state.percent+"% watched. Watch in full to complete":fallback);
    }
  }
  function applyResult(state,j){
@@ -92,7 +92,7 @@
      var limit=state.maxContiguous+5;
      if(v.currentTime>limit&&v.duration&&limit<v.duration-2){
        state.seekGuard=true;v.currentTime=Math.max(0,state.maxContiguous);
-       if(state.label)state.label.textContent="Please watch in order — skipping ahead doesn't count toward completion.";
+       if(state.label)state.label.textContent="Please watch in order. Skipping ahead doesn't count toward completion.";
        setTimeout(function(){state.seekGuard=false},300);
      }
    });

@@ -146,7 +146,7 @@
     var watchedCount = lessons.filter(function (l) { return watched[l.n]; }).length;
 
     var h = '<div class="lib-hero"><h2>Read it. Hear it. Watch it.</h2>'
-      + "<p>Your personal copies of everything you position — included with your membership so you can "
+      + "<p>Your personal copies of everything you position, included with your membership so you can "
       + "<strong>experience the products exactly as your buyers will</strong>. These copies are for your own "
       + "reading, listening, and learning: please don't share the files or links. The copies your buyers "
       + "receive are installed in your own system during setup, with your own partner link inside.</p></div>";
@@ -164,17 +164,17 @@
             + (DATA.audiobook.full.size_mb ? " (" + esc(DATA.audiobook.full.size_mb) + " MB)" : "") + "</a>" : "")
       + "</div>"
       + '<div class="lib-card"><div class="lib-ic">🎬</div><h3>The FLIP Method - Companion Course</h3>'
-      + "<p>" + lessons.length + " video lessons with a one-page worksheet each — the course your buyers can add after the book.</p>"
+      + "<p>" + lessons.length + " video lessons with a one-page worksheet each: the course your buyers can add after the book.</p>"
       + '<a class="lib-btn" href="#lib-companion">Watch lessons</a></div>'
       + "</div>";
 
     /* Clean clone master (setup asset, member-only) */
     if (DATA.clone_master && DATA.clone_master.download) {
       h += '<section class="lib-section" id="lib-clone-master"><h2>🧩 Your clean master for setup</h2>'
-        + '<p class="lib-sub">This is the clone master your system is built from — included in your product library for setup. '
+        + '<p class="lib-sub">This is the clone master your system is built from, included in your product library for setup. '
         + "It is the same book with <strong>no QR codes and no printed web addresses</strong>: each of the "
         + esc(DATA.clone_master.qr_slots || 18) + " Scan callouts has a blank square where <strong>your</strong> QR code goes. "
-        + "Download it and give it to your Muse with the master prompt (Lesson 3.9) and your Replace Your University link — "
+        + "Download it and give it to your Muse with the master prompt (Lesson 3.9) and your Replace Your University link. "
         + "Muse places your code in every blank square, verifies all of them, and installs your finished edition in your delivery. "
         + "Your personal reading copy above stays Larry's edition; never deliver this clean master itself to your buyers.</p>"
         + '<a class="lib-btn" href="' + safeUrl(DATA.clone_master.download) + '">Download clean master PDF'
@@ -187,7 +187,7 @@
     if (resume && resume.n && chapters.some(function (c) { return c.n === resume.n; })) {
       var rc = chapters.filter(function (c) { return c.n === resume.n; })[0];
       h += '<div class="lib-resume"><strong>Pick up where you left off:</strong> Chapter ' + esc(rc.n)
-        + " — " + esc(rc.title) + (resume.time > 5 ? " at " + esc(fmtTime(resume.time)) : "")
+        + ": " + esc(rc.title) + (resume.time > 5 ? " at " + esc(fmtTime(resume.time)) : "")
         + '<br><button type="button" class="lib-btn" id="lib-resume-btn" style="margin-top:10px">▶ Resume listening</button></div>';
     }
     chapters.forEach(function (c) {
@@ -202,7 +202,7 @@
     /* Companion course */
     h += '<section class="lib-section" id="lib-companion"><h2>🎬 The FLIP Method - Companion Course</h2>'
       + '<p class="lib-sub">' + watchedCount + " of " + lessons.length
-      + " lessons watched on this device. Each lesson follows part of the book — read a chapter, then watch its lesson.</p>";
+      + " lessons watched on this device. Each lesson follows part of the book: read a chapter, then watch its lesson.</p>";
     lessons.forEach(function (l) {
       h += '<div class="lib-row"><h4>Lesson ' + esc(l.n) + ": " + esc(l.title) + "</h4>"
         + (l.goes_with ? '<p class="lib-meta">Goes with ' + esc(l.goes_with) + "</p>" : "")
@@ -213,7 +213,7 @@
     });
     h += "</section>";
 
-    h += '<p class="fine" style="margin-top:24px">For your personal use as a member — please don\'t share these files or links. '
+    h += '<p class="fine" style="margin-top:24px">For your personal use as a member. Please don\'t share these files or links. '
       + "Links refresh for security; if one stops working, tap below for fresh links.</p>"
       + '<p><button type="button" class="secondary" id="lib-refresh">Refresh my links</button></p>';
 
@@ -330,7 +330,7 @@
     nav.className = "lib-nav";
     nav.id = "mfm-library-nav";
     nav.innerHTML = "<h3>📚 Your Product Library</h3>"
-      + "<p>The FLIP Method - eBook · The FLIP Method - Audiobook · The FLIP Method - Companion Course · clean setup master — included with your membership.</p>"
+      + "<p>The FLIP Method - eBook · The FLIP Method - Audiobook · The FLIP Method - Companion Course · clean setup master, included with your membership.</p>"
       + '<button type="button" id="mfm-library-open">Open my library →</button>';
     head.insertAdjacentElement("afterend", nav);
     nav.querySelector("#mfm-library-open").onclick = function () { openLibrary(false); };

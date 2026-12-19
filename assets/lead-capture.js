@@ -28,7 +28,7 @@
     var consent = !!(consentBox && consentBox.checked);
 
     if (!firstName) return setStatus("Please add your first name so we know what to call you.", "error");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setStatus("That email doesn't look quite right — please check it and try again.", "error");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setStatus("That email doesn't look quite right. Please check it and try again.", "error");
     if (!consent) return setStatus("Please tick the consent box so we can email you the videos.", "error");
 
     var utm = {};
@@ -65,8 +65,8 @@
       .then(function (data) {
         setStatus(
           data.duplicate
-            ? "You're already on the list — watch your inbox for Step One and Step Two."
-            : "You're in. Watch your inbox — Step One and Step Two are on their way. If you don't see them in a few minutes, check spam/promotions.",
+            ? "You're already on the list. Watch your inbox for Step One and Step Two."
+            : "You're in. Watch your inbox: Step One and Step Two are on their way. If you don't see them in a few minutes, check spam/promotions.",
           "success"
         );
         form.reset();
