@@ -267,6 +267,20 @@
     .statcard .big{font-size:21px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* Jump buttons: Step One -> Step Two, Step Two -> Get Started */
+  .jumpwrap{text-align:center;margin:24px auto 0}
+  .jumpbtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;text-decoration:none;font-weight:800;font-size:18px;border-radius:999px;padding:14px 30px;min-height:56px;line-height:1.25;box-shadow:0 12px 28px rgba(245,163,0,.28)}
+  .jumpbtn:hover{filter:brightness(1.04)}
+  .jumpbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .jumpbtn .down{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#231600;color:var(--gold2);font-size:17px;line-height:1}
+  #inside{scroll-margin-top:84px}
+  #get-started-cta{scroll-margin-top:84px}
+  @media (max-width:640px){
+    .jumpwrap{margin-top:20px}
+    .jumpbtn{font-size:16.5px;padding:13px 22px;max-width:100%}
+    #inside,#get-started-cta{scroll-margin-top:72px}
+  }
 </style>
 </head>
 <body>
@@ -293,6 +307,9 @@
             <span id="heroVideoProgressLabel" data-progress-label data-default-label="Step One — watch in full; progress is tracked">Step One — watch in full; progress is tracked</span>
             <button class="ccbtn" id="heroVideoCC" data-cc-toggle type="button" aria-pressed="true">CC: On</button>
           </div>
+        </div>
+        <div class="jumpwrap">
+          <a class="jumpbtn" href="#inside" data-jump>Watch Step Two <span class="down" aria-hidden="true">&darr;</span></a>
         </div>
       </div>
       <div class="bookcap">
@@ -369,6 +386,9 @@
             <span data-progress-label data-default-label="Step Two — watch in full; progress is tracked">Step Two — watch in full; progress is tracked</span>
             <button class="ccbtn" data-cc-toggle type="button" aria-pressed="true">CC: On</button>
           </div>
+        </div>
+        <div class="jumpwrap">
+          <a class="jumpbtn" href="#get-started-cta" data-jump>Get Started / Sign Up <span class="down" aria-hidden="true">&darr;</span></a>
         </div>
       </div>
       <div class="bookcap">
@@ -485,7 +505,7 @@
   <div class="wrap">
     <h2>Your first step<br>starts here.</h2>
     <p class="lede">Families are carrying this burden every month, waiting for someone to show them another way. Train from the ground up, work from anywhere, and build at your pace — with front-end product sales through your own checkout when customers buy, 100% of add-on/upsell sale prices kept by you before processor fees and taxes, and $1,000 per enrolled homeowner paid weekly on the back end under the partner’s terms.</p>
-    <a class="goldbox" href="/checkout.html">
+    <a class="goldbox" id="get-started-cta" href="/checkout.html">
       Start Your Training Today
       <span class="huge">Enroll Now</span>
       Training + Launch Kit &middot; No Income Guaranteed
@@ -551,5 +571,21 @@
 <script src="assets/config.js"></script>
 <script src="assets/lead-capture.js"></script>
 <script src="/assets/live-chat.js?v=15" defer></script><script src="/assets/video-tracker.js?v=4" defer></script>
+<script>
+(function(){
+  var links=document.querySelectorAll('a[data-jump]');
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href').slice(1);
+      var t=document.getElementById(id);
+      if(!t) return;
+      e.preventDefault();
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+      if(history.replaceState){history.replaceState(null,'','#'+id);}
+    });
+  });
+})();
+</script>
 </body>
 </html>
