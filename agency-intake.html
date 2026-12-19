@@ -49,6 +49,13 @@ ol.invite{padding-left:22px;margin:8px 0}ol.invite li{margin:6px 0}
 .celebrate{background:#e7f4ec;border:2px solid #1f8a4c;border-radius:14px;padding:20px;margin:16px 0}
 .missing{background:#fff8e6;border:1px solid #f5a300;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}
 .editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#eef3fa;border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.joincallout{background:#fff;border:2px dashed #f5a300;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+fieldset.domainq{border:1px solid #dde5ef;border-radius:12px;padding:12px 16px 14px;margin:20px 0 6px}fieldset.domainq legend{font-weight:800;padding:0 6px}
+label.radio{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:10px 0}label.radio input{width:auto;margin-top:4px;transform:scale(1.25);flex:none}
+.indent{margin:4px 0 10px 30px}.rec{display:inline-block;background:#e7f4ec;color:#14532d;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:4px}
+.fielderr{outline:3px solid #c0392b;outline-offset:1px}
+.status.err{display:block}
+p.status.err.hidden{display:none!important}
 footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
 </style></head>
 <body>
@@ -65,10 +72,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <li id="st-3"><span class="n">3</span>Build starts</li>
   </ol>
 
-  <div class="video" id="welcome-video">
-   <video controls playsinline preload="metadata" poster="/assets/debra-avatar.webp" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/agency-intake-debra1.mp4"></video>
-   <p class="fine" style="margin:8px 2px 0">▶ Watch Debra first (about 3½ minutes): why your RYU link is critical, how your buyers receive their purchase, and the timeline. <em>Note:</em> Debra mentions one long form. This page now splits it into 2 easy steps, and Step 2 shows the invite steps right on each card, so there is nothing to wait for.</p>
-  </div>
+  <!-- Welcome video placeholder: drop the new 60-second welcome video here once the voiceover is ready. The old agency-intake-debra1.mp4 was removed because it described the old single-form intake. -->
   <div class="timeline"><strong>Timeline:</strong> once all 4 accounts are created and our build team is invited, your RYU link is verified, and Stripe is activated, please allow <strong>up to 2 business days</strong>. <strong>You will receive an email when your site is ready.</strong></div>
   <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We only ever get in by invite, and you can remove our access any time.</div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -96,50 +100,45 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <p class="sub">Just the details you already know today. You can edit them later.</p>
    <div class="grid">
     <div><label for="f-full_name">Full name *</label><input id="f-full_name" name="full_name" required autocomplete="name"></div>
-    <div><label for="f-business_name">Business or legal name <span class="opt">(optional, leave blank to use your full name)</span></label><input id="f-business_name" name="business_name" autocomplete="organization"></div>
+    <div><label for="f-business_name">Name you want shown on your site <span class="opt">(optional, leave blank to just use your own name)</span></label><input id="f-business_name" name="business_name" autocomplete="organization"></div>
     <div><label for="f-contact_email">Contact email *</label><input id="f-contact_email" name="contact_email" type="email" required autocomplete="email"></div>
     <div><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
    </div>
-   <label for="f-postal_address">Business mailing address for your footer and legal pages *</label>
-   <input id="f-postal_address" name="postal_address" required autocomplete="street-address" placeholder="Street, city, state, ZIP (a business mailbox is fine)">
+   <label for="f-postal_address">Your mailing address * <span class="opt">(required by law for email and website footers. Your home address, P.O. Box, or business mailbox is totally fine.)</span></label>
+   <input id="f-postal_address" name="postal_address" required autocomplete="street-address" placeholder="Street, city, state, ZIP">
 
    <div class="ryu">
+    <div class="joincallout">
+     <strong>Don't have an RYU partner link yet?</strong>
+     <p style="margin:8px 0 10px"><a class="btn" href="https://ryupartners.com/join?linkId=lp_102454&amp;sourceId=larry-beacham&amp;tenantId=ryupartners" target="_blank" rel="noopener">Sign up free as an RYU Partner ↗</a></p>
+     <p class="fine" style="margin:0">Sign up free in about 2 minutes, copy your homeowner payoff-strategy link from your new dashboard, then come right back to this page and paste it below. Whatever you already typed here is remembered on this device.</p>
+     <!-- Signup walkthrough placeholder: a real screen recording of signing up through getting the homeowner link will go here once it is recorded. The generic lesson-3-ryu-simple1.mp4 video was removed at Larry's request. -->
+    </div>
     <label for="f-ryu" style="margin-top:0"><strong class="crit">⚠ Your RYU homeowner link *</strong> (this is how homeowners track back to you)</label>
     <input id="f-ryu" name="ryu_appointment_link" type="url" required placeholder="https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=...&amp;sourceId=...">
     <p class="fine" style="margin:8px 0">Paste the <strong>exact homeowner link from your own RYU partner account</strong>. Do not shorten it, retype it, or remove anything after the "?". We place this exact link behind the QR code in your finished book and throughout your site, checkout, thank-you page, and buyer emails.</p>
     <p style="margin:10px 0 4px"><button type="button" class="secondary" id="test-ryu">Test my RYU link ↗</button> <span class="fine" id="ryu-test-note">Opens your link in a new tab. Confirm your payoff-strategy page loads.</span></p>
     <label class="check" style="margin-bottom:4px"><input type="checkbox" name="acknowledge_ryu_link_tested" value="yes" required> I tested this exact link, my payoff-strategy page opened, and the tracking after the "?" is still attached. *</label>
-    <details class="walk"><summary>Watch: how to find and copy your RYU homeowner link (about 2 min)</summary>
-     <video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-ryu-simple1.mp4"></video>
-     <p class="fine">Inside your RYU partner account, find your personal homeowner link and copy it exactly as shown. Not an RYU partner yet? Join free through Larry's partner link in your course (Module 3, Partner step), then come back here.</p>
-    </details>
    </div>
 
-   <label for="f-domain_status">Where should your site live? *</label>
-   <select id="f-domain_status" name="domain_status" required>
-    <option value="">Choose...</option>
-    <option value="free_github">Start on the free GitHub Pages address</option>
-    <option value="own_domain">I own a domain</option>
-    <option value="register_domain">I will buy a domain</option>
-   </select>
-   <p class="fine" id="domain-note" style="margin:6px 0 0"></p>
-
-   <div id="domain-fields" class="hidden">
-    <div class="grid">
-     <div><label for="f-domain">Domain name *</label><input id="f-domain" name="domain" placeholder="yournamebooks.com"></div>
-     <div><label for="f-registrar">Where you bought it <span class="opt">(GoDaddy, Porkbun, Cloudflare...)</span></label><input id="f-registrar" name="registrar"></div>
-     <div><label for="f-support_email">Support email shown to buyers</label><input id="f-support_email" name="support_email" type="email" placeholder="Defaults to your contact email"></div>
-     <div><label for="f-forwarding">Inbox that support email forwards to</label><input id="f-forwarding" name="forwarding_destination" type="email" placeholder="Defaults to your contact email"></div>
+   <fieldset class="domainq">
+    <legend>Do you already own a website name (domain)?</legend>
+    <label class="radio"><input type="radio" name="owns_domain" value="no" checked> <span>No, I need a website name (or start me on a free starter address) <span class="rec">Recommended</span></span></label>
+    <div id="domain-ideas" class="indent">
+     <label for="f-domain_ideas">Any website name ideas you like? <span class="opt">(optional, e.g. yournamehome.com)</span></label>
+     <input id="f-domain_ideas" name="domain_ideas" placeholder="yournamehome.com">
+     <p class="fine">No worries at all. We will either help you register a domain in your name (about $12/year) or launch you on a free starter web address right away so nothing slows you down.</p>
     </div>
-    <label for="f-existing">Does your domain already receive email?</label>
-    <select id="f-existing" name="existing_domain_email">
-     <option value="">Choose...</option>
-     <option value="no">No email on this domain yet</option>
-     <option value="yes">Yes, keep my existing email working</option>
-     <option value="unsure">Not sure, please check before changing anything</option>
-    </select>
-    <p class="fine">We never change your domain settings without your approval.</p>
-   </div>
+    <label class="radio"><input type="radio" name="owns_domain" value="yes"> <span>Yes, I already own a website name</span></label>
+    <div id="domain-fields" class="indent hidden">
+     <div class="grid">
+      <div><label for="f-domain">Your domain name *</label><input id="f-domain" name="domain" placeholder="e.g. yournamebooks.com"></div>
+      <div><label for="f-registrar">Where you bought it <span class="opt">(optional)</span></label><input id="f-registrar" name="registrar" placeholder="e.g. GoDaddy, Namecheap, Google/Squarespace"></div>
+     </div>
+     <p class="fine">We never change your domain settings without your approval.</p>
+    </div>
+   </fieldset>
+   <input type="hidden" name="domain_status" value="free_github">
 
    <h2 style="margin-top:26px">Quick acknowledgments</h2>
    <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> <span>I will never send passwords or secret keys. Access is by invite only. *</span></label>
@@ -149,6 +148,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> <span>Nothing goes live and no domain changes happen without my approval.</span></label>
    <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> <span>Setup handles the technical build. It does not guarantee sales, income, or enrollments.</span></label>
 
+   <p class="status err hidden" id="step1-error" role="alert"></p>
    <p style="margin-top:22px"><button type="submit" id="step1-btn" class="full">Save &amp; Open My Setup Checklist</button></p>
    <p class="fine">We will email you a link to your checklist so you can finish on a laptop anytime. Questions: hello@mortgagefreemovement.com or live chat.</p>
   </form>
@@ -297,6 +297,9 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      var el=f.elements[k]; if(el&&d[k]!=null)el.value=d[k];
    });
    if(!d.business_name&&d.legal_name&&f.elements.business_name)f.elements.business_name.value=d.legal_name;
+   if(d.domain_ideas&&f.elements.domain_ideas)f.elements.domain_ideas.value=d.domain_ideas;
+   var owns=(d.domain_status==='own_domain')?'yes':'no';
+   var rb=f.querySelector('input[name=owns_domain][value="'+owns+'"]'); if(rb)rb.checked=true;
    f.querySelectorAll('input[type=checkbox]').forEach(function(c){if(d[c.name]!=null)c.checked=(d[c.name]==='yes'||d[c.name]==='true');});
    toggleDomain();
  }
@@ -317,15 +320,38 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    refreshProgress();
  }
  function toggleDomain(){
-   var v=field('domain_status').value;
-   $('domain-fields').classList.toggle('hidden',v!=='own_domain');
-   $('domain-note').textContent=v==='free_github'?'Your site launches on a free username.github.io address inside your own GitHub account. You can connect your own domain later.':v==='register_domain'?'No problem. We start on the free GitHub address and connect your domain once you buy it.':v==='own_domain'?'Great. Tell us the domain below. We never change your domain settings without your approval.':'';
+   var yes=document.querySelector('input[name=owns_domain][value=yes]');
+   var own=!!(yes&&yes.checked);
+   $('domain-fields').classList.toggle('hidden',!own);
+   $('domain-ideas').classList.toggle('hidden',own);
+   var ds=document.querySelector('#step1-form input[name=domain_status]');
+   if(ds)ds.value=own?'own_domain':'free_github';
  }
  function step1Data(){
    var f=$('step1-form'),d={};
    new FormData(f).forEach(function(v,k){d[k]=String(v);});
    f.querySelectorAll('input[type=checkbox]').forEach(function(c){d[c.name]=c.checked?'yes':'false';});
+   delete d.owns_domain;
+   toggleDomain();
+   d.domain_status=document.querySelector('#step1-form input[name=domain_status]').value;
+   if(d.ryu_appointment_link)d.ryu_appointment_link=normalizeLink(d.ryu_appointment_link);
    return d;
+ }
+ function normalizeLink(v){
+   v=String(v||'').trim().replace(/^[<\"']+|[>\"'.,]+$/g,'');
+   if(v&&!/^https?:\/\//i.test(v))v='https://'+v.replace(/^\/+/, '');
+   return v.replace(/^http:\/\//i,'https://');
+ }
+ var DRAFT_KEY='mfm_dfy_step1_draft';
+ function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(step1Data()));}catch(e){}}
+ function loadDraft(){try{return JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch(e){return null;}}
+ function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+ function step1Error(msg,fname){
+   var box=$('step1-error');box.classList.remove('hidden');box.style.display='block';box.textContent=msg;
+   document.querySelectorAll('#step1-form .fielderr').forEach(function(x){x.classList.remove('fielderr');});
+   var el=fname?document.querySelector('#step1-form [name="'+fname+'"]'):null;
+   if(el){el.classList.add('fielderr');try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}try{el.focus({preventScroll:true});}catch(e){}}
+   else box.scrollIntoView({behavior:'smooth',block:'center'});
  }
  function checklistData(){
    var d={help_notes:field('help_notes').value};
@@ -401,6 +427,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    $('order-pill').textContent='Order '+ORDER.order_number+' · '+ORDER.status.replace(/_/g,' ');
    fillStep1(d);fillChecklist(d);
    if(!d.contact_email&&r.data.email&&!field('contact_email').value)field('contact_email').value=r.data.email;
+   if(!d.step1_saved_at&&!ORDER.intake_submitted_at){var draft=loadDraft();if(draft){fillStep1(draft);if(!field('contact_email').value&&r.data.email)field('contact_email').value=r.data.email;}}
    var st=ORDER.status;
    if(['ready_to_build','in_progress','awaiting_customer','in_review','delivered'].indexOf(st)>=0){showDone();return;}
    if(d.step1_saved_at||ORDER.intake_submitted_at){showStep2();return;}
@@ -410,21 +437,34 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  $('step1-form').addEventListener('submit',async function(e){
    e.preventDefault();
    if(previewOnly)return;
+   var data=step1Data();
+   saveDraft();
+   $('step1-error').classList.add('hidden');
+   var miss=[['full_name','your full name'],['contact_email','your contact email'],['phone','your phone number'],['postal_address','your mailing address']];
+   for(var i=0;i<miss.length;i++){if(!String(data[miss[i][0]]||'').trim()){step1Error('Please enter '+miss[i][1]+'.',miss[i][0]);return;}}
+   if(!data.ryu_appointment_link){step1Error('Please paste your RYU homeowner link. If you do not have one yet, use the "Sign up free as an RYU Partner" button above, then come back and paste your link.','ryu_appointment_link');return;}
+   if(data.acknowledge_ryu_link_tested!=='yes'){step1Error('Please click "Test my RYU link", confirm your payoff-strategy page opened, then tick the box under it.','acknowledge_ryu_link_tested');return;}
+   if(data.domain_status==='own_domain'&&!String(data.domain||'').trim()){step1Error('Please enter the website name (domain) you own, like yournamebooks.com.','domain');return;}
+   var acks=['acknowledge_no_passwords','acknowledge_own_accounts','acknowledge_replicated_setup','acknowledge_refund_policy'];
+   for(var j=0;j<acks.length;j++){if(data[acks[j]]!=='yes'){step1Error('Please tick all four boxes under "Quick acknowledgments".',acks[j]);return;}}
    var btn=$('step1-btn');btn.disabled=true;btn.textContent='Saving...';
-   var r=await agency({action:'save_step1',session_id:sessionId,intake:step1Data()});
+   var r;
+   try{r=await agency({action:'save_step1',session_id:sessionId,intake:data});}
+   catch(err){r={ok:false,data:{error:'Could not reach the server. Check your connection and tap the button again. Your answers are still here.'}};}
    btn.disabled=false;btn.textContent='Save & Open My Setup Checklist';
-   if(r.data.ok){
-     ORDER=r.data.order;fillChecklist(intake());showStep2();
+   if(r.data&&r.data.ok&&r.data.order){
+     ORDER=r.data.order;clearDraft();
+     try{fillChecklist(intake());}catch(e){}
+     showStep2();
      show(r.data.email_sent?'Saved! We emailed you a link to this checklist so you can continue on a laptop anytime.':'Step 1 saved. Now your 4-account checklist.','ok');
    }else{
-     show(r.data.error||'Could not save. Please check your details and try again.','err');
-     if(r.data.field){var el=field(r.data.field);if(el){el.focus();}}
-     window.scrollTo(0,0);
+     step1Error((r.data&&r.data.error)||'Could not save. Please check your details and try again.',r.data&&r.data.field);
    }
  });
+ $('step1-form').addEventListener('input',saveDraft);
+ $('step1-form').addEventListener('change',function(){toggleDomain();saveDraft();});
  $('edit-step1').onclick=function(){fillStep1(intake());showStep1();};
- field('domain_status').addEventListener('change',toggleDomain);
-
+ 
  async function saveChecklist(manual){
    if(previewOnly)return;
    if(saving){dirty=true;return;}
@@ -484,7 +524,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    else show('That reset email could not be sent just now. Check the email and try again.','err');
  };
  document.getElementById('test-ryu').onclick=function(){
-   var v=(field('ryu_appointment_link').value||'').trim();
+   var v=normalizeLink(field('ryu_appointment_link').value);field('ryu_appointment_link').value=v;
    var note=$('ryu-test-note');
    try{var u=new URL(v);if(u.protocol!=='https:')throw 0;
      if(!/(^|\.)(replaceyouruniversity|ryupartners)\.com$/i.test(u.hostname))throw 1;

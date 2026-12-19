@@ -366,9 +366,17 @@ Deno.serve(async (req) => {
         if (k.startsWith("acknowledge_")) intake[k] = yes(raw[k]) ? "yes" : "false";
         else intake[k] = clean(raw[k], 2000);
       }
+      // The simplified Step 1 no longer asks a hosting question: a missing choice means "no website name yet".
+      if (!intake.domain_status) intake.domain_status = prev.domain_status || "free_github";
+      if ("domain_ideas" in raw) intake.domain_ideas = clean(raw.domain_ideas, 500);
+      if (intake.ryu_appointment_link) {
+        let link = intake.ryu_appointment_link.trim().replace(/^[<"']+|[>"'.,]+$/g, "");
+        if (link && !/^https?:\/\//i.test(link)) link = "https://" + link.replace(/^\/+/, "");
+        intake.ryu_appointment_link = link.replace(/^http:\/\//i, "https://");
+      }
       const need: [string, string][] = [["full_name", "your full name"], ["contact_email", "your contact email"],
-        ["phone", "your phone number"], ["postal_address", "your business mailing address"],
-        ["ryu_appointment_link", "your RYU homeowner link"], ["domain_status", "your domain choice"]];
+        ["phone", "your phone number"], ["postal_address", "your mailing address"],
+        ["ryu_appointment_link", "your RYU homeowner link (if you do not have one yet, use the RYU Partner sign-up button on the page)"]];
       for (const [f, label] of need) if (!intake[f]) return json({ ok: false, error: "Please provide " + label + ".", field: f }, 400, origin);
       if (!EMAIL_RE.test(intake.contact_email)) return json({ ok: false, error: "Please provide a valid contact email.", field: "contact_email" }, 400, origin);
       if (!["own_domain", "free_github", "register_domain"].includes(intake.domain_status)) {
@@ -391,7 +399,8 @@ Deno.serve(async (req) => {
         for (const f of ["support_email", "forwarding_destination"]) {
           if (!EMAIL_RE.test(intake[f] || "")) return json({ ok: false, error: "Please provide a valid email for " + f.replace(/_/g, " ") + ".", field: f }, 400, origin);
         }
-        if (!intake.existing_domain_email) return json({ ok: false, error: "Please tell us whether your domain already receives email.", field: "existing_domain_email" }, 400, origin);
+        // No longer asked on the simplified Step 1. Default to "unsure" so we check before touching DNS.
+        if (!intake.existing_domain_email) intake.existing_domain_email = "unsure";
       } else {
         // Free GitHub address or buying later: buyer-facing support email and forwarding default to the contact email.
         intake.support_email = intake.contact_email;
