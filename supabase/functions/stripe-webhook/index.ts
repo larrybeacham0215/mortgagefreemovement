@@ -241,137 +241,195 @@ async function ensureCourseAccount(email: string, firstName: string): Promise<st
 
 // Handles charge.refunded and charge.dispute.{created,updated,closed}.
 // Full refund revokes that order's items only; partial refunds keep access and
-// flag Larry; disputes suspend access until closed in our favor ("won").
+// flag Larry; disputes suspend access until closed in our favor ("won" or
+// "warning_closed"). course_access.status only allows active, revoked, test
+// and suspended, so a refund sets "revoked" and an open dispute "suspended".
+// Every database write is checked; on failure the webhook returns 500 so
+// Stripe retries the event instead of silently leaving access open.
+type DbClient = ReturnType<typeof db>;
+
+function idOf(v: unknown): string {
+  if (typeof v === "string") return v;
+  if (v && typeof v === "object" && typeof (v as Record<string, unknown>).id === "string") return String((v as Record<string, unknown>).id);
+  return "";
+}
+
+function check(res: { error: { message?: string } | null }, what: string) {
+  if (res?.error) throw new Error(what + " failed: " + String(res.error.message || "database error"));
+}
+
+const restoreStatus = (prev: unknown, fallback: string) =>
+  typeof prev === "string" && ["active", "test"].includes(prev) ? prev : fallback;
+
+// Course access follows ALL of the buyer's course orders, so refunding or
+// disputing one order never removes access the buyer still holds through
+// another paid course order. Owner grants are never changed here.
+async function syncCourseAccess(client: DbClient, email: string, now: string): Promise<string> {
+  if (!email) return "no email";
+  const { data: ca, error: caErr } = await client.from("course_access").select("status, source, status_before_dispute").eq("email", email).maybeSingle();
+  check({ error: caErr }, "course access lookup");
+  if (!ca) return "no course access row";
+  if (ca.source === "owner") return "kept (owner grant)";
+  const { data: courseOrders, error: coErr } = await client.from("orders").select("status").eq("email", email).contains("items", ["remote_mpa_course"]);
+  check({ error: coErr }, "course orders lookup");
+  const statuses: string[] = (courseOrders ?? []).map((o: { status: string }) => o.status);
+  const stillPaid = statuses.some((s) => ["paid", "partially_refunded"].includes(s));
+  const stillDisputed = statuses.some((s) => s === "disputed");
+  const current = String(ca.status || "");
+
+  if (stillPaid) {
+    if (current === "suspended") {
+      check(await client.from("course_access").update({ status: restoreStatus(ca.status_before_dispute, "active"), updated_at: now }).eq("email", email), "course access restore");
+      return "restored";
+    }
+    return "kept (" + current + ")";
+  }
+  if (stillDisputed) {
+    if (["active", "test"].includes(current)) {
+      check(await client.from("course_access").update({ status: "suspended", status_before_dispute: ca.status_before_dispute || current, updated_at: now }).eq("email", email), "course access suspend");
+      return "suspended";
+    }
+    return "unchanged (" + current + ")";
+  }
+  // No paid and no open disputed course order left: refunded or dispute lost.
+  if (current === "suspended") {
+    check(await client.from("course_access").update({ status: "revoked", updated_at: now }).eq("email", email), "course access revoke");
+    return "revoked";
+  }
+  if (["active", "test"].includes(current)) {
+    check(await client.from("course_access").update({ status: "revoked", updated_at: now }).eq("email", email), "course access revoke");
+    return "revoked";
+  }
+  return "unchanged (" + current + ")";
+}
+
 async function handlePaymentEvent(event: Record<string, unknown>): Promise<Response> {
   const type = String(event.type || "");
   const obj = ((event.data as Record<string, unknown>)?.object || {}) as Record<string, unknown>;
-  const paymentIntent = typeof obj.payment_intent === "string" ? obj.payment_intent : "";
+  const paymentIntent = idOf(obj.payment_intent);
   if (!paymentIntent) return ok({ ignored: "no payment_intent", type });
 
   const client = db();
   const now = new Date().toISOString();
-  const { data: order } = await client
+  const { data: orders, error: orderErr } = await client
     .from("orders")
-    .select("id, email, first_name, items, amount_cents, status, status_before_dispute, stripe_session_id")
+    .select("id, email, first_name, items, amount_cents, status, status_before_dispute, dispute_id, stripe_session_id")
     .eq("stripe_payment_intent", paymentIntent)
-    .maybeSingle();
+    .order("created_at", { ascending: true })
+    .limit(1);
+  check({ error: orderErr }, "order lookup");
+  const order = orders?.[0];
 
   if (!order) return ok({ ignored: "order not found", type, payment_intent: paymentIntent });
   const items: string[] = Array.isArray(order.items) ? order.items : [];
+  const email = String(order.email || "");
 
   if (type === "charge.refunded") {
     const amountTotal = typeof obj.amount === "number" ? obj.amount : (order.amount_cents ?? 0);
     const amountRefunded = typeof obj.amount_refunded === "number" ? obj.amount_refunded : 0;
-    const fullRefund = amountTotal > 0 && amountRefunded >= amountTotal;
+    const fullRefund = obj.refunded === true || (amountTotal > 0 && amountRefunded >= amountTotal);
     const nextStatus = fullRefund ? "refunded" : "partially_refunded";
 
-    await client.from("orders").update({
+    check(await client.from("orders").update({
       refunded_amount_cents: amountRefunded,
       status: nextStatus,
       payment_event_at: now,
-    }).eq("id", order.id);
+    }).eq("id", order.id), "order refund update");
 
-    if (fullRefund) {
-      if (items.includes("remote_mpa_course") && order.email) {
-        await client.from("course_access")
-          .update({ status: "refunded", updated_at: now })
-          .eq("email", order.email);
-      }
-      if (items.includes("agency_setup")) {
-        await client.from("agency_orders")
-          .update({ status: "cancelled", refunded_amount_cents: amountRefunded, updated_at: now })
-          .eq("stripe_payment_intent", paymentIntent);
-      }
-    } else if (items.includes("agency_setup")) {
-      await client.from("agency_orders")
-        .update({ refunded_amount_cents: amountRefunded, updated_at: now })
-        .eq("stripe_payment_intent", paymentIntent);
+    let courseAction = "not a course order";
+    if (fullRefund && items.includes("remote_mpa_course")) {
+      courseAction = await syncCourseAccess(client, email, now);
+    }
+    if (items.includes("agency_setup")) {
+      check(await client.from("agency_orders")
+        .update(fullRefund
+          ? { status: "cancelled", refunded_amount_cents: amountRefunded, updated_at: now }
+          : { refunded_amount_cents: amountRefunded, updated_at: now })
+        .eq("stripe_payment_intent", paymentIntent), "agency order refund update");
     }
 
     try {
       await sendEmail(
         ADMIN_EMAIL,
         (fullRefund ? "Full refund processed: " : "Partial refund processed: ") + (order.email || paymentIntent),
-        `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>${fullRefund ? "Full Refund" : "Partial Refund"}</h2><p><strong>Buyer:</strong> ${esc(order.email || "-")}<br><strong>Items:</strong> ${esc(items.join(", ") || "-")}<br><strong>Refunded:</strong> ${esc(fmtUsd(amountRefunded))} of ${esc(fmtUsd(amountTotal))}<br><strong>Access action:</strong> ${fullRefund ? "Revoked for this order" : "Kept active (partial refund)"}</p></div>`,
+        "<div style=\"font-family:Arial,sans-serif;font-size:15px\"><h2>" + (fullRefund ? "Full Refund" : "Partial Refund") + "</h2><p><strong>Buyer:</strong> " + esc(order.email || "-") + "<br><strong>Items:</strong> " + esc(items.join(", ") || "-") + "<br><strong>Refunded:</strong> " + esc(fmtUsd(amountRefunded)) + " of " + esc(fmtUsd(amountTotal)) + "<br><strong>Access action:</strong> " + (fullRefund ? "Revoked for this order" : "Kept active (partial refund)") + (items.includes("remote_mpa_course") ? "<br><strong>Course access:</strong> " + esc(courseAction) : "") + "</p></div>",
       );
     } catch (e) {
       console.error("refund alert failed", String(e).slice(0, 200));
     }
-    return ok({ handled: type, full_refund: fullRefund, order_id: order.id });
+    return ok({ handled: type, full_refund: fullRefund, order_id: order.id, course_access: courseAction });
   }
 
   // Dispute events: charge.dispute.created, charge.dispute.updated, charge.dispute.closed
   const disputeId = String(obj.id || "");
   const disputeStatus = String(obj.status || "");
+  const closedInOurFavor = disputeStatus === "won" || disputeStatus === "warning_closed";
+  const isClosed = type === "charge.dispute.closed" || closedInOurFavor || disputeStatus === "lost";
 
-  if (type === "charge.dispute.closed") {
-    const won = disputeStatus === "won";
+  if (isClosed) {
+    const won = closedInOurFavor;
     const nextOrderStatus = won ? (order.status_before_dispute || "paid") : "dispute_lost";
-    await client.from("orders").update({
+    check(await client.from("orders").update({
       status: nextOrderStatus,
       dispute_id: disputeId || null,
       dispute_status: disputeStatus || null,
       payment_event_at: now,
-    }).eq("id", order.id);
+    }).eq("id", order.id), "order dispute close update");
 
-    if (items.includes("remote_mpa_course") && order.email) {
-      const { data: ca } = await client.from("course_access").select("status_before_dispute").eq("email", order.email).maybeSingle();
-      await client.from("course_access").update({
-        status: won ? (ca?.status_before_dispute || "active") : "revoked",
-        updated_at: now,
-      }).eq("email", order.email);
+    let courseAction = "not a course order";
+    if (items.includes("remote_mpa_course")) {
+      courseAction = await syncCourseAccess(client, email, now);
     }
     if (items.includes("agency_setup")) {
       const { data: ao } = await client.from("agency_orders").select("status_before_dispute").eq("stripe_payment_intent", paymentIntent).maybeSingle();
-      await client.from("agency_orders").update({
+      check(await client.from("agency_orders").update({
         status: won ? (ao?.status_before_dispute || "paid_awaiting_intake") : "cancelled",
         dispute_id: disputeId || null,
         dispute_status: disputeStatus || null,
         updated_at: now,
-      }).eq("stripe_payment_intent", paymentIntent);
+      }).eq("stripe_payment_intent", paymentIntent), "agency dispute close update");
     }
 
     try {
       await sendEmail(
         ADMIN_EMAIL,
         "Stripe dispute closed (" + disputeStatus + "): " + (order.email || paymentIntent),
-        `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>Stripe Dispute Closed (${esc(disputeStatus)})</h2><p><strong>Buyer:</strong> ${esc(order.email || "-")}<br><strong>Items:</strong> ${esc(items.join(", ") || "-")}<br><strong>Dispute ID:</strong> ${esc(disputeId)}<br><strong>Access action:</strong> ${won ? "Restored" : "Revoked"}</p></div>`,
+        "<div style=\"font-family:Arial,sans-serif;font-size:15px\"><h2>Stripe Dispute Closed (" + esc(disputeStatus) + ")</h2><p><strong>Buyer:</strong> " + esc(order.email || "-") + "<br><strong>Items:</strong> " + esc(items.join(", ") || "-") + "<br><strong>Dispute ID:</strong> " + esc(disputeId) + "<br><strong>Access action:</strong> " + (won ? "Restored" : "Revoked") + (items.includes("remote_mpa_course") ? "<br><strong>Course access:</strong> " + esc(courseAction) : "") + "</p></div>",
       );
     } catch (e) {
       console.error("dispute closed alert failed", String(e).slice(0, 200));
     }
-    return ok({ handled: type, dispute_status: disputeStatus, order_id: order.id });
+    return ok({ handled: type, dispute_status: disputeStatus, order_id: order.id, course_access: courseAction });
   }
 
-  // charge.dispute.created or charge.dispute.updated (suspend until resolved)
-  await client.from("orders").update({
-    status_before_dispute: order.status_before_dispute || order.status || "paid",
+  // charge.dispute.created or charge.dispute.updated while still open.
+  // A late "updated" must not reopen a dispute that already closed as lost or a refunded order.
+  if (["dispute_lost", "refunded"].includes(order.status)) {
+    return ok({ ignored: "order already closed", type, order_status: order.status });
+  }
+  check(await client.from("orders").update({
+    status_before_dispute: order.status === "disputed" ? (order.status_before_dispute || "paid") : (order.status || "paid"),
     status: "disputed",
     dispute_id: disputeId || null,
     dispute_status: disputeStatus || null,
     payment_event_at: now,
-  }).eq("id", order.id);
+  }).eq("id", order.id), "order dispute update");
 
-  if (items.includes("remote_mpa_course") && order.email) {
-    const { data: ca } = await client.from("course_access").select("status, status_before_dispute").eq("email", order.email).maybeSingle();
-    if (ca) {
-      await client.from("course_access").update({
-        status_before_dispute: ca.status_before_dispute || ca.status || "active",
-        status: "disputed",
-        updated_at: now,
-      }).eq("email", order.email);
-    }
+  let courseAction = "not a course order";
+  if (items.includes("remote_mpa_course")) {
+    courseAction = await syncCourseAccess(client, email, now);
   }
   if (items.includes("agency_setup")) {
     const { data: ao } = await client.from("agency_orders").select("status, status_before_dispute").eq("stripe_payment_intent", paymentIntent).maybeSingle();
-    if (ao) {
-      await client.from("agency_orders").update({
+    if (ao && ao.status !== "cancelled") {
+      // "cancelled" blocks the intake form; the prior status is restored if the dispute is won.
+      check(await client.from("agency_orders").update({
         status_before_dispute: ao.status_before_dispute || ao.status || "paid_awaiting_intake",
-        status: "disputed",
+        status: "cancelled",
         dispute_id: disputeId || null,
         dispute_status: disputeStatus || null,
         updated_at: now,
-      }).eq("stripe_payment_intent", paymentIntent);
+      }).eq("stripe_payment_intent", paymentIntent), "agency dispute update");
     }
   }
 
@@ -379,10 +437,10 @@ async function handlePaymentEvent(event: Record<string, unknown>): Promise<Respo
     await sendEmail(
       ADMIN_EMAIL,
       "Stripe dispute opened (" + disputeStatus + "): " + (order.email || paymentIntent),
-      `<div style="font-family:Arial,sans-serif;font-size:15px"><h2>Stripe Dispute Alert (${esc(type)})</h2><p><strong>Buyer:</strong> ${esc(order.email || "-")}<br><strong>Items:</strong> ${esc(items.join(", ") || "-")}<br><strong>Dispute ID:</strong> ${esc(disputeId)}<br><strong>Status:</strong> ${esc(disputeStatus)}<br><strong>Access action:</strong> Suspended pending resolution</p></div>`,
+      "<div style=\"font-family:Arial,sans-serif;font-size:15px\"><h2>Stripe Dispute Alert (" + esc(type) + ")</h2><p><strong>Buyer:</strong> " + esc(order.email || "-") + "<br><strong>Items:</strong> " + esc(items.join(", ") || "-") + "<br><strong>Dispute ID:</strong> " + esc(disputeId) + "<br><strong>Status:</strong> " + esc(disputeStatus) + "<br><strong>Access action:</strong> Suspended pending resolution</p></div>",
     );
   } catch (e) {
     console.error("dispute alert failed", String(e).slice(0, 200));
   }
-  return ok({ handled: type, dispute_status: disputeStatus, order_id: order.id });
+  return ok({ handled: type, dispute_status: disputeStatus, order_id: order.id, course_access: courseAction });
 }
