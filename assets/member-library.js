@@ -1,4 +1,4 @@
-/* Mortgage Free Movement — member product library (join course back office).
+/* Mortgage Free Movement: member product library (join course back office).
    Personal-consumption copies of the ebook, audiobook, and companion course
    for signed-in Remote MPS members. This file only adds UI: entitlement and
    short-lived signed links come from the existing `access` Edge Function
@@ -146,10 +146,41 @@
     var watchedCount = lessons.filter(function (l) { return watched[l.n]; }).length;
 
     var h = '<div class="lib-hero"><h2>Read it. Hear it. Watch it.</h2>'
-      + "<p>Your personal copies of everything you position, included with your membership so you can "
-      + "<strong>experience the products exactly as your buyers will</strong>. These copies are for your own "
-      + "reading, listening, and learning: please don't share the files or links. The copies your buyers "
+      + "<p>Your copies of everything you position, included with your membership so you can "
+      + "<strong>experience the products exactly as your buyers will</strong>, and so you can hand the files to Muse for your setup. "
+      + "As a certified member, you have full rights to install and resell these products on your own funnel. "
+      + "Please just don't post the raw files or links publicly. The copies your buyers "
       + "receive are installed in your own system during setup, with your own partner link inside.</p></div>";
+
+    /* One-place download list: the 3 packages to hand Muse in Lesson 3.9 */
+    h += '<section class="lib-section" id="lib-muse-files" style="border:3px solid #2456a6;border-radius:14px;padding:6px 16px 16px;margin-top:18px;background:#f5f9ff">'
+      + '<h2>🧰 Download these 3 packages to give Muse (Lesson 3.9)</h2>'
+      + '<p class="lib-sub">Before Lesson 3.9, download everything in this box, save it all in one folder on your computer (for example, a folder named <strong>Muse files</strong>), then attach those files to Muse together with the Master Build Prompt. Every file you need is right here.</p>';
+    var pk = 'margin:10px 0;padding:12px 14px;border:1px solid #c9d8ee;border-radius:12px;background:#fff';
+    h += '<div style="' + pk + '"><h4 style="margin:0 0 6px">Package 1 of 3: Clean no-QR book master PDF</h4>'
+      + '<p class="lib-meta">Larry\'s book with blank squares where YOUR QR code goes. Give Muse this file, not the eBook "Download PDF" further down (that one is Larry\'s reading copy).</p>'
+      + (DATA.clone_master && DATA.clone_master.download
+          ? '<a class="lib-btn" href="' + safeUrl(DATA.clone_master.download) + '">Download clean master PDF' + (DATA.clone_master.pages ? " (" + esc(DATA.clone_master.pages) + " pages)" : "") + '</a>'
+          : '<span class="lib-meta">Tap "Refresh my links" below if this download is missing.</span>')
+      + '</div>';
+    h += '<div style="' + pk + '"><h4 style="margin:0 0 6px">Package 2 of 3: Audiobook</h4>'
+      + '<p class="lib-meta">The whole audiobook in one file.</p>'
+      + (DATA.audiobook && DATA.audiobook.full && DATA.audiobook.full.download
+          ? '<a class="lib-btn" href="' + safeUrl(DATA.audiobook.full.download) + '">Download full audiobook' + (DATA.audiobook.full.size_mb ? " (" + esc(DATA.audiobook.full.size_mb) + " MB)" : "") + '</a>'
+          : '<span class="lib-meta">Tap "Refresh my links" below if this download is missing.</span>')
+      + '</div>';
+    h += '<div style="' + pk + '"><h4 style="margin:0 0 6px">Package 3 of 3: Companion-course files (' + lessons.length + ' videos + ' + lessons.length + ' worksheets)</h4>'
+      + '<p class="lib-meta">Download each video and its worksheet. Tip: on a phone, use a computer for these downloads if you can, so the files are easy to attach to Muse.</p>';
+    lessons.forEach(function (l) {
+      var nn = String(l.n).padStart(2, "0");
+      h += '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid #eef3fa;padding:8px 0"><span style="flex:1 1 220px;font-weight:700">Lesson ' + esc(l.n) + ": " + esc(l.title) + '</span>'
+        + (l.play ? '<a class="lib-btn lib-video-dl" style="margin:0" href="' + safeUrl(l.play) + '" download="FLIP-Method-Companion-Course-Lesson-' + esc(nn) + '.mp4" data-filename="FLIP-Method-Companion-Course-Lesson-' + esc(nn) + '.mp4">Download video</a>' : "")
+        + (l.sheet ? '<a class="lib-btn secondary" style="margin:0" href="' + safeUrl(l.sheet) + '" download="FLIP-Method-Companion-Course-Lesson-' + esc(nn) + '-Worksheet.pdf">Download worksheet (PDF)</a>' : "")
+        + '</div>';
+    });
+    h += '</div>'
+      + '<p class="lib-meta" style="margin:10px 0 0">Done? You should have ' + (2 + lessons.length * 2) + ' files in your folder: 1 clean master PDF, 1 audiobook, ' + lessons.length + ' videos, and ' + lessons.length + ' worksheets. Then go to Lesson 3.9.</p>'
+      + '</section>';
 
     h += '<div class="lib-cards">'
       + '<div class="lib-card"><img class="lib-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover by Larry Beacham" width="640" height="874"><h3>The FLIP Method - eBook</h3>'
@@ -164,8 +195,8 @@
             + (DATA.audiobook.full.size_mb ? " (" + esc(DATA.audiobook.full.size_mb) + " MB)" : "") + "</a>" : "")
       + "</div>"
       + '<div class="lib-card"><div class="lib-ic">🎬</div><h3>The FLIP Method - Companion Course</h3>'
-      + "<p>" + lessons.length + " video lessons with a one-page worksheet each: the course your buyers can add after the book.</p>"
-      + '<a class="lib-btn" href="#lib-companion">Watch lessons</a></div>'
+      + "<p>" + lessons.length + " video lessons with a one-page worksheet each: the course your buyers can add after the book. Download every video and worksheet below to give to Muse (Lesson 3.9).</p>"
+      + '<a class="lib-btn" href="#lib-companion">Watch or download lessons</a></div>'
       + "</div>";
 
     /* Clean clone master (setup asset, member-only) */
@@ -202,18 +233,23 @@
     /* Companion course */
     h += '<section class="lib-section" id="lib-companion"><h2>🎬 The FLIP Method - Companion Course</h2>'
       + '<p class="lib-sub">' + watchedCount + " of " + lessons.length
-      + " lessons watched on this device. Each lesson follows part of the book: read a chapter, then watch its lesson.</p>";
+      + " lessons watched on this device. Each lesson follows part of the book: read a chapter, then watch its lesson.</p>"
+      + '<p class="lib-sub"><strong>Setting up your funnel?</strong> Lesson 3.9 asks you to give Muse the companion-course files. '
+      + 'Use <strong>Download video</strong> and <strong>Download worksheet (PDF)</strong> under each lesson, save them to one folder, and attach that folder\'s files to Muse with the master prompt.</p>';
     lessons.forEach(function (l) {
       h += '<div class="lib-row"><h4>Lesson ' + esc(l.n) + ": " + esc(l.title) + "</h4>"
         + (l.goes_with ? '<p class="lib-meta">Goes with ' + esc(l.goes_with) + "</p>" : "")
         + '<video controls playsinline preload="none" data-lesson="' + esc(l.n) + '" src="' + safeUrl(l.play) + '"></video>'
-        + (l.sheet ? '<a class="lib-dl" href="' + safeUrl(l.sheet) + '">Download worksheet (PDF)</a>' : "")
+        + '<p style="margin:4px 0 8px">'
+        + (l.play ? '<a class="lib-btn lib-video-dl" href="' + safeUrl(l.play) + '" download="FLIP-Method-Companion-Course-Lesson-' + esc(String(l.n).padStart(2, "0")) + '.mp4" data-filename="FLIP-Method-Companion-Course-Lesson-' + esc(String(l.n).padStart(2, "0")) + '.mp4">Download video</a>' : "")
+        + (l.sheet ? '<a class="lib-btn secondary" href="' + safeUrl(l.sheet) + '" download="FLIP-Method-Companion-Course-Lesson-' + esc(String(l.n).padStart(2, "0")) + '-Worksheet.pdf">Download worksheet (PDF)</a>' : "")
+        + "</p>"
         + '<label class="lib-watched"><input type="checkbox" data-watched="' + esc(l.n) + '"'
         + (watched[l.n] ? " checked" : "") + "> I watched this lesson</label></div>";
     });
     h += "</section>";
 
-    h += '<p class="fine" style="margin-top:24px">For your personal use as a member. Please don\'t share these files or links. '
+    h += '<p class="fine" style="margin-top:24px">Certified members have full rights to install and resell these products on their own funnel. Please don\'t post the raw files or links publicly. '
       + "Links refresh for security; if one stops working, tap below for fresh links.</p>"
       + '<p><button type="button" class="secondary" id="lib-refresh">Refresh my links</button></p>';
 
@@ -225,6 +261,32 @@
         e.preventDefault();
         var target = p.querySelector(a.getAttribute("href"));
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    p.querySelectorAll("a.lib-video-dl").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (!window.fetch || !window.URL || !URL.createObjectURL) return; // fall back to the direct link
+        e.preventDefault();
+        var label = a.textContent;
+        a.textContent = "Preparing download…";
+        fetch(a.href).then(function (r) {
+          if (!r.ok) throw new Error("download failed");
+          return r.blob();
+        }).then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          var t = document.createElement("a");
+          t.href = url;
+          t.download = a.getAttribute("data-filename") || "companion-course-lesson.mp4";
+          document.body.appendChild(t);
+          t.click();
+          t.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+          a.textContent = "Downloaded ✓";
+          setTimeout(function () { a.textContent = label; }, 4000);
+        }).catch(function () {
+          a.textContent = label;
+          window.open(a.href, "_blank", "noopener");
+        });
       });
     });
     var refresh = document.getElementById("lib-refresh");
