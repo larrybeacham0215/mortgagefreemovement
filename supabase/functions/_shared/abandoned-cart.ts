@@ -270,7 +270,7 @@ export function cartEmail(step: number, firstName: string): CartEmail {
           "QA:Who talks to the homeowners?|Our preferred partner's specialists handle every homeowner conversation. You do not take part in that process.",
           "QA:How does the back end work?|When a homeowner you connected enrolls with our preferred partner, you can earn $1,000 per enrolled homeowner, paid weekly, under the partner's written terms. Some homeowners will not qualify, and nothing is guaranteed.",
           "QA:Are there monthly fees?|No. It is a one-time $100 enrollment, with no subscription and no required upsells. Mortgage Free Movement charges no setup fee.",
-          "Debra, our Mortgage Payoff Specialist in Tampa, FL, is in the live chat on the checkout page if you would like to ask anything before you decide.",
+          "Debra, the Executive Assistant for the MPS community in Tampa, FL, is in the live chat on the checkout page if you would like to ask anything before you decide.",
         ],
       };
     case 3:
