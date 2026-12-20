@@ -8,6 +8,7 @@ import { clean, cors, EMAIL_RE, json } from "../_shared/http.ts";
 import { cfg } from "../_shared/config.ts";
 import { MFM_BRANDING, MFM_STRIPE_VERSION } from "../_shared/stripe-branding.ts";
 import { stripeSecretKey } from "../_shared/stripe.ts";
+import { recordAbandonedCheckout } from "../_shared/abandoned-cart.ts";
 
 const JOIN = "https://join.mortgagefreemovement.com";
 const PRICE_CENTS = 10000;
@@ -92,6 +93,19 @@ Deno.serve(async (req) => {
   if (!res.ok || !data.url) {
     console.error("stripe checkout error", res.status);
     return json({ ok: false, error: "Checkout could not start. Please try again." }, 502, origin);
+  }
+  // Abandoned checkout capture. The checkout form already collected first name
+  // and email, so every started checkout can be followed up if it is not paid.
+  // Best-effort: never delays or breaks the redirect to Stripe.
+  try {
+    const visitorId = typeof body.visitor_id === "string" ? body.visitor_id.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 100) : "";
+    await recordAbandonedCheckout({
+      email, first_name: first, ad, utm_source: utmSource, utm_campaign: utmCampaign,
+      visitor_id: visitorId, stripe_session_id: String(data.id || ""), checkout_url: String(data.url || ""),
+      livemode: data.livemode !== false,
+    });
+  } catch (e) {
+    console.error("abandoned checkout capture failed", String(e).slice(0, 200));
   }
   return json({ ok: true, url: data.url, stripe_mode: testMode ? "test" : "live" }, 200, origin);
 });

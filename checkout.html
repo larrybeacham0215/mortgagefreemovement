@@ -147,7 +147,7 @@ document.querySelectorAll('.checkout-form').forEach(function(form){
   if(!form.querySelector('.agree-box').checked)return show('Please tick the agreement box to continue.');
   b.disabled=true;b.textContent='Opening Step 2: secure payment…';
   try{
-   var r=await fetch(window.MFM_CONFIG.SUPABASE_URL+'/functions/v1/create-course-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.MFM_CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify(Object.assign({first_name:first,email:email},(function(){try{var a=window.mfmGetAdAttribution&&window.mfmGetAdAttribution();return a&&a.ad?{ad:a.ad,utm_source:a.utm_source||'',utm_campaign:a.utm_campaign||''}:{};}catch(e){return {};}})()))});
+   var r=await fetch(window.MFM_CONFIG.SUPABASE_URL+'/functions/v1/create-course-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.MFM_CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify(Object.assign({first_name:first,email:email},(function(){try{var a=window.mfmGetAdAttribution&&window.mfmGetAdAttribution();return a&&a.ad?{ad:a.ad,utm_source:a.utm_source||'',utm_campaign:a.utm_campaign||'',visitor_id:a.visitor_id||''}:{};}catch(e){return {};}})()))});
    var d=await r.json();
    if(d.ok&&d.url){location.href=d.url;return;}
    show(d.error||'Checkout could not start. Please try again.');

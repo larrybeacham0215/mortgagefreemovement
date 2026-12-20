@@ -16,6 +16,7 @@ import { deliveryEmail, resolveRyuLink } from "../_shared/book-nurture.ts";
 import { cfg } from "../_shared/config.ts";
 import { buyerToken } from "../_shared/buyers.ts";
 import { verifyStripeSignature } from "../_shared/stripe.ts";
+import { markPurchased, recordAbandonedCheckout } from "../_shared/abandoned-cart.ts";
 
 const ADMIN_EMAIL = "larrybeacham@gmail.com";
 
@@ -49,6 +50,39 @@ Deno.serve(async (req) => {
         { status: 500, headers: { "Content-Type": "application/json" } });
     }
   }
+  // Abandoned checkout: an unpaid session expired (about 24 hours after it started).
+  if (event.type === "checkout.session.expired") {
+    const s = event.data?.object || {};
+    const m = s.metadata || {};
+    if (m.app !== "mfm" || m.kind !== "remote_mpa_course") return ok({ ignored: "expired, not course" });
+    if (s.payment_status === "paid") return ok({ ignored: "expired but paid" });
+    try {
+      const result = await recordAbandonedCheckout({
+        email: String(s.customer_details?.email || s.customer_email || m.email || ""),
+        first_name: String(m.first_name || ""),
+        full_name: String(s.customer_details?.name || ""),
+        ad: String(m.ad || ""), utm_source: String(m.utm_source || ""), utm_campaign: String(m.utm_campaign || ""),
+        stripe_session_id: String(s.id || ""),
+        expired: true,
+        livemode: event.livemode === true,
+      });
+      return ok({ abandoned_checkout: result });
+    } catch (e) {
+      console.error("abandoned checkout expiry failed", String(e).slice(0, 200));
+      return ok({ abandoned_checkout: "error" });
+    }
+  }
+  // Async payment methods can complete unpaid and pay later.
+  if (event.type === "checkout.session.async_payment_succeeded") {
+    const s = event.data?.object || {};
+    const m = s.metadata || {};
+    if (m.app === "mfm" && m.kind === "remote_mpa_course") {
+      try {
+        await markPurchased([String(s.customer_details?.email || s.customer_email || m.email || ""), String(m.email || "")], String(s.id || ""));
+      } catch (e) { console.error("abandoned checkout async suppress failed", String(e).slice(0, 200)); }
+    }
+    return ok({ ignored: event.type });
+  }
   if (event.type !== "checkout.session.completed") return ok({ ignored: event.type });
 
   const session = event.data?.object || {};
@@ -72,6 +106,16 @@ Deno.serve(async (req) => {
   const kind = meta.kind === "agency_setup" ? "agency_setup" : meta.kind === "remote_mpa_course" ? "remote_mpa_course" : meta.kind === "course" ? "course" : meta.kind === "audiobook" ? "audiobook" : "ebook";
   const audiobook = meta.audiobook === "1";
   const items = kind === "agency_setup" ? ["agency_setup"] : kind === "remote_mpa_course" ? ["remote_mpa_course"] : kind === "course" ? ["course"] : kind === "audiobook" ? ["audiobook"] : ["ebook", ...(audiobook ? ["audiobook"] : [])];
+  // Paid course checkout: stop any abandoned checkout emails for this buyer
+  // (also covers a buyer who paid under a different email than the form email).
+  if (kind === "remote_mpa_course") {
+    try {
+      await markPurchased([email, String(meta.email || "")], sessionId);
+    } catch (e) {
+      console.error("abandoned checkout suppress failed", String(e).slice(0, 200));
+    }
+  }
+
   const paymentIntent = typeof session.payment_intent === "string" ? session.payment_intent : "";
   const customer = typeof session.customer === "string" ? session.customer : "";
 
