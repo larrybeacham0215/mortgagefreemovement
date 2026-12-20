@@ -134,7 +134,7 @@ footer p{margin:4px 0}footer a{color:#ffc44d;text-decoration:none}footer a:hover
 </div>
 <footer><p><a href="/">Home</a> · <a href="/checkout.html">Enroll</a> · <a href="/course/">Course login</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
 <p>Beacham Enterprises · 15985 Preserve Marketplace Blvd, Odessa, FL 33556 · hello@mortgagefreemovement.com</p></footer>
-<script src="assets/config.js"></script><script>
+<script src="assets/config.js"></script><script src="/assets/ad-tracking.js?v=1"></script><script>
 document.querySelectorAll('.checkout-form').forEach(function(form){
  form.addEventListener('submit',async function(e){
   e.preventDefault();
@@ -147,7 +147,7 @@ document.querySelectorAll('.checkout-form').forEach(function(form){
   if(!form.querySelector('.agree-box').checked)return show('Please tick the agreement box to continue.');
   b.disabled=true;b.textContent='Opening Step 2: secure payment…';
   try{
-   var r=await fetch(window.MFM_CONFIG.SUPABASE_URL+'/functions/v1/create-course-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.MFM_CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify({first_name:first,email:email})});
+   var r=await fetch(window.MFM_CONFIG.SUPABASE_URL+'/functions/v1/create-course-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.MFM_CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify(Object.assign({first_name:first,email:email},(function(){try{var a=window.mfmGetAdAttribution&&window.mfmGetAdAttribution();return a&&a.ad?{ad:a.ad,utm_source:a.utm_source||'',utm_campaign:a.utm_campaign||''}:{};}catch(e){return {};}})()))});
    var d=await r.json();
    if(d.ok&&d.url){location.href=d.url;return;}
    show(d.error||'Checkout could not start. Please try again.');

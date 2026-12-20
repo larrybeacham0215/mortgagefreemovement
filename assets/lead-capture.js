@@ -35,6 +35,15 @@
     new URLSearchParams(window.location.search).forEach(function (v, k) {
       if (k.indexOf("utm_") === 0) utm[k] = v;
     });
+    // Keep the saved ad tag (30 days) even if the jump buttons stripped the query string.
+    try {
+      var savedAd = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
+      if (savedAd && savedAd.ad) {
+        if (!utm.ad) utm.ad = savedAd.ad;
+        if (!utm.utm_source && savedAd.utm_source) utm.utm_source = savedAd.utm_source;
+        if (!utm.utm_campaign && savedAd.utm_campaign) utm.utm_campaign = savedAd.utm_campaign;
+      }
+    } catch (e) { /* attribution is optional */ }
 
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending…"; }
     setStatus("Sending…", "info");

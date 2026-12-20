@@ -87,6 +87,9 @@ Deno.serve(async (req) => {
     status: existing?.status && existing.status !== "paid" ? existing.status : "paid",
     livemode: event.livemode === true,
   };
+  // Per-ad attribution from the checkout session (set by create-course-checkout).
+  const adTag = typeof meta.ad === "string" ? meta.ad.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 80) : "";
+  if (adTag) (row as Record<string, unknown>).ad = adTag;
   let orderId: string | null = existing?.id ?? null;
   if (existing) {
     const { error } = await client.from("orders").update(row).eq("id", existing.id);

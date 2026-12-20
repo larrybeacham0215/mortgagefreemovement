@@ -1,5 +1,5 @@
 // Creates a Stripe Checkout session for Remote MPS Certification Training + Launch Kit ($100 one-time).
-// Uses the existing app_config Stripe plumbing (STRIPE_SECRET_KEY / STRIPE_ENABLED).
+// Uses the dedicated Mortgage Free Movement Stripe account (STRIPE_SECRET_KEY_MFM).
 // If STRIPE_TEST_SECRET_KEY is later added to app_config, {mode:"test"} creates a
 // test-mode session instead; without it, test mode is refused (no live charge is
 // ever made by this function itself — payment happens on Stripe's hosted page).
@@ -7,6 +7,7 @@
 import { clean, cors, EMAIL_RE, json } from "../_shared/http.ts";
 import { cfg } from "../_shared/config.ts";
 import { MFM_BRANDING, MFM_STRIPE_VERSION } from "../_shared/stripe-branding.ts";
+import { stripeSecretKey } from "../_shared/stripe.ts";
 
 const JOIN = "https://join.mortgagefreemovement.com";
 const PRICE_CENTS = 10000;
@@ -24,9 +25,15 @@ Deno.serve(async (req) => {
   if (!first) return json({ ok: false, error: "Please enter your first name." }, 400, origin);
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please enter a valid email." }, 400, origin);
 
+  // Per-ad attribution (optional). Saved by assets/ad-tracking.js in the visitor's browser.
+  const adTag = (v: unknown) => typeof v === "string" ? v.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 80) : "";
+  const ad = adTag(body.ad);
+  const utmSource = adTag(body.utm_source);
+  const utmCampaign = adTag(body.utm_campaign);
+
   const amountCents = PRICE_CENTS;
   const testMode = body.mode === "test";
-  const key = testMode ? await cfg("STRIPE_TEST_SECRET_KEY") : await cfg("STRIPE_SECRET_KEY");
+  const key = testMode ? await cfg("STRIPE_TEST_SECRET_KEY") : await stripeSecretKey();
   const params: Record<string, string> = {
     mode: "payment",
     customer_creation: "always",
@@ -40,6 +47,9 @@ Deno.serve(async (req) => {
     "metadata[kind]": "remote_mpa_course",
     "metadata[email]": email,
     "metadata[first_name]": first,
+    ...(ad ? { "metadata[ad]": ad, "payment_intent_data[metadata][ad]": ad, client_reference_id: ad } : {}),
+    ...(utmSource ? { "metadata[utm_source]": utmSource } : {}),
+    ...(utmCampaign ? { "metadata[utm_campaign]": utmCampaign } : {}),
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(amountCents),
