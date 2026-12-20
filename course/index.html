@@ -69,6 +69,24 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  .side.show{transform:none}
  .top .who{display:none}
 }
+/* Homeowner banner (Orientation Lesson 2 + permanent sidebar card) */
+.hb-side{margin:10px 14px 6px;padding:16px;border:2px solid #f5a300;border-radius:14px;background:#0d1b2e;color:#fff}
+.hb-side h3{margin:0 0 6px;font-size:16px;color:#fff;line-height:1.3}
+.hb-side p{margin:0 0 12px;font-size:13px;color:#fff8e6;line-height:1.45}
+.hb-side a.hb-btn,.hb-phone a.hb-btn,.hb-lesson a.hb-btn{display:inline-block;background:#f5a300;color:#1a1200;border-radius:8px;padding:11px 16px;font-weight:800;text-decoration:none;text-align:center}
+.hb-side a.hb-btn{display:block;width:100%}
+.hb-side .hb-note,.hb-phone .hb-note{display:block;margin-top:8px;font-size:12px;color:#d9e1ee;text-align:center}
+.hb-phone{display:none}
+.hb-lesson{background:#eef6ff;border-color:#2456a6}
+.hb-lesson h3{font-size:18px}
+.hb-lesson ul{margin:0 0 4px;padding-left:20px}.hb-lesson li{margin:6px 0}
+@media(max-width:860px){
+ .hb-phone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff8e6;border:2px solid #f5a300;border-radius:14px;padding:12px 14px;margin:0 0 16px}
+ .hb-phone .hb-txt{flex:1 1 220px}
+ .hb-phone h3{margin:0 0 3px;font-size:16px;color:#0d1b2e}
+ .hb-phone p{margin:0;font-size:13px;color:#33465e;line-height:1.4}
+ .hb-phone .hb-note{color:#5a6b7f;text-align:left;margin-top:4px}
+}
 </style></head>
 <body>
 <div class="top">
@@ -237,7 +255,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    else if(!hasVideo||watched){mb.disabled=false;mb.textContent='Mark lesson complete';}
    else{mb.disabled=true;mb.textContent='Mark complete: watch the video in full first';}
    var note=document.getElementById('mark-note');
-   if(note)note.textContent=curDone?'':(hasVideo&&!watched?'The button unlocks when the tracker confirms you watched the video in full.':'Finishing the video marks it complete automatically.');
+   if(note)note.textContent=curDone?'':(hasVideo&&!watched?'The button unlocks when the tracker confirms you watched the video in full.':(hasVideo?'Finishing the video marks it complete automatically.':(lid==='lesson-orientation-homeowner'?'Homeowners and renters alike can mark this lesson complete anytime.':'Tap the button when you finish this lesson.')));
  }
  async function setLessonComplete(lessonId,complete){
    if(!DATA.completed_lessons)DATA.completed_lessons=[];
@@ -351,10 +369,17 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    var isLastOfModule=item.li===item.m.lessons.length-1;
    var html='<div class="crumb">'+esc(item.m.title)+' · Lesson '+(item.li+1)+' of '+item.m.lessons.length+'</div>'
      +'<h1>'+esc(item.l.title)+'</h1>';
+   if(item.m.id==='module-0'){
+     html+='<div class="hb-phone"><div class="hb-txt"><h3>Own a home? See if you qualify.</h3>'
+       +'<p>Before you help other homeowners see their numbers, take a few minutes to see your own.</p>'
+       +'<span class="hb-note">Renting? You can skip this.</span></div>'
+       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See If Your Home Qualifies →</a></div>';
+   }
    if(lv)html+='<div class="player"><video data-lesson="'+lv.id+'" controls preload="metadata" playsinline src="'+lv.url+'"></video><div class="cv-track"><div class="cv-bar"></div></div></div><div class="cv-controls"><button type="button" class="cv-rewind">↺ Back 10 seconds</button><button type="button" class="cv-forward">Forward 10 seconds ↻</button><button type="button" class="cv-restart">Restart</button><span>Drag the timeline forward or back anytime to review, only the parts you actually watch count toward completion.</span></div><p class="cv-label">Watch in full: progress tracked for your completion record · scrub anywhere</p>';
    var curLid=lessonIdOf(item.l),curDone=!!doneLessons()[curLid];
    var markLocked=!curDone&&!!lv&&!(WATCHED[curLid]&&WATCHED[curLid].completed);
-   html+='<div class="mark-row"><button type="button" class="mark-btn'+(curDone?' done':'')+'" id="mark-complete"'+(markLocked?' disabled':'')+'>'+(curDone?'✓ Lesson complete: tap to undo':(markLocked?'Mark complete: watch the video in full first':'Mark lesson complete'))+'</button><span class="mark-note" id="mark-note">'+(markLocked?'The button unlocks when the tracker confirms you watched the video in full.':'Finishing the video marks it complete automatically.')+'</span></div>';
+   var markNoteText=lv?'Finishing the video marks it complete automatically.':(curLid==='lesson-orientation-homeowner'?'Homeowners and renters alike can mark this lesson complete anytime.':'Tap the button when you finish this lesson.');
+   html+='<div class="mark-row"><button type="button" class="mark-btn'+(curDone?' done':'')+'" id="mark-complete"'+(markLocked?' disabled':'')+'>'+(curDone?'✓ Lesson complete: tap to undo':(markLocked?'Mark complete: watch the video in full first':'Mark lesson complete'))+'</button><span class="mark-note" id="mark-note">'+(markLocked?'The button unlocks when the tracker confirms you watched the video in full.':markNoteText)+'</span></div>';
 
    if(curLid==='lesson-orientation-welcome'){
      html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>🎓 Your finish line: the Certified MPS certificate</h3>'
@@ -384,6 +409,12 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
        +'<a href="https://www.youtube.com/watch?v=EJj4CpzawPI" target="_blank" rel="noopener" style="flex:1 1 260px;display:flex;text-decoration:none"><button type="button" style="width:100%;text-align:left;line-height:1.35">▶ SEO: Learn 80% of SEO in 14 Minutes<br><span style="font-weight:600;font-size:13px">Ahrefs · about 14 minutes · search intent, keywords, on-page basics</span></button></a>'
        +'<a href="https://www.youtube.com/watch?v=wmkUM2Edm6A" target="_blank" rel="noopener" style="flex:1 1 260px;display:flex;text-decoration:none"><button type="button" class="secondary" style="width:100%;text-align:left;line-height:1.35">▶ Social: The Social Content Planning System<br><span style="font-weight:600;font-size:13px">HubSpot Marketing · about 11 minutes · pillars, calendar, batching</span></button></a>'
        +'</div></div>';
+   }
+   if(curLid==='lesson-orientation-homeowner'){
+     html+='<div class="check hb-lesson"><h3>🏡 Own a home? See if you qualify first</h3>'
+       +'<ul><li>You do not need to own a home to do this business. If you rent, mark this lesson complete and go to the next lesson.</li><li>Homeowners: you are about to help other homeowners see how much of a 30-year mortgage goes to interest. See your own numbers first.</li><li>Going through the process yourself shows you firsthand how Replace Your University\'s team treats every homeowner you refer.</li><li>Replace Your University provides education and coaching. It is not a lender.</li></ul>'
+       +'<p style="margin:14px 0 4px"><a href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer"><button type="button" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">See If Your Home Qualifies →</button></a></p>'
+       +'<p class="fine" style="margin:6px 0 0">Quick, and zero obligation. Renting? Mark this lesson complete and head to the next lesson.</p></div>';
    }
    if(curLid==='lesson-orientation-agency'){
      html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Optional: Done For You agency setup: $67 one-time</h3>'
@@ -790,4 +821,34 @@ if(curLid==='lesson-4-2'){
 })();
 </script>
 <script src="/assets/member-library.js?v=4" defer></script>
-<script src="/assets/live-chat.js?v=15" defer></script></body></html>
+<script src="/assets/live-chat.js?v=15" defer></script>
+<script>
+/* Permanent homeowner banner: sidebar card directly under "Your Product Library" (all modules), slim phone banner on Orientation lessons. */
+var HOMEOWNER_LINK='https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&sourceId=larry-beacham&tenantId=ryupartners';
+(function(){
+ function installHomeownerBanner(){
+   var lib=document.getElementById('mfm-library-nav');
+   var head=document.querySelector('.side-head');
+   var anchor=lib||head;
+   if(!anchor)return;
+   var card=document.getElementById('mfm-homeowner-banner');
+   if(!card){
+     card=document.createElement('div');
+     card.id='mfm-homeowner-banner';card.className='hb-side';
+     card.innerHTML='<h3>Own a home? See if you qualify.</h3>'
+       +'<p>Before you help other homeowners see their numbers, take a few minutes to see your own.</p>'
+       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See If Your Home Qualifies →</a>'
+       +'<span class="hb-note">Renting? You can skip this.</span>';
+   }
+   if(anchor.nextElementSibling!==card)anchor.insertAdjacentElement('afterend',card);
+ }
+ var pending=false;
+ function schedule(){if(pending)return;pending=true;setTimeout(function(){pending=false;installHomeownerBanner();},0);}
+ function startHB(){
+   var course=document.getElementById('course');
+   if(course)new MutationObserver(schedule).observe(course,{childList:true,subtree:true});
+   installHomeownerBanner();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startHB);else startHB();
+})();
+</script></body></html>
