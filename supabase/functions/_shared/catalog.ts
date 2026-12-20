@@ -3,18 +3,17 @@ export const BUCKET = "mfm-products";
 
 export const EBOOK = { title: "The FLIP Method - eBook", path: "ebook/The-FLIP-Method-Larry-Beacham.pdf" };
 
-// Clean student clone master (2026-12-18): 103 pages, ZERO QR codes and ZERO
-// printed URLs (callouts keep the Scan text; generic "Scan the code..." line).
-// 18 blank QR squares (69.4pt, x=71.2-140.6) sit left of the Scan callouts on
-// PDF pages 6,10,15,20,25,29,34,40,52,58,63,68,74,78,82,87,91,92 for the
-// student's own RYU-link QR. MEMBER-ONLY setup asset: signed only in the
+// Clean student clone master (2026-12-20): 126 pages, ZERO QR codes and ZERO
+// printed URLs. 19 blank QR squares (68.4pt, x=71.7-140.1) sit left of the Scan
+// callouts on PDF pages 7,11,16,21,26,30,35,42,55,69,70,75,83,89,95,99,105,114,115
+// for the student's own RYU-link QR. MEMBER-ONLY setup asset: signed only in the
 // member_library action. Book buyers and the member personal copy keep
-// Larry's QR edition (EBOOK above) — never deliver the clean master to buyers.
+// Larry's QR edition (EBOOK above); never deliver the clean master to buyers.
 export const CLONE_MASTER_EBOOK = {
-  title: "The FLIP Method — clean master for your setup (no QR codes)",
+  title: "The FLIP Method - clean master for your setup (no QR codes)",
   path: "clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf",
-  pages: 103,
-  qr_slots: 18,
+  pages: 126,
+  qr_slots: 19,
 };
 
 export const AUDIOBOOK_FULL = { title: "The FLIP Method - Audiobook", path: "audiobook/The-FLIP-Method-Audiobook.m4b", size_mb: 48 };

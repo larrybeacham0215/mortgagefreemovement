@@ -76,8 +76,8 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
    applicable, publishable key in site config only; service/secret keys stay
    server-side.
 5. **Delivery assets** — finished The FLIP Method - eBook PDF — client's QR code added by Muse to Larry's clean master
-   (blank 69.4pt square left of each of the 18 Scan callouts, PDF pages
-   6,10,15,20,25,29,34,40,52,58,63,68,74,78,82,87,91,92), pointing to the
+   (blank 68.4pt square at x=71.7 to 140.1 left of each of the 19 Scan callouts, PDF pages
+   7,11,16,21,26,30,35,42,55,69,70,75,83,89,95,99,105,114,115), pointing to the
    client's RYU appointment link, The FLIP Method - Audiobook files/access, The FLIP Method - Companion Course
    access/delivery with the same RYU next-step link, checkout/access/thank-you
    next steps. Audiobook/course content itself needs no client customization.
@@ -124,7 +124,7 @@ Do not work around it with shared credentials.
 
 - [ ] Clone master book-site repo into client's GitHub; edit business/legal/support/domain/config
 - [ ] Clone Supabase schema/functions/storage/config into client's project
-- [ ] Finished book PDF from Larry's clean master (`clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf`, 103pp, zero QR/zero printed URLs): QR placed in all 18 blank callout squares → client's RYU link, clickable annotations; decode-verify all 18 + test scan first/middle/last
+- [ ] Finished book PDF from Larry's clean master (`clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf`, 126pp, zero QR/zero printed URLs): QR placed in all 19 blank callout squares -> client's RYU link, clickable annotations; decode-verify all 19 + test scan first/middle/last
 - [ ] Checkout/access/thank-you/course next steps → same RYU link, tracked
 - [ ] Stripe: The FLIP Method - eBook $4.99, The FLIP Method - Audiobook add-on $12, The FLIP Method - Companion Course upsell $37, webhook
 - [ ] Brevo: list/tags, sender/reply-to, lead/welcome/delivery emails, auth DNS
@@ -190,7 +190,7 @@ serve signed links for unpurchased items. Student never emails files by hand.
 
 Asset copy checklist (Larry master → student bucket, verify name/size/hash):
 `ebook/The-FLIP-Method-*.pdf` (student edition: clean master + student's RYU
-QR in all 18 blank callout squares, decode-verified — never Larry's QR
+QR in all 19 blank callout squares, decode-verified, never Larry's QR
 edition and never the clean master itself delivered to buyers),
 `audiobook/chapters/01–21*.mp3`, `audiobook/The-FLIP-Method-Audiobook.m4b`,
 `course/v2/lesson-01–11.mp4`, `course/v2/worksheets/lesson-01–11-worksheet.pdf`.
@@ -198,7 +198,7 @@ All masters live in Larry's private `mfm-products` bucket (verified
 2026-12-18): audio/course as above, Larry's buyer ebook at
 `ebook/The-FLIP-Method-Larry-Beacham.pdf` (unchanged — Larry's buyers and the
 member-library personal copy keep his QR edition), and the clean student
-clone master at `clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf` (103 pages,
+clone master at `clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf` (126 pages,
 zero QR codes, zero printed URLs; also downloadable by members from their
 Product Library, "Your clean master for setup"). The clean master is a
 member-only setup asset — never sign it for book buyers. Test every purchase combination's access page, including locked
