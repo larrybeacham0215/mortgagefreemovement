@@ -316,6 +316,22 @@
 .gbox p{font-size:15.5px}
 }
 
+/* Checkout button beneath the $100 "What you get" card */
+.valuecol{display:contents}
+.valuegrid>.valuecol>.valuecard{grid-column:1;grid-row:1}
+.valuegrid>.valuecard.dark{grid-column:2;grid-row:1 / span 2}
+.valuecta{grid-column:1;grid-row:2;align-self:start;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;font-weight:800;font-size:18px;border-radius:999px;padding:15px 28px;min-height:56px;line-height:1.35;text-align:center;text-decoration:none;box-shadow:0 12px 28px rgba(245,163,0,.28);transition:filter .15s}
+.valuecta:hover{filter:brightness(1.04)}
+.valuecta:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+@media (min-width:821px) and (max-width:1000px){
+.valuecta{font-size:16px;padding:15px 14px;white-space:nowrap}
+}
+@media (max-width:820px){
+.valuecol{display:flex;flex-direction:column;gap:16px}
+.valuegrid>.valuecard.dark{grid-column:auto;grid-row:auto}
+.valuecta{align-self:stretch;font-size:16.5px;padding:14px 20px}
+}
+
 /* 90-Day Written Guarantee framed certificate */
 .certwrap{max-width:1000px;margin:0 auto;padding:0 22px}
 .cert{position:relative;background:radial-gradient(ellipse at 50% 30%,#fffefb 0%,#fffdf7 45%,#f9f1de 100%);border:3px solid #0d1b2e;border-radius:6px;padding:34px 54px 26px;box-shadow:0 0 0 3px #fffdf7,0 0 0 6px #d99a14,0 0 0 7px #f3d27a,0 18px 44px rgba(20,36,58,.16);overflow:hidden}
@@ -507,6 +523,7 @@
     <p class="eyebrow">What you get</p>
     <h2>Training, support, and a system set up for you</h2>
     <div class="grid2 valuegrid">
+      <div class="valuecol">
       <div class="valuecard">
         <div class="vprice">$100 <span>one time</span></div>
         <h3>Your one-time $100 covers</h3>
@@ -516,6 +533,8 @@
           <li>Positioning guides and templates</li>
           <li>Real human support while you launch</li>
         </ul>
+      </div>
+      <a class="valuecta" id="value-checkout-cta" href="/checkout.html">Get Started: Purchase the Launch Kit</a>
       </div>
       <div class="valuecard dark">
         <div class="vprice">$0 <span>system setup</span></div>
