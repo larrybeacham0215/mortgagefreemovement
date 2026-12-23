@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Done For You Agency Setup — Mortgage Free Movement</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Done For You Agency Setup | Mortgage Free Movement</title>
 <meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -33,7 +35,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 
  <div class="summary">
   <p class="eyebrow">Optional agency setup</p>
   <h1>Done For You <span class="accent">Agency Setup</span></h1>
-  <p class="lede">We clone Larry's standard Mortgage Free Movement book-site setup exactly onto your own accounts and edit in your details — tested end to end before handover.</p>
+  <p class="lede">We clone Larry's standard Mortgage Free Movement book-site setup exactly onto your own accounts and edit in your details, tested end to end before handover.</p>
   <div class="price-row"><span class="price">$67</span><span class="price-note"><b>One-time setup</b><span>Optional · Not required for the training</span></span></div>
   <ul class="mini">
    <li>Your own GitHub, Supabase, Brevo, Stripe &amp; domain/address</li>
@@ -45,7 +47,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 
  </div>
  <div class="panel">
   <h2>Complete your order</h2>
-  <p class="sub">Two quick steps — you're on Step 1.</p>
+  <p class="sub">Two quick steps. You're on Step 1.</p>
   <div class="steps"><div class="step active"><b><span class="num">1</span>Your account</b>Confirm your course email</div><div class="step"><b><span class="num">2</span>Payment</b>Secure card checkout via Stripe</div></div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
   <form id="signin-form" class="hidden">
@@ -57,7 +59,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 
   <form id="order-form" class="hidden" novalidate>
    <label>Course account email<input id="account-email" type="email" readonly></label>
    <label class="agree"><input id="agree" type="checkbox" required><span>I agree to the <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>, and I understand the refund policy above. No income or sales are guaranteed.</span></label>
-   <button type="submit" id="pay-btn">Continue to Step 2 — Payment · $67</button>
+   <button type="submit" id="pay-btn">Continue to Step 2: Payment · $67</button>
    <p class="secure">🔒 Step 2 opens Stripe's secure hosted checkout, branded Mortgage Free Movement. We never see or store your card details. After payment you'll complete a short intake form.</p>
   </form>
  </div>
@@ -65,18 +67,19 @@ footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 
 <section class="details">
 <h2>What's included</h2>
 <ul>
-<li>An exact clone of Larry's standard setup on <strong>your own structure</strong> — not a subdomain of Larry's site, and not dependent on Larry's accounts</li>
+<li>An exact clone of Larry's standard setup on <strong>your own structure</strong>, not a subdomain of Larry's site, and not dependent on Larry's accounts</li>
 <li>Sales/book page, checkout and upsell wired to your own Stripe (The FLIP Method - eBook $4.99, The FLIP Method - Audiobook add-on $12, The FLIP Method - Companion Course upsell $37)</li>
 <li>Your QR code added to the clean book edition; your RYU link connected in the book, checkout, access, and next steps</li>
 <li>Email and delivery setup in Brevo, buyers/orders in Supabase, Debra live chat, privacy/terms pages</li>
-<li>End-to-end testing before handover — test purchase, delivery emails, buyer capture, chat, and a test refund</li>
+<li>End-to-end testing before handover: test purchase, delivery emails, buyer capture, chat, and a test refund</li>
 </ul>
 <h2>How it works</h2>
 <ul>
 <li><strong>Purchase first</strong> using the button above, then complete the short intake form you land on after payment.</li>
-<li>Access is by invite/collaborator only — <strong>never send passwords</strong>. You own every account.</li>
+<li>Access is by invite/collaborator only: <strong>never send passwords</strong>. You own every account.</li>
 <li>Your timeline is confirmed once intake and account access are complete. Nothing goes live and no DNS changes without your approval.</li>
-<li>Prefer to build it yourself? Skip this and use Module 3 — your own Muse builds everything from the master prompt.</li>
+<li>Prefer to build it yourself? Skip this and use Module 3, which walks you through building it yourself with the master prompt.</li>
+<li><strong>Timeline:</strong> Once all 4 accounts are created and our build team is invited, your RYU link is verified, and Stripe is activated, please allow up to 2 business days.</li>
 </ul>
 <p class="fine">Not included: your daily activity, content, ads or ad spend, lead generation, ongoing edits after handover unless separately agreed in writing, or third-party fees (domain, email, Stripe/processor fees, taxes). Stripe identity, bank, and tax verification can only be completed by you. Setup removes the technical build; it does not guarantee sales, income, enrollments, or mortgage payoff results.</p>
 </section>
@@ -105,7 +108,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 
   var r=await agency({action:'status'});
   if(!r.ok){document.getElementById('signin-form').classList.remove('hidden');show(r.data.error||'Please sign in with your course account.');return;}
   if(r.data.order&&r.data.order.status!=='cancelled'){
-   show('✓ Already purchased — order '+r.data.order.order_number+'. Opening your intake form…',true);
+   show('✓ Already purchased: order '+r.data.order.order_number+'. Opening your intake form…',true);
    setTimeout(function(){location.href='/agency-intake.html';},900);return;
   }
   document.getElementById('account-email').value=r.data.email||'';
@@ -120,11 +123,11 @@ footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 
  document.getElementById('order-form').addEventListener('submit',async function(e){
   e.preventDefault();
   if(!document.getElementById('agree').checked){show('Please tick the agreement box to continue.');return;}
-  var b=document.getElementById('pay-btn');b.disabled=true;b.textContent='Opening Step 2 — secure payment…';
+  var b=document.getElementById('pay-btn');b.disabled=true;b.textContent='Opening Step 2: secure payment…';
   var r=await agency({action:'create_checkout'});
   if(r.data.ok&&r.data.url){location.href=r.data.url;return;}
   show(r.data.error||'Checkout could not start. Please try again or chat with Debra.');
-  b.disabled=false;b.textContent='Continue to Step 2 — Payment · $67';
+  b.disabled=false;b.textContent='Continue to Step 2: Payment · $67';
  });
  load();
 })();

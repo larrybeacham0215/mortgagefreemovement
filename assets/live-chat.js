@@ -31,7 +31,7 @@
  var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  var btn=document.createElement("button");btn.id="mfm-chat-btn";btn.innerHTML='<img src="'+AVATAR+'" alt="'+(MEMBER?'Debra':'Debra, with Mortgage Free Movement')+'"> Live Chat';document.body.appendChild(btn);
  var teaser=document.createElement("div");teaser.id="mfm-teaser";teaser.setAttribute("role","button");teaser.setAttribute("aria-label","Open live chat");
- teaser.innerHTML='<button id="mfm-teaser-x" aria-label="Dismiss">✕</button><img src="'+AVATAR+'" alt="Debra"><div>'+(PAGEKIND==='success'?'<b>🎉 Congratulations — you\'re in!</b><span>Welcome! Tap me and I\'ll walk you through your first steps.</span>':MEMBER?'<b>Hi, I\'m Debra 👋</b><span>Member support — need help with your training?</span>':'<b>Hi, I\'m Debra 👋</b><span>With Mortgage Free Movement — questions about getting started?</span>')+'</div>';
+ teaser.innerHTML='<button id="mfm-teaser-x" aria-label="Dismiss">✕</button><img src="'+AVATAR+'" alt="Debra"><div>'+(PAGEKIND==='success'?'<b>🎉 Congratulations, you\'re in!</b><span>Welcome! Tap me and I\'ll walk you through your first steps.</span>':MEMBER?'<b>Hi, I\'m Debra 👋</b><span>Member support: need help with your training?</span>':'<b>Hi, I\'m Debra 👋</b><span>With Mortgage Free Movement: questions about getting started?</span>')+'</div>';
  if(PAGEKIND==='success'){teaser.style.maxWidth='min(340px,calc(100vw - 40px))';teaser.style.border='2px solid #c49a2c';teaser.style.padding='16px 38px 16px 16px';}
  document.body.appendChild(teaser);
  var box=document.createElement("div");box.id="mfm-chat";box.setAttribute("role","dialog");box.setAttribute("aria-label","Mortgage Free Movement live chat");
@@ -72,7 +72,7 @@
  try{setButtons(JSON.parse(localStorage.getItem(BK)||"[]"))}catch(e){}
  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)});}
  async function deliver(j){
-   var replies=j.replies&&j.replies.length?j.replies:[j.reply||"Sorry — chat hit a snag. Email hello@mortgagefreemovement.com and we'll help."];
+   var replies=j.replies&&j.replies.length?j.replies:[j.reply||"Sorry, chat hit a snag. Email hello@mortgagefreemovement.com and we'll help."];
    for(var i=0;i<replies.length;i++){
      var t=add("",false);t.className+=" mfm-typing";t.innerHTML="<i></i><i></i><i></i>";msgs.scrollTop=msgs.scrollHeight;
      await sleep(Math.min(500+replies[i].length*7,1400));
@@ -93,16 +93,16 @@
    btns.querySelectorAll("button").forEach(function(b){b.disabled=true});
    add(label||text,true);save(label||text,true);input.value="";
    try{await deliver(await post({message:text}));}
-   catch(e){add("Sorry — chat hit a snag. Email hello@mortgagefreemovement.com and we'll help.",false);}
+   catch(e){add("Sorry, chat hit a snag. Email hello@mortgagefreemovement.com and we'll help.",false);}
    busy=false;sendBtn.disabled=false;btns.querySelectorAll("button").forEach(function(b){b.disabled=false});input.focus();
  }
  async function start(reset){
    if(busy)return;busy=true;started=true;
    try{await deliver(await post({action:"start",reset:!!reset}));}
-   catch(e){if(MEMBER){add(PAGEKIND==='success'?"🎉 Congratulations — you're in! Welcome! Check your email for the set-password link, then open your course and start Orientation.":"Welcome 👋 I'm Debra — member support here. What do you need help with?",false);
+   catch(e){if(MEMBER){add(PAGEKIND==='success'?"🎉 Congratulations, you're in! Welcome! Check your email for the set-password link, then open your course and start Orientation.":"Welcome 👋 I'm Debra, member support here. What do you need help with?",false);
      setButtons([{label:"🔑 Set my password",value:"How do I set my password?"},{label:"🎓 Open my course",value:"Open my course",action:"url",url:"https://join.mortgagefreemovement.com/course/"},{label:"🚀 Start Orientation",value:"Where do I start? Orientation"},{label:"🆘 Tech help",value:"I need tech help"}]);}
-     else{add("Hey 👋 I'm Debra, with Mortgage Free Movement. Questions before you decide — or ready to get started?",false);
-     setButtons([{label:"❓ I have questions",value:"I have questions"},{label:"💡 How does it work?",value:"How does it work?"},{label:"✅ I'm ready — checkout",value:"I'm ready, send checkout"}]);}}
+     else{add("Hey 👋 I'm Debra, with Mortgage Free Movement. Questions before you decide, or ready to get started?",false);
+     setButtons([{label:"❓ I have questions",value:"I have questions"},{label:"💡 How does it work?",value:"How does it work?"},{label:"✅ I'm ready: checkout",value:"I'm ready, send checkout"}]);}}
    busy=false;
  }
  function openChat(){teaser.classList.remove("show");sessionStorage.setItem("mfm_teaser_done","1");box.classList.add("open");
