@@ -1,4 +1,46 @@
-# Done-For-You Agency Setup — Client-Owned Clone Fulfillment SOP
+# Done-For-You Agency Setup: Client-Owned Clone Fulfillment SOP
+
+## Governing principle (Larry Beacham, December 27, 2026)
+
+> All customers need to be able to do the minimum for us to build and hand it off to us and expect for it to be built without any issues or delays. That’s the standard going forward
+
+This principle governs every step below. Before asking a customer to do anything, remove any step the build team can do itself. The build team owns the handoff, checks access promptly, and resolves blockers before they delay the customer.
+
+## Permanent DFY onboarding and communication rules (December 27, 2026)
+
+1. **GitHub collaborator access is sufficient.** Ask only for the collaborator invite to GitHub username `larrybeacham0215`, with a direct link to the customer's repository. Never ask a DFY buyer to install a GitHub App (including the Muse GitHub App), download or run files, or use developer tools. Never mention internal tools in buyer communications. The build team publishes the site and enables hosting.
+2. **Professional sender only.** Every DFY buyer email, automated follow-up, and reply must come from Mortgage Free Movement `hello@mortgagefreemovement.com`, with replies directed to that same address. Never send from Larry's personal Gmail (`larrybeacham@gmail.com`). Send through the Brevo transactional email API using the active Mortgage Free Movement sender. If that path is unavailable, hold the message; do not fall back to personal Gmail. Larry's approval is still required before sending.
+3. **One verified status record.** Before every manual or automated message, check the actual invitations and account access, then compare against the customer's previous emails. Record each service as Done, Missing, or Received but insufficient, with the date and evidence. A customer marking a checklist item done is not proof that access arrived. Mark Brevo done only when the regular team user invite arrives; an Agency/client-account invite does not count. Never contradict an earlier email about what was received. If an earlier email was wrong, pause automated follow-ups, send one clear correction from the professional address that takes responsibility, and sync the record before resuming. Ask only for access that is still missing, in one consolidated list. Pause automated follow-ups whenever a customer replies or reports confusion.
+4. **Visual click-by-click walkthroughs.** Replace text-only technical setup instructions with a short video and annotated screenshots showing each click, with direct links and copyable email addresses. Show only the remaining steps.
+   - **Stripe:** https://dashboard.stripe.com > Settings (gear icon, top right) > Team and security > + New member > enter `hello@mortgagefreemovement.com` > Administrator > Invite.
+   - **Brevo:** https://app.brevo.com > top-right account menu > Settings > Users > Invite a user > enter `hello@mortgagefreemovement.com` > Admin / all features > Send invitation. This must be a regular team user, explicitly **not** an Agency Partner, PartnerStack, or client-account invite.
+   - Test every walkthrough and instruction as a non-technical customer before using it. Keep the welcome email, intake page, course description, chat answers, and automated follow-ups aligned.
+5. **Help comes first.** Put this at the top of every welcome email, access request, follow-up, and onboarding page, before any instructions: "If any screen looks different, don't google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we'll take care of it with you."
+6. **Reassurance and ownership.** If a customer is confused or discouraged, take responsibility for unclear instructions, acknowledge the effort they already made, and clearly separate what is done from what remains. Reassure them that we will finish the build and get it live. Never make the customer repeat completed work.
+
+### Standard access email template
+
+**From:** Mortgage Free Movement <hello@mortgagefreemovement.com>
+**Reply-To:** hello@mortgagefreemovement.com
+**Subject:** Your Mortgage Free Movement setup: here's where things stand
+
+Hi [First name],
+
+If any screen looks different, don't google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we'll take care of it with you.
+
+Here's what is already done: [verified completed items].
+The only things we still need from you: [verified remaining items only].
+
+[Attach or link the video and annotated screenshots for only the remaining items, with direct links to the relevant services.]
+
+You only need to give us access. We'll handle the build, testing, and delivery.
+
+Larry Beacham
+Mortgage Free Movement
+
+Before sending, remove completed steps, verify every status against the customer record and previous emails, and confirm the video and screenshots are available to the customer. Never send a placeholder.
+
+**Lesson from December 27, 2026:** A buyer was asked, without a link, to install an internal GitHub App that the build did not need. He downloaded an unrelated file and spent hours trying developer tools. A later follow-up also incorrectly reported that Brevo access was complete. The rules above prevent both problems.
 
 **Offer:** Optional one-time **$67** agency setup inside Orientation, Lesson 2.
 Training walks the DIY build step by step — agency setup is **not required**.
@@ -57,7 +99,7 @@ need access to either to fulfill this build.
 Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
 
 1. **Stripe** — client's activated account (identity/bank/tax/payouts completed
-   by owner), team/developer invite if available, products/prices, statement
+   by owner), Administrator invite to `hello@mortgagefreemovement.com`, products/prices, statement
    descriptor, checkout + one-click upsell, webhook endpoint/signing secret
    stored server-side in their Supabase config, test/live verification, refund
    path. The agency never receives the client's Stripe login or secret key in
@@ -110,17 +152,21 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
 
 | Service | Access | Notes |
 |---|---|---|
-| GitHub | Collaborator on client's cloned repo | Owner enables Pages/custom domain if prompted |
-| Supabase | Organization/project invite | Backend clone; secrets remain in client project |
-| Brevo | Invite/sub-account access as available | Sender/list/templates; DNS auth for custom domain |
-| Stripe | Team/developer invite if available | Owner completes identity/bank/tax; no login sharing |
+| GitHub | Collaborator on client's cloned repo: `larrybeacham0215` | Sufficient by itself; no GitHub App. Build team publishes and enables Pages |
+| Supabase | Organization/project invite to `hello@mortgagefreemovement.com` | Backend clone; secrets remain in client project. The current intake also requests a second invite to Larry's Gmail; review and remove that extra customer step once deployment access is consolidated. |
+| Brevo | Regular team user: Settings > Users > Invite a user, Admin/all features, to `hello@mortgagefreemovement.com` | Not an Agency/client invite. Sender/list/templates; DNS auth for custom domain |
+| Stripe | Administrator invite to `hello@mortgagefreemovement.com`: Settings > Team and security > + New member | Owner completes identity/bank/tax; no login sharing |
 | Registrar/DNS | Delegate/member access or owner-entered records | Written approval before changes |
 | Muse / Telegram | No agency access | MPS training tools only |
 
-If invite access is unavailable, use click-by-click owner steps or screen-share.
+If invite access is unavailable, offer a 10-minute screen-share and use the approved visual walkthroughs.
 Do not work around it with shared credentials.
 
 ## 5. Build checklist
+
+- [ ] Before buyer handoff: all buyer instructions reviewed against the governing principle; only minimum required invites requested
+- [ ] Access verified for GitHub, Supabase, Stripe Administrator, and Brevo regular team user; status record matches every buyer email
+- [ ] All buyer messages sent from `hello@mortgagefreemovement.com`, with the help offer first and visual walkthroughs for remaining steps
 
 - [ ] Clone master book-site repo into client's GitHub; edit business/legal/support/domain/config
 - [ ] Clone Supabase schema/functions/storage/config into client's project

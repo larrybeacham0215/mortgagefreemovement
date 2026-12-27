@@ -127,14 +127,14 @@ function statusEmail(order: Record<string, unknown>, status: string, siteUrl: st
   }
   const copy: Record<string, [string, string, string]> = {
     in_progress: ["Good news, we're building your site now", "We're building your site now", "We have started building your site on your own accounts. Please allow up to <strong>2 business days</strong> from when your intake, account invites, verified RYU link, and Stripe activation were all complete. We will email you the moment it is ready."],
-    awaiting_customer: ["Quick pause, we need one thing from you to keep building", "We need one thing from you", "Your build is paused while we wait on something only you can complete, usually an account invite, Stripe verification, or an approval. Please check your recent email from us and reply if you are unsure what is needed. The 2-business-day completion window resumes once we have it."],
+    awaiting_customer: ["Quick pause, we need one thing from you to keep building", "We need one thing from you", "We need one more item from you to continue. Please check our most recent email from hello@mortgagefreemovement.com, which lists only the remaining verified items and includes visual instructions. The 2-business-day completion window resumes once we have it."],
     in_review: ["Almost there, your site is in final testing", "Almost there, final testing", "Your site is built and in final end-to-end testing. Nothing goes live and no DNS changes are made without your approval. We will email you as soon as it is ready."],
     intake_submitted: ["Got it, your form is in and your build is in line", "Your form is in, you're in line", "We have your intake. Watch for the exact account-invite steps, and complete any Stripe verification only you can do. Once intake, invites, verified RYU link, and Stripe activation are complete, allow up to <strong>2 business days</strong> for completion. You will receive an email when your site is ready."],
   };
   const c = copy[status];
   if (!c) return null;
   return { subject: c[0],
-    html: shell(`<h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">${c[1]}</h1><p>Hi ${first},</p><p>${c[2]}</p><p>Order: <strong>${num}</strong>. Never send us passwords. Account access is by invite only.</p>`) };
+    html: shell(`<h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">${c[1]}</h1><p>Hi ${first},</p><p style="background:#f7efe6;border:1px solid #d8b08c;border-radius:8px;padding:12px 14px;color:#1a2533"><strong>We are here to help.</strong> If any screen looks different, don't google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we'll take care of it with you.</p><p>${c[2]}</p><p>Order: <strong>${num}</strong>. Never send us passwords. Account access is by invite only.</p>`) };
 }
 
 // ===== 2-step guided onboarding (added 2026-12-18) =====
@@ -325,7 +325,7 @@ Deno.serve(async (req) => {
       <div style="background:#0d1b2e;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0"><strong>Mortgage Free <span style="color:#f5a300">Movement</span></strong></div>
       <div style="border:1px solid #dde5ef;border-top:0;border-radius:0 0 12px 12px;padding:22px">
       <h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">Your form is in, you're in line</h1>
-      <p>Hi ${esc(intake.full_name.split(" ")[0] || "there")},</p>
+      <p>Hi ${esc(intake.full_name.split(" ")[0] || "there")},</p><p style="background:#f7efe6;border:1px solid #d8b08c;border-radius:8px;padding:12px 14px;color:#1a2533"><strong>We are here to help.</strong> If any screen looks different, don't google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we'll take care of it with you.</p>
       <p>Thank you, we have your details, and your Done-For-You site build (order <strong>${esc(updated.order_number)}</strong>) is officially in line.</p>
       <p>Next: watch for an email from us with the exact account invites we need (GitHub, Supabase, Brevo, Stripe, and DNS/delegate access if you chose your own domain). <strong>Never send us your passwords</strong>, access is by invite only, and you keep ownership of every account.</p>
       <p><strong>Timeline:</strong> once your intake, account invites, verified RYU link, and Stripe activation are all complete, please allow up to <strong>2 business days</strong> for us to finish your order. You will receive an email when your site is ready, with your live link and next steps. Nothing goes live and no DNS changes without your approval.</p>
@@ -353,7 +353,7 @@ Deno.serve(async (req) => {
       if (!prev.step1_saved_at) return json({ ok: false, error: "Save Step 1 first." }, 400, origin);
       const first = esc(String(prev.full_name || order.first_name || "there").split(" ")[0] || "there");
       const sent = await sendEmail(String(prev.contact_email || user.email), "Your Setup Checklist Link: order " + order.order_number,
-        emailShell('<p>Hi ' + first + ',</p><p>Here is your setup checklist link for Done-For-You order <strong>' + esc(order.order_number) + '</strong>. Open it on any device, sign in with your course email, and pick up right where you left off.</p>' +
+        emailShell('<p>Hi ' + first + ',</p><p style="background:#f7efe6;border:1px solid #d8b08c;border-radius:8px;padding:12px 14px;color:#1a2533"><strong>We are here to help.</strong> If any screen looks different, don&#39;t google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we&#39;ll take care of it with you.</p><p>Here is your setup checklist link for Done-For-You order <strong>' + esc(order.order_number) + '</strong>. Open it on any device, sign in with your course email, and pick up right where you left off.</p>' +
           '<p style="margin:22px 0"><a href="' + intakeUrl + '" style="background:#f5a300;color:#1a1200;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:10px;display:inline-block">Open my setup checklist</a></p>' +
           '<p>Never send us passwords. Account access is by invite only.</p>'));
       return json({ ok: true, email: sent.ok, order: publicOrder(order) }, 200, origin);
@@ -422,7 +422,7 @@ Deno.serve(async (req) => {
       if (firstSave || !prev.checklist_link_emailed_at) {
         const first = esc(String(intake.full_name || "there").split(" ")[0] || "there");
         const sent = await sendEmail(String(intake.contact_email || user.email), "Your Setup Checklist Link: order " + updated.order_number,
-          emailShell('<p>Hi ' + first + ',</p><p>Your details for Done-For-You order <strong>' + esc(updated.order_number) + '</strong> are saved. Nice work.</p>' +
+          emailShell('<p>Hi ' + first + ',</p><p style="background:#f7efe6;border:1px solid #d8b08c;border-radius:8px;padding:12px 14px;color:#1a2533"><strong>We are here to help.</strong> If any screen looks different, don&#39;t google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we&#39;ll take care of it with you.</p><p>Your details for Done-For-You order <strong>' + esc(updated.order_number) + '</strong> are saved. Nice work.</p>' +
             '<p><strong>Next: your 4-account checklist</strong> (GitHub, Supabase, Brevo, Stripe). Each card shows how to create the account and invite our build team. Your progress saves as you go, so you can stop and continue later, on your phone or a laptop.</p>' +
             '<p style="margin:22px 0"><a href="' + intakeUrl + '" style="background:#f5a300;color:#1a1200;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:10px;display:inline-block">Open my setup checklist</a></p>' +
             '<p>Your 2-business-day build starts once all 4 accounts are created and our build team is invited. Never send us passwords. Account access is by invite only.</p>'));
@@ -502,18 +502,18 @@ Deno.serve(async (req) => {
       const adminHtml = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">' +
         '<h2>Done-For-You Order Ready to Build: ' + esc(updated.order_number) + '</h2>' +
         '<p>' + esc(intake.full_name || "") + ' (' + esc(user.email) + ') finished Step 1 and marked all 4 accounts done and invited. The 2-business-day build clock starts now.</p>' +
-        '<p><strong>Check the invites arrived:</strong> GitHub collaborator <strong>' + esc(BUILDER_GITHUB) + '</strong>; Supabase, Brevo and Stripe team invites to <strong>' + esc(BUILDER_EMAIL) + '</strong>.</p>' +
+        '<p><strong>Check the invites arrived:</strong> GitHub collaborator <strong>' + esc(BUILDER_GITHUB) + '</strong>; Supabase, Stripe Administrator and Brevo regular team user (Settings > Users, not Agency/client invite) invites to <strong>' + esc(BUILDER_EMAIL) + '</strong>.</p>' +
         detailsTable(intake) +
         '<p><a href="' + JOIN + '/agency-admin.html">Open the agency order queue</a></p>' +
         '<p>No passwords were collected. Account access is by invite/collaborator only.</p></div>';
-      const buyerHtml = emailShell('<h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">All 4 done. Your build is starting!</h1>' +
-        '<p>Hi ' + first + ',</p><p>Thank you. We have your details and all 4 accounts for Done-For-You order <strong>' + esc(updated.order_number) + '</strong>.</p>' +
+      const buyerHtml = emailShell('<h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">We received your checklist</h1>' +
+        '<p>Hi ' + first + ',</p><p style="background:#f7efe6;border:1px solid #d8b08c;border-radius:8px;padding:12px 14px;color:#1a2533"><strong>We are here to help.</strong> If any screen looks different, don&#39;t google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we&#39;ll take care of it with you.</p><p>Thank you. We have your details and checklist for Done-For-You order <strong>' + esc(updated.order_number) + '</strong>.</p>' +
         '<p>Please allow up to <strong>2 business days</strong> for us to build and test your site end to end. Nothing goes live and no DNS changes are made without your approval. <strong>You will receive an email when your site is ready</strong>, with your live link and next steps.</p>' +
-        '<p>If we cannot find one of your invites, we will email you. You can review your answers anytime here: <a href="' + intakeUrl + '">' + intakeUrl + '</a></p>' +
+        '<p>We will now verify each invitation. If anything is still needed, we will send one email showing only the remaining steps, with a visual walkthrough. You can review your answers anytime here: <a href="' + intakeUrl + '">' + intakeUrl + '</a></p>' +
         '<p>Never send us passwords. Account access is by invite only, and you keep ownership of every account.</p>');
       const [a, b] = await Promise.all([
         sendEmail(ADMIN_EMAIL, "Done-For-You Order Ready to Build: " + (intake.full_name || user.email) + " (" + updated.order_number + ")", adminHtml),
-        sendEmail(user.email, "All 4 done, " + (String(intake.full_name || "there").split(" ")[0]) + ": your Done-For-You build is starting", buyerHtml),
+        sendEmail(user.email, "Checklist received, " + (String(intake.full_name || "there").split(" ")[0]) + ": we'll verify your access now", buyerHtml),
       ]);
       emails = { admin: a.ok, buyer: b.ok };
     }

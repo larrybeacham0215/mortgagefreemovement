@@ -165,8 +165,8 @@ Deno.serve(async (req) => {
       const intakeUrl = "https://join.mortgagefreemovement.com/agency-intake.html";
       const buyer = await sendEmail(email, "You're in, " + (first || "there") + ": one quick form and we start building your site",
         `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#1a2533;max-width:600px;margin:0 auto"><div style="background:#0d1b2e;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0"><strong>Mortgage Free <span style="color:#f5a300">Movement</span></strong></div><div style="border:1px solid #dde5ef;border-top:0;border-radius:0 0 12px 12px;padding:22px"><h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#0d1b2e">You're in, let's build your site</h1><p>Hi ${esc(first || "there")},</p>` +
-        `<p>Thank you! Your Done-For-You setup is paid (order <strong>${esc(orderNumber)}</strong>).</p>` +
-        `<p><strong>One step left:</strong> sign in with this email and complete the intake form so we have everything needed to build your site.</p>` +
+        `<p style="background:#f7efe6;border:1px solid #d8b08c;border-radius:8px;padding:12px 14px;color:#1a2533"><strong>We are here to help.</strong> If any screen looks different, don't google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we'll take care of it with you.</p><p>Thank you! Your Done-For-You setup is paid (order <strong>${esc(orderNumber)}</strong>).</p>` +
+        `<p>Sign in with this email and complete the intake form. Then use the walkthroughs on your setup checklist to invite our build team. You only need to hand off access. We will build, test, and deliver your site.</p>` +
         `<p><a href="${intakeUrl}" style="background:#f5a300;color:#1a1200;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:10px;display:inline-block">Complete my intake form</a></p>` +
         `<p>Never send us your passwords. Account access is by invite only, and you own every account.</p>` +
         `<p>Larry Beacham<br>Mortgage Free Movement<br>hello@mortgagefreemovement.com</p></div></div>`);
