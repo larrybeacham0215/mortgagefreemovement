@@ -92,7 +92,7 @@ footer p{margin:4px 0}footer a{color:#ffc44d;text-decoration:none}footer a:hover
    <label>First name<input class="first" type="text" autocomplete="given-name" required placeholder="Your first name"></label>
    <label>Email (your course login email)<input class="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
    <label class="agree"><input class="agree-box" type="checkbox" required><span>I agree to the <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>, and I understand this is education only, no income is guaranteed, and results vary.</span></label>
-   <button type="submit">Continue to Step 2: Payment · $100</button>
+   <button type="submit">Continue to Step 2: Payment</button>
    <p class="status" role="status" aria-live="polite"></p>
    <p class="secure">🔒 Step 2 opens Stripe's secure hosted checkout. We never see or store your card details.</p>
   </form>
@@ -123,7 +123,7 @@ footer p{margin:4px 0}footer a{color:#ffc44d;text-decoration:none}footer a:hover
  <label>First name<input class="first" type="text" autocomplete="given-name" required placeholder="Your first name"></label>
  <label>Email (your course login email)<input class="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
  <label class="agree"><input class="agree-box" type="checkbox" required><span>I agree to the <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>, and I understand this is education only, no income is guaranteed, and results vary.</span></label>
- <button type="submit">Continue to Step 2: Payment · $100</button>
+ <button type="submit">Continue to Step 2: Payment</button>
  <p class="status" role="status" aria-live="polite"></p>
  <p class="secure">🔒 Payment is processed securely by Stripe on Stripe's hosted checkout page. After payment, we email your course access to the email above.</p>
 </form>
@@ -152,7 +152,7 @@ document.querySelectorAll('.checkout-form').forEach(function(form){
    if(d.ok&&d.url){location.href=d.url;return;}
    show(d.error||'Checkout could not start. Please try again.');
   }catch(err){show('Checkout could not start. Please check your connection and try again.');}
-  b.disabled=false;b.textContent='Continue to Step 2: Payment · $100';
+  b.disabled=false;b.textContent='Continue to Step 2: Payment';
  });
 });
 </script><script src="/assets/live-chat.js?v=16" defer></script></body></html>
