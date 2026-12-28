@@ -10,13 +10,15 @@ This principle governs every step below. Before asking a customer to do anything
 
 1. **GitHub collaborator access is sufficient.** Ask only for the collaborator invite to GitHub username `larrybeacham0215`, with a direct link to the customer's repository. Never ask a DFY buyer to install a GitHub App (including the Muse GitHub App), download or run files, or use developer tools. Never mention internal tools in buyer communications. The build team publishes the site and enables hosting.
 2. **Professional sender only.** Every DFY buyer email, automated follow-up, and reply must come from Mortgage Free Movement `hello@mortgagefreemovement.com`, with replies directed to that same address. Never send from Larry's personal Gmail (`larrybeacham@gmail.com`). Send through the Brevo transactional email API using the active Mortgage Free Movement sender. If that path is unavailable, hold the message; do not fall back to personal Gmail. Larry's approval is still required before sending.
-3. **One verified status record.** Before every manual or automated message, check the actual invitations and account access, then compare against the customer's previous emails. Record each service as Done, Missing, or Received but insufficient, with the date and evidence. A customer marking a checklist item done is not proof that access arrived. Mark Brevo done only when the regular team user invite arrives; an Agency/client-account invite does not count. Never contradict an earlier email about what was received. If an earlier email was wrong, pause automated follow-ups, send one clear correction from the professional address that takes responsibility, and sync the record before resuming. Ask only for access that is still missing, in one consolidated list. Pause automated follow-ups whenever a customer replies or reports confusion.
+3. **One verified status record.** Before every manual or automated message, check the actual invitations and account access, then compare against the customer's previous emails. Record each service as Done, Missing, or Received but insufficient, with the date and evidence. A customer marking a checklist item done is not proof that access arrived. Mark Brevo done only when the revocable Brevo Free API key arrives, or, for a buyer already on a paid Brevo plan that allows multiple users, when the regular team user invite arrives; an Agency/client-account invite does not count. Never contradict an earlier email about what was received. If an earlier email was wrong, pause automated follow-ups, send one clear correction from the professional address that takes responsibility, and sync the record before resuming. Ask only for access that is still missing, in one consolidated list. Pause automated follow-ups whenever a customer replies or reports confusion.
 4. **Visual click-by-click walkthroughs.** Replace text-only technical setup instructions with a short video and annotated screenshots showing each click, with direct links and copyable email addresses. Show only the remaining steps.
    - **Stripe:** https://dashboard.stripe.com > Settings (gear icon, top right) > Team and security > + New member > enter `hello@mortgagefreemovement.com` > Administrator > Invite.
-   - **Brevo:** https://app.brevo.com > top-right account menu > Settings > Users > Invite a user > enter `hello@mortgagefreemovement.com` > Admin / all features > Send invitation. This must be a regular team user, explicitly **not** an Agency Partner, PartnerStack, or client-account invite.
+   - **Brevo (Free plan, the default):** https://app.brevo.com > top-right name or company menu > SMTP & API > API Keys > Generate a new API key > name it Website Setup > Generate > copy the key and send it to `hello@mortgagefreemovement.com`. Never ask for the password. The buyer can revoke or rotate the key after setup. Also verify the sender email under Senders, Domains & Dedicated IPs > Senders. Do not send Free-plan buyers to Settings > Users, because inviting a second user hits the paid upgrade wall.
+   - **Brevo (paid plan that already allows multiple users only):** Settings > Users > Invite a user > enter `hello@mortgagefreemovement.com` as a regular team user > Admin / all features > Send invitation. Explicitly **not** an Agency Partner, PartnerStack, or client-account invite.
    - Test every walkthrough and instruction as a non-technical customer before using it. Keep the welcome email, intake page, course description, chat answers, and automated follow-ups aligned.
 5. **Help comes first.** Put this at the top of every welcome email, access request, follow-up, and onboarding page, before any instructions: "If any screen looks different, don't google it or try to troubleshoot. Just reply with a screenshot, or reply to set up a 10-minute live screen-share, and we'll take care of it with you."
 6. **Reassurance and ownership.** If a customer is confused or discouraged, take responsibility for unclear instructions, acknowledge the effort they already made, and clearly separate what is done from what remains. Reassure them that we will finish the build and get it live. Never make the customer repeat completed work.
+7. **Brevo Free never requires a paid upgrade.** Brevo's Free plan ($0/month, 300 emails a day) allows only 1 login user. Never tell a DFY buyer on Brevo Free to invite a second user under Settings > Users, because that triggers a paid upgrade wall. Instead, have them generate a revocable Brevo Free API key: click their name or company in the top right, then SMTP & API, then the API Keys tab, then Generate a new API key, name it Website Setup, and provide that key (never a password). They can revoke or rotate the key anytime after setup. Also have them verify their sender email under Senders, Domains & Dedicated IPs > Senders. Only if the buyer is already on a paid Brevo plan that allows multiple users may they alternatively invite `hello@mortgagefreemovement.com` as a regular team user under Settings > Users (never Agency Partner/PartnerStack). Always check Gmail Spam when waiting on Stripe or Supabase invites forwarded through `hello@mortgagefreemovement.com`.
 
 ### Standard access email template
 
@@ -80,7 +82,7 @@ intake (`/agency-intake.html`) → order queue (`/agency-admin.html`, Larry only
   `clone-master/The-FLIP-Method-CLEAN-NO-QR.pdf` in Larry's private bucket)
   in their personalized book and in checkout/access/course next-step links.
 - Account status + account email/username only for **Stripe, GitHub, Supabase,
-  Brevo**. Never logins, passwords, secret keys, recovery codes, or seed phrases.
+  Brevo**. Never logins, passwords, recovery codes, or seed phrases. The one exception is a revocable Brevo Free API key, which Free-plan buyers provide instead of a team-user invite.
 - Acknowledgments: invite-only access; owns accounts/fees; exact client-owned
   clone on their own structure (not Larry's subdomain/central system), not
   customization; approval before go-live/DNS; no results guarantee.
@@ -154,18 +156,18 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
 |---|---|---|
 | GitHub | Collaborator on client's cloned repo: `larrybeacham0215` | Sufficient by itself; no GitHub App. Build team publishes and enables Pages |
 | Supabase | Organization/project invite to `hello@mortgagefreemovement.com` | Backend clone; secrets remain in client project. The current intake also requests a second invite to Larry's Gmail; review and remove that extra customer step once deployment access is consolidated. |
-| Brevo | Regular team user: Settings > Users > Invite a user, Admin/all features, to `hello@mortgagefreemovement.com` | Not an Agency/client invite. Sender/list/templates; DNS auth for custom domain |
+| Brevo | Free plan (default): revocable API key named Website Setup, from SMTP & API > API Keys. Paid plan that already allows multiple users: regular team user invite to `hello@mortgagefreemovement.com` under Settings > Users | Never send a Free-plan buyer to invite a second user, which hits the paid upgrade wall. Not an Agency/client invite. Verify the sender email. Sender/list/templates; DNS auth for custom domain |
 | Stripe | Administrator invite to `hello@mortgagefreemovement.com`: Settings > Team and security > + New member | Owner completes identity/bank/tax; no login sharing |
 | Registrar/DNS | Delegate/member access or owner-entered records | Written approval before changes |
 | Muse / Telegram | No agency access | MPS training tools only |
 
 If invite access is unavailable, offer a 10-minute screen-share and use the approved visual walkthroughs.
-Do not work around it with shared credentials.
+Do not work around it with shared credentials. A revocable Brevo Free API key is the approved Free-plan path, not a shared login.
 
 ## 5. Build checklist
 
 - [ ] Before buyer handoff: all buyer instructions reviewed against the governing principle; only minimum required invites requested
-- [ ] Access verified for GitHub, Supabase, Stripe Administrator, and Brevo regular team user; status record matches every buyer email
+- [ ] Access verified for GitHub, Supabase, Stripe Administrator, and Brevo (revocable Free API key, or a paid-plan regular team user invite); status record matches every buyer email
 - [ ] All buyer messages sent from `hello@mortgagefreemovement.com`, with the help offer first and visual walkthroughs for remaining steps
 
 - [ ] Clone master book-site repo into client's GitHub; edit business/legal/support/domain/config
