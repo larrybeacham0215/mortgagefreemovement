@@ -58,6 +58,7 @@ ol.invite{padding-left:22px;margin:8px 0}ol.invite li{margin:6px 0}
 .editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#eef3fa;border-radius:10px;padding:10px 14px;margin:0 0 14px}
 .joincallout{background:#fff;border:2px dashed #f5a300;border-radius:12px;padding:14px 16px;margin:0 0 14px}
 fieldset.domainq{border:1px solid #dde5ef;border-radius:12px;padding:12px 16px 14px;margin:20px 0 6px}fieldset.domainq legend{font-weight:800;padding:0 6px}
+.domainwhy{background:#fff8e6;border:2px solid #f5a300;border-radius:10px;padding:12px 14px;margin:6px 0 14px;color:#1a2533}.domainwhy strong.why-title{display:block;font-size:17px;margin-bottom:4px}.domainwhy p{margin:6px 0 0}.domainwhy ul{margin:6px 0 0;padding-left:20px}.domainwhy li{margin:4px 0}
 label.radio{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:10px 0}label.radio input{width:auto;margin-top:4px;transform:scale(1.25);flex:none}
 .indent{margin:4px 0 10px 30px}.rec{display:inline-block;background:#e7f4ec;color:#14532d;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:4px}
 .fielderr{outline:3px solid #c0392b;outline-offset:1px}
@@ -106,7 +107,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
   <span class="pill" id="order-pill">Done-For-You Agency Setup</span>
   <h1 id="headline">Thank you, you're in! 🎉</h1>
  <p class="setupnote" style="background:#f7efe6;color:#1a2533;border:1px solid #d8b08c;border-radius:10px;padding:14px 16px"><strong>We are here to help.</strong> If any screen looks different, don&#39;t google it or try to troubleshoot. Just email a screenshot to <a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a>, or email us to set up a 10-minute live screen-share, and we&#39;ll take care of it with you.</p>
-   <p class="sub" id="intro">Two short steps and we start building. <strong>Step 1:</strong> your details (about 60 seconds). <strong>Step 2:</strong> a 4-account checklist you can save as you go. We copy Larry's proven Mortgage Free Movement book-site setup exactly onto <strong>your own accounts</strong> (your GitHub, Supabase, Brevo, Stripe, and domain or free address) and edit only your details.</p>
+   <p class="sub" id="intro">Two short steps and we start building. <strong>Step 1:</strong> your details (about 60 seconds). <strong>Step 2:</strong> a 4-account checklist you can save as you go. We copy Larry's proven Mortgage Free Movement book-site setup exactly onto <strong>your own accounts</strong> (your GitHub, Supabase, Brevo, Stripe, and your own custom domain) and edit only your details.</p>
 
   <ol class="steps" id="steps" aria-label="Setup progress">
    <li id="st-1"><span class="n">1</span>Step 1<br>Your details (60 sec)</li>
@@ -165,23 +166,39 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    </div>
 
    <fieldset class="domainq">
-    <legend>Do you already own a website name (domain)?</legend>
-    <label class="radio"><input type="radio" name="owns_domain" value="no" checked> <span>No, I need a website name (or start me on a free starter address) <span class="rec">Recommended</span></span></label>
-    <div id="domain-ideas" class="indent">
-     <label for="f-domain_ideas">Any website name ideas you like? <span class="opt">(optional, e.g. yournamehome.com)</span></label>
-     <input id="f-domain_ideas" name="domain_ideas" placeholder="yournamehome.com">
-     <p class="fine">No worries at all. We will either help you register a domain in your name (about $12/year) or launch you on a free starter web address right away so nothing slows you down.</p>
+    <legend>Your website address (domain)</legend>
+    <div class="domainwhy">
+     <strong class="why-title">We strongly recommend your own custom domain</strong>
+     <p>Please purchase your own custom domain up front, for example on GoDaddy (usually about $12 a year), and register it in your own name. Here is why it matters:</p>
+     <ul>
+      <li><strong>Short and professional:</strong> your site gets a clean web address like <strong>yourbusiness.com</strong> instead of a long <strong>username.github.io/sitename</strong> link.</li>
+      <li><strong>Builds trust:</strong> homeowners are far more comfortable clicking and buying from a professional web address that belongs to your business.</li>
+      <li><strong>Better email delivery:</strong> a custom domain allows proper email authentication, so your automated emails are much more likely to land in inboxes instead of spam.</li>
+     </ul>
     </div>
-    <label class="radio"><input type="radio" name="owns_domain" value="yes"> <span>Yes, I already own a website name</span></label>
+    <label for="f-domain_status">Your domain choice *</label>
+    <select id="f-domain_status" name="domain_status" required>
+     <option value="">Choose your domain option...</option>
+     <option value="own_domain">I already own a custom domain (Recommended)</option>
+     <option value="register_domain">I will register a custom domain on GoDaddy or another registrar (Recommended)</option>
+     <option value="free_github">Temporary free GitHub Pages URL (long username.github.io link, not recommended for live marketing)</option>
+    </select>
     <div id="domain-fields" class="indent hidden">
      <div class="grid">
-      <div><label for="f-domain">Your domain name *</label><input id="f-domain" name="domain" placeholder="e.g. yournamebooks.com"></div>
+      <div><label for="f-domain">Your domain name *</label><input id="f-domain" name="domain" placeholder="e.g. yourbusiness.com"></div>
       <div><label for="f-registrar">Where you bought it <span class="opt">(optional)</span></label><input id="f-registrar" name="registrar" placeholder="e.g. GoDaddy, Namecheap, Google/Squarespace"></div>
      </div>
      <p class="fine">We never change your domain settings without your approval.</p>
     </div>
+    <div id="domain-ideas" class="indent hidden">
+     <label for="f-domain_ideas">Which domain name would you like? <span class="opt">(optional, e.g. yourbusiness.com)</span></label>
+     <input id="f-domain_ideas" name="domain_ideas" placeholder="yourbusiness.com">
+     <p class="fine">Go to GoDaddy or another registrar, check that your name is available, and register it in your own name. You do not need to wait to finish this form. Enter the name you have in mind (or already bought), and we will guide you through connecting it to your site.</p>
+    </div>
+    <div id="domain-free-note" class="indent hidden">
+     <p class="fine"><strong>Please note:</strong> the free GitHub Pages address is a long link like username.github.io/sitename. It is only a temporary placeholder, it looks less professional to homeowners, and it cannot be used for email authentication. You can switch to your own custom domain later without a rebuild, but we strongly recommend registering one now.</p>
+    </div>
    </fieldset>
-   <input type="hidden" name="domain_status" value="free_github">
 
    <h2 style="margin-top:26px">Quick acknowledgments</h2>
    <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> <span>I will never share my account passwords. Access is by official team invite (or a revocable Brevo Free API key). *</span></label>
@@ -356,8 +373,8 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    });
    if(!d.business_name&&d.legal_name&&f.elements.business_name)f.elements.business_name.value=d.legal_name;
    if(d.domain_ideas&&f.elements.domain_ideas)f.elements.domain_ideas.value=d.domain_ideas;
-   var owns=(d.domain_status==='own_domain')?'yes':'no';
-   var rb=f.querySelector('input[name=owns_domain][value="'+owns+'"]'); if(rb)rb.checked=true;
+   var dsel=f.elements.domain_status;
+   if(dsel&&d.domain_status&&![].some.call(dsel.options,function(o){return o.value===d.domain_status;}))dsel.value='';
    f.querySelectorAll('input[type=checkbox]').forEach(function(c){if(d[c.name]!=null)c.checked=(d[c.name]==='yes'||d[c.name]==='true');});
    toggleDomain();
    if(typeof updateRyuState==='function')updateRyuState();
@@ -379,20 +396,18 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    ACCTS.forEach(function(k){updateNeedHelp(k);});
  }
  function toggleDomain(){
-   var yes=document.querySelector('input[name=owns_domain][value=yes]');
-   var own=!!(yes&&yes.checked);
-   $('domain-fields').classList.toggle('hidden',!own);
-   $('domain-ideas').classList.toggle('hidden',own);
-   var ds=document.querySelector('#step1-form input[name=domain_status]');
-   if(ds)ds.value=own?'own_domain':'free_github';
+   var ds=document.querySelector('#step1-form select[name=domain_status]');
+   var v=ds?ds.value:'';
+   $('domain-fields').classList.toggle('hidden',v!=='own_domain');
+   $('domain-ideas').classList.toggle('hidden',v!=='register_domain');
+   $('domain-free-note').classList.toggle('hidden',v!=='free_github');
  }
  function step1Data(){
    var f=$('step1-form'),d={};
    new FormData(f).forEach(function(v,k){d[k]=String(v);});
    f.querySelectorAll('input[type=checkbox]').forEach(function(c){d[c.name]=c.checked?'yes':'false';});
-   delete d.owns_domain;
    toggleDomain();
-   d.domain_status=document.querySelector('#step1-form input[name=domain_status]').value;
+   d.domain_status=document.querySelector('#step1-form select[name=domain_status]').value;
    if(d.ryu_appointment_link)d.ryu_appointment_link=normalizeLink(d.ryu_appointment_link);
    return d;
  }
@@ -515,6 +530,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    for(var i=0;i<miss.length;i++){if(!String(data[miss[i][0]]||'').trim()){step1Error('Please enter '+miss[i][1]+'.',miss[i][0]);return;}}
    if(!data.ryu_appointment_link){step1Error('Please paste your RYU homeowner link. If you do not have one yet, use the "Sign up free as an RYU Partner" button above, then come back and paste your link.','ryu_appointment_link');return;}
    if(data.acknowledge_ryu_link_tested!=='yes'){step1Error('Please click "Test my RYU link", confirm your payoff-strategy page opened, then tick the box under it.','acknowledge_ryu_link_tested');return;}
+   if(['own_domain','register_domain','free_github'].indexOf(data.domain_status)<0){step1Error('Please choose your domain option. We strongly recommend your own custom domain, for example from GoDaddy.','domain_status');return;}
    if(data.domain_status==='own_domain'&&!String(data.domain||'').trim()){step1Error('Please enter the website name (domain) you own, like yournamebooks.com.','domain');return;}
    var acks=['acknowledge_no_passwords','acknowledge_own_accounts','acknowledge_replicated_setup','acknowledge_refund_policy'];
    for(var j=0;j<acks.length;j++){if(data[acks[j]]!=='yes'){step1Error('Please tick all four boxes under "Quick acknowledgments".',acks[j]);return;}}

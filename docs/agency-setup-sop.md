@@ -136,6 +136,8 @@ Beyond Brevo/Supabase/GitHub/RYU/domain, a working clone also needs:
 
 ## 3. Domain/address options (client-owned only)
 
+- **Intake steering (Larry, December 28, 2026):** the DFY intake Domain section now strongly recommends that every buyer purchase their own custom domain up front (for example on GoDaddy). It explains why: a short, clean, professional web address like yourbusiness.com instead of a long username.github.io/sitename link, more trust with homeowners, and proper email authentication so automated emails land in inboxes. The dropdown marks owning a custom domain and registering one as Recommended, and labels the free GitHub Pages URL as a temporary fallback that is not recommended for live marketing. Nothing is preselected, so the buyer must choose. Keep buyer emails and chat answers aligned with this guidance.
+
 - **Own domain (recommended):** client keeps ownership. Request registrar/DNS
   delegate access where supported (for example GoDaddy delegate access or
   Cloudflare member access), or send exact DNS records for the owner to add.
