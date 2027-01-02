@@ -384,7 +384,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      html+='<div class="hb-phone"><div class="hb-txt"><h3>Own a home? See if you qualify.</h3>'
        +'<p>Before you help other homeowners see their numbers, take a few minutes to see your own.</p>'
        +'<span class="hb-note">Renting? You can skip this.</span></div>'
-       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See If Your Home Qualifies →</a></div>';
+       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See What Your Numbers Look Like →</a></div>';
    }
    if(item.l.id==='lesson-orientation-welcome'){
      html+='<div class="check" style="background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:18px 20px;margin:14px 0 18px">'
@@ -499,7 +499,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    if(curLid==='lesson-orientation-homeowner'){
      html+='<div class="check hb-lesson"><h3>🏡 Own a home? See if you qualify first</h3>'
        +'<ul><li>You do not need to own a home to do this business. If you rent, mark this lesson complete and go to the next lesson.</li><li>Homeowners: you are about to help other homeowners see how much of a 30-year mortgage goes to interest. See your own numbers first.</li><li>Going through the process yourself shows you firsthand how Replace Your University\'s team treats every homeowner you refer.</li><li>Replace Your University provides education and coaching. It is not a lender.</li></ul>'
-       +'<p style="margin:14px 0 4px"><a href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer"><button type="button" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">See If Your Home Qualifies →</button></a></p>'
+       +'<p style="margin:14px 0 4px"><a href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer"><button type="button" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">See What Your Numbers Look Like →</button></a></p>'
        +'<p class="fine" style="margin:6px 0 0">Quick, and zero obligation. Renting? Mark this lesson complete and head to the next lesson.</p></div>';
    }
    if(curLid==='lesson-orientation-agency'){
@@ -979,7 +979,7 @@ var HOMEOWNER_LINK='https://join.mortgagefreemovement.com/qualify/';
      card.id='mfm-homeowner-banner';card.className='hb-side';
      card.innerHTML='<h3>Own a home? See if you qualify.</h3>'
        +'<p>Before you help other homeowners see their numbers, take a few minutes to see your own.</p>'
-       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See If Your Home Qualifies →</a>'
+       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See What Your Numbers Look Like →</a>'
        +'<span class="hb-note">Renting? You can skip this.</span>';
    }
    if(anchor.nextElementSibling!==card)anchor.insertAdjacentElement('afterend',card);

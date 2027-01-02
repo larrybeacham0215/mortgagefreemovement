@@ -10,7 +10,7 @@ import { esc, POSTAL_ADDRESS, SITE_URL } from "./http.ts";
 import { cfg } from "./config.ts";
 
 export const LARRY_RYU_HOMEOWNER_LINK =
-  "https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=lp_274181&sourceId=larry-beacham&tenantId=ryupartners";
+  "https://join.mortgagefreemovement.com/qualify/?linkId=lp_345806&sourceId=larry-beacham&tenantId=ryupartners";
 
 export async function resolveRyuLink(orderLink?: string | null): Promise<string> {
   const fromOrder = (orderLink || "").trim();

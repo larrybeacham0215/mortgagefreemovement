@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>See If Your Home Qualifies | Mortgage Free Movement</title>
+<title>See What Your Numbers Look Like | Mortgage Free Movement</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,7 @@ footer p{max-width:720px;margin:0 auto}
 
 <section class="hero">
   <div class="eyebrow">For Homeowners</div>
-  <h1>See If Your Home <span>Qualifies</span></h1>
+  <h1>See What Your <span>Numbers</span> Look Like</h1>
   <div class="rule"></div>
   <p>Take a couple of minutes to see your own numbers with Replace Your University's team. Quick check, zero obligation.</p>
 </section>
@@ -84,6 +84,7 @@ footer p{max-width:720px;margin:0 auto}
 </main>
 
 <footer>
+  <p class="ref-disc" style="color:#ffffff;font-weight:600;margin:0 auto 10px;">Full disclosure: We may receive a referral fee if you work with Replace Your University, a preferred partner of ours.</p>
   <p>Replace Your University provides education and coaching. It is not a lender and does not provide financial, legal, or tax advice.</p>
 </footer>
 
@@ -162,6 +163,23 @@ footer p{max-width:720px;margin:0 auto}
     e.src = 'https://link.msgsndr.com/js/form_embed.js';
     document.body.appendChild(e);
   }
+
+  try {
+    var fb = document.getElementById('fallbackLink');
+    if (fb) {
+      var fu = new URL(fb.href);
+      var pq = new URLSearchParams(window.location.search);
+      var place = (pq.get('affS1') || pq.get('utm_content') || '').trim();
+      fu.searchParams.set('linkId', LINK_ID);
+      fu.searchParams.set('sourceId', SOURCE_ID);
+      fu.searchParams.set('tenantId', TENANT_ID);
+      if (place) {
+        fu.searchParams.set('affS1', place);
+        fu.searchParams.set('utm_content', place);
+      }
+      fb.href = fu.toString();
+    }
+  } catch (e) {}
 
   var started = Date.now();
   (function waitForCid() {
